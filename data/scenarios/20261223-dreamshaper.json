@@ -118,17 +118,17 @@
   "images": {
     "08-a": {
       "file": "images/20261223-dreamshaper/08-a.webp",
-      "pose_id": 9,
-      "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, standing, hand gripping own arm, looking away, upper body, regretful, downcast eyes, frown, plain pale background",
-      "placeholder": true
+      "pose_id": 17,
+      "seed": 1484533270,
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting sideways on floor, looking over shoulder, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, regretful, downcast eyes, frown",
+      "placeholder": false
     },
     "09-a": {
       "file": "images/20261223-dreamshaper/09-a.webp",
-      "pose_id": 25,
+      "pose_id": 26,
       "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, lying on stomach, reaching forward, looking up, full body, solemn, sorrowful expression, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, walking, mid-step, looking up at viewer, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, solemn, sorrowful expression",
+      "placeholder": false
     },
     "10-a": {
       "file": "images/20261223-dreamshaper/10-a.webp",
@@ -181,10 +181,10 @@
     },
     "07-a": {
       "file": "images/20261223-dreamshaper/07-a.webp",
-      "pose_id": 27,
+      "pose_id": 9,
       "seed": 1484533269,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, running, arms swinging, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, regretful, downcast eyes, frown",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, upper body, standing, hand gripping own arm, looking away, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, guilty, teary eyes",
+      "placeholder": false
     }
   }
 }
