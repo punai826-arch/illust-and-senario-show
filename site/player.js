@@ -27,7 +27,7 @@
     next.src = files[step];
     $("text").replaceChildren(...s.sentences.map((t) => {
       const el = document.createElement("span");
-      el.textContent = t;
+      el.textContent = t.replace(/^「|」$/g, ""); // 全文が台詞なので、かぎ括弧は画面に出さない
       return el;
     }));
     if (files[step + 1]) new Image().src = files[step + 1];
