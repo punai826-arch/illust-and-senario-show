@@ -132,10 +132,10 @@
     },
     "10-a": {
       "file": "images/20261223-dreamshaper/10-a.webp",
-      "pose_id": 3,
+      "pose_id": 11,
       "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, standing, arms behind back, looking up, full body, remorseful, teary eyes, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting on floor, hugging knees, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, remorseful, teary eyes",
+      "placeholder": false
     },
     "01-a": {
       "file": "images/20261223-dreamshaper/01-a.webp",
