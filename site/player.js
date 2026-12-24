@@ -1,4 +1,4 @@
-// 訪問者は何もしなくてよい。10ステップ×6秒を流し、終わったら次のシナリオへ移る。
+// 訪問者は何もしなくてよい。10ステップ×6秒を流し、終わったら乱数で選んだ別のシナリオへ移る。
 (async () => {
   const $ = (id) => document.getElementById(id);
   const arts = document.querySelectorAll(".art");
@@ -11,13 +11,31 @@
     return;
   }
   const stepMs = data.seconds_per_step * 1000;
-  let show = 0, step = 0, front = 0, left = stepMs, last = performance.now(), paused = false;
+  let show = -1, step = 0, front = 0, left = stepMs, last = performance.now(), paused = false;
 
-  // 別テイクがあれば乱数で選び、見るたびに構図が変わるようにする
-  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  // 作品は乱数の順で流す。全作品を一巡するまで同じ作品は出さず、巡の変わり目でも続けて出さない
+  let queue = [];
+  const nextShow = () => {
+    if (!queue.length) {
+      queue = data.shows.map((_, i) => i);
+      for (let i = queue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [queue[i], queue[j]] = [queue[j], queue[i]];
+      }
+      if (queue.length > 1 && queue[0] === show) queue.push(queue.shift());
+    }
+    show = queue.shift();
+  };
+
+  // 別テイクがあれば乱数で選ぶ。同じ作品が続けて回ってきても、直前と同じ絵は避ける
+  const shown = {};
+  const pick = (list, key) => {
+    const fresh = list.length > 1 ? list.filter((f) => f !== shown[key]) : list;
+    return (shown[key] = fresh[Math.floor(Math.random() * fresh.length)]);
+  };
   let files = [];
   const prepare = () => {
-    files = data.shows[show].steps.map((s) => pick(s.images));
+    files = data.shows[show].steps.map((s, i) => pick(s.images, `${show}-${i}`));
     document.documentElement.style.setProperty("--bg", data.shows[show].background);
     $("title").textContent = data.shows[show].title;
     // 何場面目かの目印。驚き・暴走・後悔・謝罪の変わり目で間をあける
@@ -45,11 +63,11 @@
     last = now;
     if (left <= 0) {
       left += stepMs;
-      if (++step === data.shows[show].steps.length) { step = 0; show = (show + 1) % data.shows.length; prepare(); }
+      if (++step === data.shows[show].steps.length) { step = 0; nextShow(); prepare(); }
       draw();
     }
     requestAnimationFrame(tick);
   };
   $("pause").onclick = () => { paused = !paused; $("pause").textContent = paused ? "続ける" : "止める"; };
-  prepare(); draw(); requestAnimationFrame(tick);
+  nextShow(); prepare(); draw(); requestAnimationFrame(tick);
 })();

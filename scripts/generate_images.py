@@ -41,18 +41,20 @@ def next_jobs(model, count, placeholder=False):
     return jobs[:count]
 
 
-def build_prompt(sc, slot, rng):
+def build_prompt(sc, slot, rng, tried=()):
     m = IMG["models"][sc["image_model"]]
     step = 1 if slot == "cover" else int(slot[:2])
     phase = sc["steps"][step - 1]["phase"]
-    used = {v["pose_id"] for v in sc["images"].values()}
-    pose = rng.choice([p for p in POSES if p["id"] not in used] or POSES)
+    used = {v["pose_id"] for v in sc["images"].values() if not v["placeholder"]} | set(tried)
+    # Dreamshaperは寝転ぶポーズだと布の背景まで描き、人物だけを切り抜けないので外す
+    usable = [p for p in POSES if p["id"] not in m.get("skip_poses", [])]
+    pose = rng.choice([p for p in usable if p["id"] not in used] or usable)
     look = sc["character"]["appearance_tags"]
     mood = rng.choice(IMG["phases"][phase])
     if m.get("pose_first"):
-        # Dreamshaperは77トークンで切れるので、背景とポーズを先に書く。
+        # Dreamshaperは77トークンで切れるので、背景・ポーズ・外見を先に書き、切れてもよい表情を最後にする。
         # 外見を先にすると、シード固定ではほぼ同じ姿勢になる
-        parts = [m["prefix"], m["background"], m["camera"], pose["framing"], pose["pose"], mood, look]
+        parts = [m["prefix"], m["background"], m["camera"], pose["framing"], pose["pose"], look, mood]
     else:
         parts = [m["prefix"], m["camera"], look, pose["pose"], pose["framing"], mood, m["background"]]
     # 手がふさがるポーズと矛盾しないよう、小物は表紙だけに持たせる
@@ -134,12 +136,52 @@ def on_pale_background(im, color):
     from rembg import new_session, remove
     on_pale_background.session = getattr(on_pale_background, "session", None) or new_session("isnet-anime")
     cut = clean_alpha(remove(im, session=on_pale_background.session))
-    ratio = sum(cut.getchannel("A").histogram()[128:]) / (im.width * im.height)
-    if not 0.08 <= ratio <= 0.92:
+    alpha = cut.getchannel("A")
+
+    def filled(box, level=128):
+        part = alpha.crop(box)
+        return sum(part.histogram()[level:]) / (part.width * part.height)
+
+    # 小さすぎる・大きすぎるもの、左右の端まで背景が残ったものは失敗とみなす
+    sides = min(filled((0, 0, 8, im.height), 16), filled((im.width - 8, 0, im.width, im.height), 16))
+    if not 0.08 <= filled((0, 0, im.width, im.height)) <= 0.92 or sides > 0.25:
         return None
     bg = Image.new("RGBA", im.size, color)
     bg.alpha_composite(cut)
     return bg.convert("RGB")
+
+
+def outline(im):
+    """構図を比べるための、粗い白黒の見取り図。"""
+    import numpy as np
+    a = np.asarray(im.convert("L").resize((24, 24)), dtype=np.float32)
+    a = a - a.mean()
+    return a / max(float(np.sqrt((a * a).sum())), 1e-6)
+
+
+def draw_distinct(backend, sc, slot, rng, color, can_retry):
+    """同じ作品のどの絵とも構図が似ていない絵を描く。似たら別のポーズで描き直し、最も似ていないものを使う。"""
+    others = [outline(Image.open(ROOT / "site" / v["file"])) for k, v in sc["images"].items()
+              if k != slot and not v["placeholder"]]
+    best, tried, m = None, [], IMG["models"][sc["image_model"]]
+    for attempt in range(m["max_tries"]):
+        if attempt and not can_retry():
+            break
+        prompt, pose_id = build_prompt(sc, slot, rng, tried)
+        tried.append(pose_id)
+        # 顔立ちを寄せるため、シードはなるべく固定する。ポーズを替えるだけで足りないときにずらす
+        seed = sc["character"]["image_seed"] + max(0, attempt - m["max_tries"] // 2)
+        im = on_pale_background(backend(prompt, seed), color)
+        if im is None:
+            continue
+        mine = outline(im)
+        near = max((float((mine * o).sum()) for o in others), default=0.0)
+        if best is None or near < best[0]:
+            best = (near, im, prompt, pose_id, seed)
+        if near <= IMG["max_similarity"]:
+            break
+        print(f"{sc['id']} {slot}: ポーズ{pose_id}は他の絵と似ている（{near:.2f}）", flush=True)
+    return best
 
 
 def main():
@@ -154,27 +196,26 @@ def main():
         return
     backend = (Placeholder if a.placeholder else
                {"anima": Anima, "dreamshaper": Dreamshaper}[a.model])(IMG["models"][a.model])
-    made = 0
+    made, began = 0, time.time()
     for path, slot in jobs:
         started = time.time()
         sc = json.loads(path.read_text("utf-8"))
         rng = random.SystemRandom()
         color = CFG["background_colors"][sc["seed"] % len(CFG["background_colors"])]
-        prompt, pose_id = build_prompt(sc, slot, rng)
-        for attempt in range(3):
-            # 顔立ちを寄せるため、シードはシナリオ内で固定し、失敗時だけずらす
-            seed = sc["character"]["image_seed"] + attempt
+        if a.placeholder:
+            prompt, pose_id = build_prompt(sc, slot, rng)
+            seed, near = sc["character"]["image_seed"], 0.0
             im = backend(prompt, seed)
-            if a.placeholder:
-                ImageDraw.floodfill(im, (0, 0), tuple(int(color[i:i + 2], 16) for i in (1, 3, 5)))
-                break
-            im = on_pale_background(im, color)
-            if im:
-                break
+            ImageDraw.floodfill(im, (0, 0), tuple(int(color[i:i + 2], 16) for i in (1, 3, 5)))
         else:
-            # 次の回に別のポーズでやり直す。できあがった他の絵は無駄にしない
-            print(f"{sc['id']} {slot}: 人物を切り抜けませんでした。次の回に回します", flush=True)
-            continue
+            # 描き直しで時間切れにならないよう、始めてから一定時間を過ぎたら描き直さない
+            best = draw_distinct(backend, sc, slot, rng, color,
+                                 lambda: time.time() - began < IMG["retry_until_minutes"] * 60)
+            if best is None:
+                # 次の回に別のポーズでやり直す。できあがった他の絵は無駄にしない
+                print(f"{sc['id']} {slot}: 人物を切り抜けませんでした。次の回に回します", flush=True)
+                continue
+            near, im, prompt, pose_id, seed = best
         rel = f"images/{sc['id']}/{slot}.webp"
         out = ROOT / "site" / rel
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -183,7 +224,7 @@ def main():
                               "placeholder": a.placeholder}
         path.write_text(json.dumps(sc, ensure_ascii=False, indent=2) + "\n", "utf-8")
         made += 1
-        print(sc["id"], slot, f"ポーズ{pose_id}", f"{out.stat().st_size // 1024}KB", f"{time.time() - started:.0f}秒", flush=True)
+        print(sc["id"], slot, f"ポーズ{pose_id}", f"類似{near:.2f}", f"{out.stat().st_size // 1024}KB", f"{time.time() - started:.0f}秒", flush=True)
     if not made:
         raise SystemExit("1枚も作れませんでした")
 

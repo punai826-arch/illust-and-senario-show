@@ -118,17 +118,17 @@
   "images": {
     "01-a": {
       "file": "images/20261224-dreamshaper/01-a.webp",
-      "pose_id": 23,
+      "pose_id": 29,
       "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, lying on back, arms spread, looking at viewer, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, stunned, pale face, wide eyes, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, stumbling, off balance, arms out, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, stunned, pale face, wide eyes",
+      "placeholder": false
     },
     "02-a": {
       "file": "images/20261224-dreamshaper/02-a.webp",
-      "pose_id": 24,
+      "pose_id": 9,
       "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, lying on side, curled up, looking at viewer, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, shocked, wide eyes, parted lips, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, upper body, standing, hand gripping own arm, looking away, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, stunned, pale face, wide eyes",
+      "placeholder": false
     },
     "03-a": {
       "file": "images/20261224-dreamshaper/03-a.webp",
