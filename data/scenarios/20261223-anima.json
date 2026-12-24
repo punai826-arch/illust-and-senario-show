@@ -192,6 +192,27 @@
       "seed": 728552788,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, walking, mid-step, looking up at viewer, full body, shocked, wide eyes, parted lips, simple background, plain pale pastel background, no scenery",
       "placeholder": false
+    },
+    "01-b": {
+      "file": "images/20261223-anima/01-b.webp",
+      "pose_id": 6,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, both hands covering mouth, looking up, upper body, shocked, wide eyes, parted lips, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "03-b": {
+      "file": "images/20261223-anima/03-b.webp",
+      "pose_id": 20,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, kneeling on one knee, one hand extended, full body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "04-b": {
+      "file": "images/20261223-anima/04-b.webp",
+      "pose_id": 13,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, seiza, bowing deeply, head down, full body, frantic, wide eyes, strained expression, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
     }
   }
 }
