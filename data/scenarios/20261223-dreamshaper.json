@@ -167,24 +167,24 @@
     },
     "01-a": {
       "file": "images/20261223-dreamshaper/01-a.webp",
-      "pose_id": 28,
+      "pose_id": 14,
       "seed": 1484533269,
-      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, turning around, clothes fluttering, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, anxious, tense expression, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, sitting cross-legged, looking up at viewer, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, stunned, pale face, wide eyes, plain pale background",
+      "placeholder": false
     },
     "02-a": {
       "file": "images/20261223-dreamshaper/02-a.webp",
-      "pose_id": 16,
+      "pose_id": 5,
       "seed": 1484533269,
-      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, wariza, hands on floor, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, anxious, tense expression, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, standing, one hand raised toward viewer, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, stunned, pale face, wide eyes, plain pale background",
+      "placeholder": false
     },
     "03-a": {
       "file": "images/20261223-dreamshaper/03-a.webp",
-      "pose_id": 10,
+      "pose_id": 19,
       "seed": 1484533269,
-      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, standing, leaning forward, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, stunned, pale face, wide eyes, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, crouching, holding head with both hands, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, stunned, pale face, wide eyes, plain pale background",
+      "placeholder": false
     }
   }
 }
