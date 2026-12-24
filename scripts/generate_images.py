@@ -47,11 +47,14 @@ def build_prompt(sc, slot, rng):
     phase = sc["steps"][step - 1]["phase"]
     used = {v["pose_id"] for v in sc["images"].values()}
     pose = rng.choice([p for p in POSES if p["id"] not in used] or POSES)
-    # Dreamshaperの文章理解部は77トークンで切り捨てるので、設定側の語句を短くしてある
     look = sc["character"]["appearance_tags"]
-    # Dreamshaperはポーズを外見より前に置かないと、シード固定ではほぼ同じ姿勢になる
-    who = [pose["framing"], pose["pose"], look] if m.get("pose_first") else [look, pose["pose"], pose["framing"]]
-    parts = [m["prefix"], m["camera"], *who, rng.choice(IMG["phases"][phase]), m["background"]]
+    mood = rng.choice(IMG["phases"][phase])
+    if m.get("pose_first"):
+        # Dreamshaperは77トークンで切れるので、背景とポーズを先に書く。
+        # 外見を先にすると、シード固定ではほぼ同じ姿勢になる
+        parts = [m["prefix"], m["background"], m["camera"], pose["framing"], pose["pose"], mood, look]
+    else:
+        parts = [m["prefix"], m["camera"], look, pose["pose"], pose["framing"], mood, m["background"]]
     # 手がふさがるポーズと矛盾しないよう、小物は表紙だけに持たせる
     if slot == "cover":
         parts.insert(4, sc["theme"]["item_tags"])
