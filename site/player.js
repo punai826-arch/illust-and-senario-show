@@ -6,6 +6,7 @@
   const data = res && res.ok ? await res.json() : { shows: [] };
   if (!data.shows.length) {
     $("text").textContent = "ただいま準備中です。";
+    $("text").classList.add("empty");
     $("pause").hidden = true;
     return;
   }
@@ -19,9 +20,16 @@
     files = data.shows[show].steps.map((s) => pick(s.images));
     document.documentElement.style.setProperty("--bg", data.shows[show].background);
     $("title").textContent = data.shows[show].title;
+    // 何場面目かの目印。驚き・暴走・後悔・謝罪の変わり目で間をあける
+    $("marks").replaceChildren(...data.shows[show].steps.map((s, i, all) => {
+      const el = document.createElement("i");
+      el.classList.toggle("gap", i > 0 && s.phase !== all[i - 1].phase);
+      return el;
+    }));
   };
   const draw = () => {
     const s = data.shows[show].steps[step];
+    [...$("marks").children].forEach((el, i) => el.classList.toggle("on", i <= step));
     const next = arts[1 - front];
     next.onload = () => { next.classList.add("on"); arts[front].classList.remove("on"); front = 1 - front; next.onload = null; };
     next.src = files[step];
