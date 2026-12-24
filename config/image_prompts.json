@@ -34,6 +34,7 @@
     },
     "dreamshaper": {
       "max_tries": 8,
+      "skip_poses": [22, 23, 24, 25],
       "pose_first": true,
       "prefix": "anime screencap, cel shading, flat color",
       "width": 512,

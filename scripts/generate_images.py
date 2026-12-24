@@ -46,7 +46,9 @@ def build_prompt(sc, slot, rng, tried=()):
     step = 1 if slot == "cover" else int(slot[:2])
     phase = sc["steps"][step - 1]["phase"]
     used = {v["pose_id"] for v in sc["images"].values() if not v["placeholder"]} | set(tried)
-    pose = rng.choice([p for p in POSES if p["id"] not in used] or POSES)
+    # Dreamshaperは寝転ぶポーズだと布の背景まで描き、人物だけを切り抜けないので外す
+    usable = [p for p in POSES if p["id"] not in m.get("skip_poses", [])]
+    pose = rng.choice([p for p in usable if p["id"] not in used] or usable)
     look = sc["character"]["appearance_tags"]
     mood = rng.choice(IMG["phases"][phase])
     if m.get("pose_first"):
@@ -136,12 +138,12 @@ def on_pale_background(im, color):
     cut = clean_alpha(remove(im, session=on_pale_background.session))
     alpha = cut.getchannel("A")
 
-    def filled(box):
+    def filled(box, level=128):
         part = alpha.crop(box)
-        return sum(part.histogram()[128:]) / (part.width * part.height)
+        return sum(part.histogram()[level:]) / (part.width * part.height)
 
     # 小さすぎる・大きすぎるもの、左右の端まで背景が残ったものは失敗とみなす
-    sides = min(filled((0, 0, 8, im.height)), filled((im.width - 8, 0, im.width, im.height)))
+    sides = min(filled((0, 0, 8, im.height), 16), filled((im.width - 8, 0, im.width, im.height), 16))
     if not 0.08 <= filled((0, 0, im.width, im.height)) <= 0.92 or sides > 0.25:
         return None
     bg = Image.new("RGBA", im.size, color)
