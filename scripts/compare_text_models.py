@@ -18,12 +18,10 @@ def novel(url, theme, name, pronoun, seed):
     acts = {"act1": "小さな償いをする", "act2": "頼まれていない償いを重ねる", "act3": "村の暮らしに要るものを壊す"}
     plot = "\n".join(f"{i}. {r.format(**theme, **acts)}" for i, r in enumerate(g.CFG["step_roles"], 1))
     prompt = ("[INST]以下の情報に基づいて小説本文を生成してください。レーティング: general\n"
-              f"# ジャンル:\n純文学、掌編\n# 設定:\n{g.CFG['world']}。季節は真夏の盛り。{theme['scene']}。語り手は{name}、一人称は「{pronoun}」。"
-              "目の前の「あなた」は何も言わず、何もしない。台詞は普段の暮らしの話し言葉。\n"
-              f"# プロット:\n{plot}\n# セリフ量: 少なめ[/INST]")
-    # 語の途中で切れないよう上限は緩くし、字数超過は⚠で示す
-    n = g.CFG["max_chars_per_sentence"] + 12
-    gbnf = "root ::= " + "(s s q | s q s | q s s) " * 10 + "\nq ::= \"「\" c{4,24} \"」\"\ns ::= c{4,%d} [。？！]\nc ::= [ぁ-んァ-ヶ一-龠々ー、…]" % n
+              f"# ジャンル:\n日常、掌編\n# 設定:\n{g.CFG['world']}。季節は真夏の盛り。{theme['scene']}。語り手は{name}、一人称は「{pronoun}」。"
+              "目の前の「あなた」は何も言わず、何もしない。地の文はなく、所帯じみた、くだけた話し言葉の台詞だけ。\n"
+              f"# プロット:\n{plot}\n# セリフ量: 台詞のみ[/INST]")
+    gbnf = "root ::= " + "q q q " * 10 + "\nq ::= \"「\" c{4,24} \"」\"\nc ::= [ぁ-んァ-ヶ一-龠々ー、…]"
     body = {"prompt": prompt, "grammar": gbnf, "seed": seed, "n_predict": 900,
             "temperature": 0.8, "top_p": 0.95, "repeat_penalty": 1.1}
     req = urllib.request.Request(url + "/completion", json.dumps(body).encode(),

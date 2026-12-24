@@ -1,6 +1,11 @@
 name: シナリオ用モデルの選定テスト
 on:
   workflow_dispatch:
+    inputs:
+      wanabi:
+        description: 不採用にしたWanabiとも比べる
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -10,9 +15,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { label: Gemma 4 12B QAT, mode: chat, hf: "" }
-          - { label: Wanabi-Novelist-12B Q4_K_M, mode: novel, hf: kawaimasa/Wanabi-Novelist-12B-GGUF }
+        include: >-
+          ${{ fromJSON(inputs.wanabi
+          && '[{"label":"Gemma 4 12B QAT","mode":"chat","hf":""},{"label":"Wanabi-Novelist-12B Q4_K_M","mode":"novel","hf":"kawaimasa/Wanabi-Novelist-12B-GGUF"}]'
+          || '[{"label":"Gemma 4 12B QAT","mode":"chat","hf":""}]') }}
     env:
       LLAMA_TAG: b13642
     steps:
