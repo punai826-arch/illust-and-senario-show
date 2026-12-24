@@ -132,24 +132,24 @@
     },
     "08-a": {
       "file": "images/20261223-dreamshaper/08-a.webp",
-      "pose_id": 9,
+      "pose_id": 17,
       "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, standing, hand gripping own arm, looking away, upper body, regretful, downcast eyes, frown, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting sideways on floor, looking over shoulder, regretful, downcast eyes, frown, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
+      "placeholder": false
     },
     "09-a": {
       "file": "images/20261223-dreamshaper/09-a.webp",
-      "pose_id": 25,
+      "pose_id": 29,
       "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, lying on stomach, reaching forward, looking up, full body, solemn, sorrowful expression, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, stumbling, off balance, arms out, solemn, sorrowful expression, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
+      "placeholder": false
     },
     "10-a": {
       "file": "images/20261223-dreamshaper/10-a.webp",
-      "pose_id": 3,
+      "pose_id": 16,
       "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, standing, arms behind back, looking up, full body, remorseful, teary eyes, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, wariza, hands on floor, looking up, remorseful, teary eyes, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
+      "placeholder": false
     },
     "01-a": {
       "file": "images/20261223-dreamshaper/01-a.webp",
