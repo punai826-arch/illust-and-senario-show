@@ -13,7 +13,7 @@
   "character": {
     "name": "澪",
     "pronoun": "わたし",
-    "appearance_tags": "1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
+    "appearance_tags": "1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin",
     "image_seed": 1484533269
   },
   "image_model": "dreamshaper",
@@ -167,24 +167,24 @@
     },
     "04-a": {
       "file": "images/20261223-dreamshaper/04-a.webp",
-      "pose_id": 8,
+      "pose_id": 20,
       "seed": 1484533269,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, upper body, standing, shading eyes with one hand, looking up, obsessed, intense stare, furrowed brow, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
-      "placeholder": false
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, kneeling on one knee, one hand extended, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, frantic, wide eyes, strained expression",
+      "placeholder": true
     },
     "06-a": {
       "file": "images/20261223-dreamshaper/06-a.webp",
-      "pose_id": 25,
+      "pose_id": 27,
       "seed": 1484533269,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, lying on stomach, reaching forward, looking up, frantic, wide eyes, strained expression, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
-      "placeholder": false
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, running, arms swinging, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, frantic, wide eyes, strained expression",
+      "placeholder": true
     },
     "07-a": {
       "file": "images/20261223-dreamshaper/07-a.webp",
-      "pose_id": 1,
-      "seed": 1484533270,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, standing, looking up at viewer, hands clasped, regretful, downcast eyes, frown, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
-      "placeholder": false
+      "pose_id": 26,
+      "seed": 1484533269,
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, walking, mid-step, looking up at viewer, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, guilty, teary eyes",
+      "placeholder": true
     }
   }
 }

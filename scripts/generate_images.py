@@ -50,9 +50,9 @@ def build_prompt(sc, slot, rng, tried=()):
     look = sc["character"]["appearance_tags"]
     mood = rng.choice(IMG["phases"][phase])
     if m.get("pose_first"):
-        # Dreamshaperは77トークンで切れるので、背景とポーズを先に書く。
+        # Dreamshaperは77トークンで切れるので、背景・ポーズ・外見を先に書き、切れてもよい表情を最後にする。
         # 外見を先にすると、シード固定ではほぼ同じ姿勢になる
-        parts = [m["prefix"], m["background"], m["camera"], pose["framing"], pose["pose"], mood, look]
+        parts = [m["prefix"], m["background"], m["camera"], pose["framing"], pose["pose"], look, mood]
     else:
         parts = [m["prefix"], m["camera"], look, pose["pose"], pose["framing"], mood, m["background"]]
     # 手がふさがるポーズと矛盾しないよう、小物は表紙だけに持たせる
@@ -134,8 +134,15 @@ def on_pale_background(im, color):
     from rembg import new_session, remove
     on_pale_background.session = getattr(on_pale_background, "session", None) or new_session("isnet-anime")
     cut = clean_alpha(remove(im, session=on_pale_background.session))
-    ratio = sum(cut.getchannel("A").histogram()[128:]) / (im.width * im.height)
-    if not 0.08 <= ratio <= 0.92:
+    alpha = cut.getchannel("A")
+
+    def filled(box):
+        part = alpha.crop(box)
+        return sum(part.histogram()[128:]) / (part.width * part.height)
+
+    # 小さすぎる・大きすぎるもの、左右の端まで背景が残ったものは失敗とみなす
+    sides = min(filled((0, 0, 8, im.height)), filled((im.width - 8, 0, im.width, im.height)))
+    if not 0.08 <= filled((0, 0, im.width, im.height)) <= 0.92 or sides > 0.25:
         return None
     bg = Image.new("RGBA", im.size, color)
     bg.alpha_composite(cut)
@@ -154,14 +161,14 @@ def draw_distinct(backend, sc, slot, rng, color, can_retry):
     """同じ作品のどの絵とも構図が似ていない絵を描く。似たら別のポーズで描き直し、最も似ていないものを使う。"""
     others = [outline(Image.open(ROOT / "site" / v["file"])) for k, v in sc["images"].items()
               if k != slot and not v["placeholder"]]
-    best, tried = None, []
-    for attempt in range(IMG["models"][sc["image_model"]]["max_tries"]):
+    best, tried, m = None, [], IMG["models"][sc["image_model"]]
+    for attempt in range(m["max_tries"]):
         if attempt and not can_retry():
             break
         prompt, pose_id = build_prompt(sc, slot, rng, tried)
         tried.append(pose_id)
         # 顔立ちを寄せるため、シードはなるべく固定する。ポーズを替えるだけで足りないときにずらす
-        seed = sc["character"]["image_seed"] + attempt // 2
+        seed = sc["character"]["image_seed"] + max(0, attempt - m["max_tries"] // 2)
         im = on_pale_background(backend(prompt, seed), color)
         if im is None:
             continue
