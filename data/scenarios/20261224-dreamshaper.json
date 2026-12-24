@@ -1,0 +1,190 @@
+{
+  "id": "20261224-dreamshaper",
+  "title": "塩の井戸",
+  "created": "2026-12-24T12:19:11+09:00",
+  "seed": 1308606554,
+  "season": "真夏",
+  "theme": {
+    "id": "ido",
+    "omission": "井戸の水が塩辛くなったことを言っていない",
+    "scene": "村の共同井戸。つるべの縄が乾き、釣瓶の底に白い塩が残る",
+    "item_tags": "holding a small tin bucket"
+  },
+  "character": {
+    "name": "澪",
+    "pronoun": "わたし",
+    "appearance_tags": "1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
+    "image_seed": 1233718458
+  },
+  "image_model": "dreamshaper",
+  "text_model": "gemma-4-12B-it-qat-Q4",
+  "acts": [
+    "釣瓶の底を磨く",
+    "つるべを磨く",
+    "井戸の蓋を外す"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "phase": "驚き",
+      "sentences": [
+        "「今日も暑いですね」",
+        "とわたしは言った。",
+        "日差しが井戸の縁を白く焼く。"
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "驚き",
+      "sentences": [
+        "喉の奥がひりつく。",
+        "「まだ言えていませんね」",
+        "と、わたしは呟いた。"
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "驚き",
+      "sentences": [
+        "あなたの沈黙は鋭い。",
+        "それは怒りよりも重い。",
+        "「気づいていましたか」"
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "暴走",
+      "sentences": [
+        "「磨けば良くなります」",
+        "と訴えた。",
+        "わたしは布を握りしめる。"
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "暴走",
+      "sentences": [
+        "つるべを力任せにこする。",
+        "縄の繊維が剥がれ、砂が舞う。",
+        "「これでもいいですか」"
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "暴走",
+      "sentences": [
+        "「もう、いいですよね」",
+        "と吐き出した。",
+        "重い蓋を横に転がす。"
+      ]
+    },
+    {
+      "step": 7,
+      "phase": "後悔",
+      "sentences": [
+        "わたしは手を止めた。",
+        "あなたの目は凪いだまま。",
+        "「勝手なことを」"
+      ]
+    },
+    {
+      "step": 8,
+      "phase": "後悔",
+      "sentences": [
+        "「取り返せませんね」",
+        "と、わたしは言った。",
+        "井戸は開いたまま、熱を吸う。"
+      ]
+    },
+    {
+      "step": 9,
+      "phase": "謝罪",
+      "sentences": [
+        "水面を見つめる。",
+        "わたしの過ちで蓋を外した。",
+        "「ごめんなさい」"
+      ]
+    },
+    {
+      "step": 10,
+      "phase": "謝罪",
+      "sentences": [
+        "「本当にごめんなさい」",
+        "と、わたしは頭を下げる。",
+        "蝉時雨が乾いた土を叩く。"
+      ]
+    }
+  ],
+  "images": {
+    "01-a": {
+      "file": "images/20261224-dreamshaper/01-a.webp",
+      "pose_id": 23,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, lying on back, arms spread, looking at viewer, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, stunned, pale face, wide eyes, plain pale background",
+      "placeholder": true
+    },
+    "02-a": {
+      "file": "images/20261224-dreamshaper/02-a.webp",
+      "pose_id": 24,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, lying on side, curled up, looking at viewer, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, shocked, wide eyes, parted lips, plain pale background",
+      "placeholder": true
+    },
+    "03-a": {
+      "file": "images/20261224-dreamshaper/03-a.webp",
+      "pose_id": 8,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, upper body, standing, shading eyes with one hand, looking up, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, stunned, pale face, wide eyes, plain pale background",
+      "placeholder": true
+    },
+    "04-a": {
+      "file": "images/20261224-dreamshaper/04-a.webp",
+      "pose_id": 22,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, lying on back, one arm over forehead, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, obsessed, intense stare, furrowed brow, plain pale background",
+      "placeholder": true
+    },
+    "05-a": {
+      "file": "images/20261224-dreamshaper/05-a.webp",
+      "pose_id": 17,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, sitting sideways on floor, looking over shoulder, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, frantic, wide eyes, strained expression, plain pale background",
+      "placeholder": true
+    },
+    "06-a": {
+      "file": "images/20261224-dreamshaper/06-a.webp",
+      "pose_id": 16,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, wariza, hands on floor, looking up, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, obsessed, intense stare, furrowed brow, plain pale background",
+      "placeholder": true
+    },
+    "07-a": {
+      "file": "images/20261224-dreamshaper/07-a.webp",
+      "pose_id": 4,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, upper body, standing, hand on own chest, looking up at viewer, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, regretful, downcast eyes, frown, plain pale background",
+      "placeholder": true
+    },
+    "08-a": {
+      "file": "images/20261224-dreamshaper/08-a.webp",
+      "pose_id": 14,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, sitting cross-legged, looking up at viewer, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, guilty, teary eyes, plain pale background",
+      "placeholder": true
+    },
+    "09-a": {
+      "file": "images/20261224-dreamshaper/09-a.webp",
+      "pose_id": 3,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, standing, arms behind back, looking up, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, solemn, sorrowful expression, plain pale background",
+      "placeholder": true
+    },
+    "10-a": {
+      "file": "images/20261224-dreamshaper/10-a.webp",
+      "pose_id": 12,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, sitting, seiza, hands on lap, looking up, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, remorseful, teary eyes, plain pale background",
+      "placeholder": true
+    }
+  }
+}

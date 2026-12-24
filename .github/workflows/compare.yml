@@ -1,0 +1,52 @@
+name: シナリオ用モデルの選定テスト
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: Gemma 4 12B QAT, mode: chat, hf: "" }
+          - { label: Wanabi-Novelist-12B Q4_K_M, mode: novel, hf: kawaimasa/Wanabi-Novelist-12B-GGUF }
+    env:
+      LLAMA_TAG: b13642
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: llama
+        with:
+          path: llama-bin
+          key: llama-${{ env.LLAMA_TAG }}-${{ runner.os }}
+      - name: llama.cppをビルド
+        if: steps.llama.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 -b "$LLAMA_TAG" https://github.com/ggml-org/llama.cpp /tmp/llama
+          cmake -S /tmp/llama -B /tmp/llama/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DLLAMA_BUILD_TESTS=OFF
+          cmake --build /tmp/llama/build -j4 --target llama-server
+          mkdir -p llama-bin && cp /tmp/llama/build/bin/llama-server llama-bin/
+      - name: モデルを取得して起動
+        env:
+          HF_REPO: ${{ matrix.hf }}
+        run: |
+          if [ -n "$HF_REPO" ]; then
+            pip install -q huggingface_hub==2.8.0
+            hf download "$HF_REPO" --include "*Q4_K_M*.gguf" --exclude "*imatrix*" --local-dir /tmp/dl
+            mv "$(find /tmp/dl -name '*Q4_K_M*.gguf' | sort | head -1)" /tmp/text.gguf
+          else
+            sh scripts/fetch_text_model.sh /tmp/text.gguf
+          fi
+          llama-bin/llama-server -m /tmp/text.gguf -c 4096 -t 4 -np 1 --port 8080 --jinja --cache-ram 0 --ctx-checkpoints 2 > /tmp/server.log 2>&1 &
+          for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health && exit 0; sleep 2; done
+          cat /tmp/server.log; exit 1
+      - name: 書かせて比べる
+        env:
+          LABEL: ${{ matrix.label }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -o pipefail
+          python3 scripts/compare_text_models.py --mode "$MODE" --label "$LABEL" | tee -a "$GITHUB_STEP_SUMMARY"
