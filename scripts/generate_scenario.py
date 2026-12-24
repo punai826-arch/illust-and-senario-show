@@ -28,32 +28,31 @@ SYSTEM = """あなたは、ご近所の世間話を書くのがうまい日本�
 海が村を沈めるのかどうかは、最後まで決して明かさない。沈むとも沈まないとも書かない。滅亡の原因も説明しない。
 
 指示されるたびに、続きをちょうど3文だけ書きます。
-- 3文のうち2文を、語り手が声に出す台詞にして、それぞれ「」で囲む。残りの1文だけが地の文。
+- 3文とも、語り手が声に出す台詞にして、1文ずつ「」で囲む。地の文、情景や動作の説明、ト書きは一切書かない。
+- 語り手が何をしたかは、「〜しますね」「〜しちゃいました」「あ、割れた」のように、台詞だけで分かるようにする。
 - 台詞は、近所の人に立ち話でこぼすような、くだけた口語にする。「〜ですって」「〜ですよね」「〜しちゃいました」「やだ」「うわ」「だって」のような、口をついて出る言い方を使う。
 - 台詞の中身は、暮らしの細かい損得と世間体にする。食べ物、残りの数、値段、弁償、修理、当番、もらい物、貸し借り、暑さ、腰や肩の痛み、人にどう思われるか。毎回ちがう具体的な物の名前を入れる。
 - 台詞は14字以内で、文として言い終える。詩的な比喩、情緒的な言い回し、終末を語る言葉、しみじみした台詞は使わない。
-- 地の文は、手を動かした事実だけを短く普通の言葉で書く。比喩、擬人法、「沈黙」「静寂」「虚ろ」「溶ける」「響く」のような文学的な言葉は使わない。滅亡や海のことは、ふだんの景色の一部として触れるだけにする。
+- 「沈黙」「静寂」「虚ろ」「溶ける」「響く」のような文学的な言葉は使わない。滅亡や海のことは、わざわざ説明しない。
+- 8番目からは深刻にする。失ったもののせいで、村の誰の暮らしが立ち行かなくなるのかを、残りの数や日数、困る人を挙げて具体的に言う。取り返しはつかない。慰め、解決策、明るい締めくくり、食事の誘いは書かない。言葉づかいは最後まで普段のままにする。
 - 冗談や笑わせる芝居にはしない。語り手は所帯じみたことを、本気で焦りながら言っている。語り手が自分の体を傷つける描写はしない。
 - 1文は{max_s}字以内、3文の合計は{min_t}字以上{max_t}字以内。短い文と長めの文を混ぜ、話す調子を変える。
-- 毎回、指示された出来事を必ず本文の中で起こす。情景だけで終わらせない。
+- 毎回、指示された出来事を必ず本文の中で起こす。世間話だけで終わらせない。
 - 主語と述語の通った、声に出して読める文にする。
-- 地の文は「だ・た・る」で終わる常体。「わ」「のよ」「わね」のような役割語や、甘い褒め言葉は使わない。
+- 「わ」「のよ」「わね」のような役割語や、甘い褒め言葉は使わない。
 - 謝罪の言葉「ごめんなさい」「許して」「申し訳」は、9番目より前では使わない。
 - 前に使った言い回しや語尾を繰り返さない。同じ台詞を二度言わせない。
 - 本文だけを書く。番号や見出しは書かない。
 
 文体の見本（別の話。真似るのは調子だけで、言葉は使わない）:
-「洗濯物、まだ生乾きなんですよ」「柔軟剤も切らしちゃって」わたしは竿を下ろした。
-「雨戸、外しちゃいますね」蝶番がひとつ取れた。「うわ、これ直すの高いのに」"""
+「洗濯物、まだ生乾きなんですよ」「柔軟剤も切らしちゃって」「すぐ取り込みますから」
+「雨戸、外しちゃいますね」「あ、蝶番が取れた」「うわ、これ直すの高いのに」
+「台風の備え、これだけなんです」「裏の家、お年寄り一人なのに」「もう板も残ってません」"""
 
 
-def grammar(narration_at):
-    # 上限ちょうどで切ると語の途中で終わるため、文法は緩めにし、超過は validate_step で弾く
-    n = CFG["max_chars_per_sentence"] + 4
-    # 台詞(q)が2つ、地の文(s)が1つ。地の文の位置は毎回変えて単調さを避ける
-    order = " ".join("s" if i == narration_at else "q" for i in range(3))
-    return ('root ::= ' + order + '\ns ::= c{4,%d} [。？！]\nq ::= "「" c{4,24} "」"\n'
-            'c ::= [ぁ-んァ-ヶ一-龠々ー、…]' % n)
+# 上限ちょうどで切ると語の途中で終わるため、文法は緩めにし、超過は validate_step で弾く
+GRAMMAR = ('root ::= q q q\nq ::= "「" c{4,%d} "？"? "」"\n'
+           'c ::= [ぁ-んァ-ヶ一-龠々ー、…]' % (CFG["max_chars_per_sentence"] + 4))
 
 
 def split_sentences(text, pronoun="わたし"):
@@ -71,7 +70,7 @@ def validate_step(sentences, previous, step):
     errors = []
     if any(ROLE_SPEECH.search(s) for s in sentences):
         errors.append("役割語の語尾")
-    if sum(s.startswith("「") for s in sentences) != 2:
+    if sum(s.startswith("「") for s in sentences) != CFG["sentences_per_step"]:
         errors.append("台詞の数")
     if step < 9 and re.search(r"ごめん|許して|すまな|申し訳", "".join(sentences)):
         errors.append("早すぎる謝罪")
@@ -123,15 +122,12 @@ def generate(url, theme, name, pronoun, seed, max_tries=10):
     acts = dict(zip(("act1", "act2", "act3"), plan.split("\n")))
     messages += [ask, {"role": "assistant", "content": plan}]
     steps, previous, retries = [], [], 0
-    rng = random.Random(seed)
-    narration_at = 2
     for i, role in enumerate(CFG["step_roles"], 1):
-        narration_at = rng.choice([p for p in range(3) if p != narration_at])
-        ask = {"role": "user", "content": f"{i}/10。{role.format(**theme, **acts)}。3文で、地の文は{narration_at + 1}文目だけ。残りの2文は台詞。"}
+        ask = {"role": "user", "content": f"{i}/10。{role.format(**theme, **acts)}。台詞だけを3文。"}
         for attempt in range(max_tries):
-            note = f"（前の案は{'・'.join(errors)}で不採用。1文は10〜15字で）" if attempt else ""
+            note = f"（前の案は{'・'.join(errors)}で不採用。1文は8〜13字で）" if attempt else ""
             retry = {"role": "user", "content": ask["content"] + note}
-            text = chat(url, messages + [retry], seed + i * 100 + attempt, grammar(narration_at))
+            text = chat(url, messages + [retry], seed + i * 100 + attempt, GRAMMAR)
             sentences = split_sentences(text, pronoun)
             errors = validate_step(sentences, previous, i)
             if not errors:
