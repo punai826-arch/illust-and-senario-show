@@ -130,20 +130,6 @@
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, kneeling, palms pressed together, looking up, full body, desperate, serious expression, clenched teeth, simple background, plain pale pastel background, no scenery",
       "placeholder": false
     },
-    "07-a": {
-      "file": "images/20261223-anima/07-a.webp",
-      "pose_id": 16,
-      "seed": 728552788,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, wariza, hands on floor, looking up, full body, hollow expression, looking down, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
-    },
-    "08-a": {
-      "file": "images/20261223-anima/08-a.webp",
-      "pose_id": 30,
-      "seed": 728552788,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, stretching both arms upward, looking up, full body, hollow expression, looking down, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
-    },
     "09-a": {
       "file": "images/20261223-anima/09-a.webp",
       "pose_id": 14,
@@ -185,6 +171,20 @@
       "seed": 728552788,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, arms behind back, looking up, full body, desperate, serious expression, clenched teeth, simple background, plain pale pastel background, no scenery",
       "placeholder": false
+    },
+    "07-a": {
+      "file": "images/20261223-anima/07-a.webp",
+      "pose_id": 18,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, crouching, hands on knees, looking up, full body, guilty, teary eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
+    },
+    "08-a": {
+      "file": "images/20261223-anima/08-a.webp",
+      "pose_id": 30,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, stretching both arms upward, looking up, full body, dejected, sad, downcast eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
     }
   }
 }
