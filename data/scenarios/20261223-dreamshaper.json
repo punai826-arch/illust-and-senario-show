@@ -1,0 +1,190 @@
+{
+  "id": "20261223-dreamshaper",
+  "title": "断たれた線の先",
+  "created": "2026-12-23T17:35:00+09:00",
+  "seed": 22,
+  "season": "真夏",
+  "theme": {
+    "id": "denwa",
+    "omission": "隣の村が電話に出なくなったことを言っていない",
+    "scene": "公民館の黒電話の前。扇風機が首を振り、受話器だけが重い",
+    "item_tags": "holding an old telephone receiver"
+  },
+  "character": {
+    "name": "澪",
+    "pronoun": "わたし",
+    "appearance_tags": "1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back",
+    "image_seed": 1484533269
+  },
+  "image_model": "dreamshaper",
+  "text_model": "gemma-4-12B-it-qat-Q4",
+  "acts": [
+    "お茶を淹れる",
+    "受話器を磨く",
+    "電話線を切る"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "phase": "驚き",
+      "sentences": [
+        "「お茶、淹れましたよ」",
+        "置いてある湯呑みに茶葉を落とす。",
+        "扇風機が回る音だけが響く。"
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "驚き",
+      "sentences": [
+        "喉の奥が熱くなる。",
+        "「まだ、言わなきゃ」",
+        "古い電話線が軋んだ。"
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "驚き",
+      "sentences": [
+        "「怒ってるんですね」",
+        "あなたは動かない。",
+        "沈黙が重く、湿った空気を支配する。"
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "暴走",
+      "sentences": [
+        "湯呑みの中に熱い湯を注ぐ。",
+        "立ち上る湯気が顔をかすめた。",
+        "「熱いので気をつけて」"
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "暴走",
+      "sentences": [
+        "「磨けばいいですね」",
+        "布を手に取った。",
+        "黒い受話器の表面を何度もこする。"
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "暴走",
+      "sentences": [
+        "ハサミを握りしめる。",
+        "「切っちゃいました」",
+        "外へ続く線が断たれた。"
+      ]
+    },
+    {
+      "step": 7,
+      "phase": "後悔",
+      "sentences": [
+        "あなたの目は静かだった。",
+        "わたしが勝手に怯えていたのだ。",
+        "「勝手に怖がってた」"
+      ]
+    },
+    {
+      "step": 8,
+      "phase": "後悔",
+      "sentences": [
+        "「戻せなくなりました」",
+        "切れた線を見つめる。",
+        "指先がかすかに震えた。"
+      ]
+    },
+    {
+      "step": 9,
+      "phase": "謝罪",
+      "sentences": [
+        "線を切ったことを謝ります。",
+        "「勝手に怒ったと思って」",
+        "壊れた繋がりを、わたしは直せない。"
+      ]
+    },
+    {
+      "step": 10,
+      "phase": "謝罪",
+      "sentences": [
+        "蝉時雨が耳の奥まで届く。",
+        "光が、無人の道を白く焼き切った。",
+        "「本当にごめんなさい」"
+      ]
+    }
+  ],
+  "images": {
+    "01-a": {
+      "file": "images/20261223-dreamshaper/01-a.webp",
+      "pose_id": 17,
+      "seed": 1484533269,
+      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, sitting sideways on floor, looking over shoulder, full body, stunned, pale face, wide eyes, plain pale background",
+      "placeholder": true
+    },
+    "02-a": {
+      "file": "images/20261223-dreamshaper/02-a.webp",
+      "pose_id": 30,
+      "seed": 1484533269,
+      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, standing, stretching both arms upward, looking up, full body, stunned, pale face, wide eyes, plain pale background",
+      "placeholder": true
+    },
+    "03-a": {
+      "file": "images/20261223-dreamshaper/03-a.webp",
+      "pose_id": 29,
+      "seed": 1484533269,
+      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, stumbling, off balance, arms out, full body, anxious, tense expression, plain pale background",
+      "placeholder": true
+    },
+    "04-a": {
+      "file": "images/20261223-dreamshaper/04-a.webp",
+      "pose_id": 26,
+      "seed": 1484533269,
+      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, walking, mid-step, looking up at viewer, full body, frantic, strained expression, heavy breathing, plain pale background",
+      "placeholder": true
+    },
+    "05-a": {
+      "file": "images/20261223-dreamshaper/05-a.webp",
+      "pose_id": 23,
+      "seed": 1484533269,
+      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, lying on back, arms spread, looking at viewer, full body, desperate, serious expression, clenched teeth, plain pale background",
+      "placeholder": true
+    },
+    "06-a": {
+      "file": "images/20261223-dreamshaper/06-a.webp",
+      "pose_id": 15,
+      "seed": 1484533269,
+      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, sitting on floor, leaning back on hands, looking up, full body, obsessed, intense stare, sweating, plain pale background",
+      "placeholder": true
+    },
+    "07-a": {
+      "file": "images/20261223-dreamshaper/07-a.webp",
+      "pose_id": 20,
+      "seed": 1484533269,
+      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, kneeling on one knee, one hand extended, full body, guilty, teary eyes, plain pale background",
+      "placeholder": true
+    },
+    "08-a": {
+      "file": "images/20261223-dreamshaper/08-a.webp",
+      "pose_id": 9,
+      "seed": 1484533269,
+      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, standing, hand gripping own arm, looking away, upper body, regretful, downcast eyes, frown, plain pale background",
+      "placeholder": true
+    },
+    "09-a": {
+      "file": "images/20261223-dreamshaper/09-a.webp",
+      "pose_id": 25,
+      "seed": 1484533269,
+      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, lying on stomach, reaching forward, looking up, full body, solemn, sorrowful expression, plain pale background",
+      "placeholder": true
+    },
+    "10-a": {
+      "file": "images/20261223-dreamshaper/10-a.webp",
+      "pose_id": 3,
+      "seed": 1484533269,
+      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, standing, arms behind back, looking up, full body, remorseful, teary eyes, plain pale background",
+      "placeholder": true
+    }
+  }
+}

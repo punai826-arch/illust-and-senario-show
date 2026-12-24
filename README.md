@@ -1,1 +1,37 @@
-# illust-and-senario-show
+# 真夏の読み違い
+
+語り手があなたの沈黙を深読みし、驚き、暴走し、後悔し、謝る。舞台は、人類がほとんど滅亡し、海に沈むかどうかも分からない日本の田舎の村。普段の言葉で語る、1本60秒の掌編が流れ続けるサイトです。訪問者は何も操作しません。
+
+## 最初に一度だけすること
+
+1. この一式をリポジトリの直下に置き、`main` に入れる（`.github` も含む）。
+2. Settings → Pages → Source を「GitHub Actions」にする。
+3. Actions の「イラスト生成」を手動実行する。見本2本の仮の絵が本物に置き換わり、4回分で10枚がそろって公開される。
+
+以後は自動です（シナリオは月・木、イラストは毎日。日本時間の早朝）。
+
+## 手元で画面だけ確かめる
+
+    python3 scripts/assemble.py --preview   # 見本2本を仮の絵で見る
+    python3 -m http.server -d site
+
+仮の絵は公開されません。新しいシナリオに仮の絵を付けるには `pip install pillow` のうえで
+`python3 scripts/generate_images.py --model anima --placeholder --count 10` を使います。
+
+## 決まりごと
+
+- 1シナリオ＝10ステップ×3文＝60秒。3文で42字以内、1文18字以内（`config/settings.json`）。
+- 3文のうち1文は「」の台詞。普段の話し言葉で書く。暴走は滑稽にしない（`scripts/generate_scenario.py` の `SYSTEM`）。
+- 世界設定は1つに固定（`config/settings.json` の `world`）。海に沈むかどうかは明かさない。場所と題材は `config/themes.json` の8種から乱数で選ぶ。
+- 1人のキャラクターは、AnimaかDreamshaperのどちらか一方だけで描く。
+- 構図は常に俯瞰。ポーズは `config/poses.json` の30種から乱数で選ぶ。
+- 背景は人物を切り抜いて淡い単色に載せる。
+- 1枚目の絵が10枚そろったシナリオだけが公開される。その後の10枚は別構図、最後の1枚は表紙（いまは保存のみ）。
+
+## モデルとライセンス
+
+| 用途 | モデル | ライセンス |
+| --- | --- | --- |
+| シナリオ | Gemma 4 12B（QAT 4bit） | Apache 2.0 |
+| イラスト | Anima Turbo v1.2 | CircleStone Labs 非商用（生成画像は対象外） |
+| イラスト | LCM Dreamshaper v7（int8） | MIT |

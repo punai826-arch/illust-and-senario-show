@@ -1,0 +1,152 @@
+[
+ {
+  "id": 1,
+  "pose": "standing, looking up at viewer, hands clasped",
+  "framing": "full body"
+ },
+ {
+  "id": 2,
+  "pose": "standing, one hand reaching up toward viewer",
+  "framing": "upper body"
+ },
+ {
+  "id": 3,
+  "pose": "standing, arms behind back, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 4,
+  "pose": "standing, hand on own chest, looking up at viewer",
+  "framing": "upper body"
+ },
+ {
+  "id": 5,
+  "pose": "standing, one hand raised toward viewer, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 6,
+  "pose": "standing, both hands covering mouth, looking up",
+  "framing": "upper body"
+ },
+ {
+  "id": 7,
+  "pose": "standing, arms spread wide, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 8,
+  "pose": "standing, shading eyes with one hand, looking up",
+  "framing": "upper body"
+ },
+ {
+  "id": 9,
+  "pose": "standing, hand gripping own arm, looking away",
+  "framing": "upper body"
+ },
+ {
+  "id": 10,
+  "pose": "standing, leaning forward, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 11,
+  "pose": "sitting on floor, hugging knees, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 12,
+  "pose": "sitting, seiza, hands on lap, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 13,
+  "pose": "seiza, bowing deeply, head down",
+  "framing": "full body"
+ },
+ {
+  "id": 14,
+  "pose": "sitting cross-legged, looking up at viewer",
+  "framing": "full body"
+ },
+ {
+  "id": 15,
+  "pose": "sitting on floor, leaning back on hands, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 16,
+  "pose": "wariza, hands on floor, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 17,
+  "pose": "sitting sideways on floor, looking over shoulder",
+  "framing": "full body"
+ },
+ {
+  "id": 18,
+  "pose": "crouching, hands on knees, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 19,
+  "pose": "crouching, holding head with both hands",
+  "framing": "full body"
+ },
+ {
+  "id": 20,
+  "pose": "kneeling on one knee, one hand extended",
+  "framing": "full body"
+ },
+ {
+  "id": 21,
+  "pose": "kneeling, palms pressed together, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 22,
+  "pose": "lying on back, one arm over forehead",
+  "framing": "full body"
+ },
+ {
+  "id": 23,
+  "pose": "lying on back, arms spread, looking at viewer",
+  "framing": "full body"
+ },
+ {
+  "id": 24,
+  "pose": "lying on side, curled up, looking at viewer",
+  "framing": "full body"
+ },
+ {
+  "id": 25,
+  "pose": "lying on stomach, reaching forward, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 26,
+  "pose": "walking, mid-step, looking up at viewer",
+  "framing": "full body"
+ },
+ {
+  "id": 27,
+  "pose": "running, arms swinging, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 28,
+  "pose": "turning around, clothes fluttering, looking up",
+  "framing": "full body"
+ },
+ {
+  "id": 29,
+  "pose": "stumbling, off balance, arms out",
+  "framing": "full body"
+ },
+ {
+  "id": 30,
+  "pose": "standing, stretching both arms upward, looking up",
+  "framing": "full body"
+ }
+]

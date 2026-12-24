@@ -1,0 +1,41 @@
+{
+  "phases": {
+    "驚き": [
+      "shocked, wide eyes, parted lips",
+      "anxious, tense expression",
+      "stunned, pale face, wide eyes"
+    ],
+    "暴走": [
+      "desperate, serious expression, clenched teeth",
+      "obsessed, intense stare, sweating",
+      "frantic, strained expression, heavy breathing"
+    ],
+    "後悔": [
+      "regretful, downcast eyes, frown",
+      "hollow expression, looking down",
+      "guilty, teary eyes"
+    ],
+    "謝罪": [
+      "remorseful, teary eyes",
+      "solemn, sorrowful expression"
+    ]
+  },
+  "models": {
+    "anima": {
+      "prefix": "masterpiece, best quality, score_7, safe, anime illustration",
+      "width": 768,
+      "height": 768,
+      "steps": 8,
+      "camera": "from above, high angle view, overhead shot, foreshortening",
+      "background": "simple background, plain pale pastel background, no scenery"
+    },
+    "dreamshaper": {
+      "prefix": "anime illustration, flat color",
+      "width": 512,
+      "height": 512,
+      "steps": 4,
+      "camera": "from above, high angle",
+      "background": "plain pale background"
+    }
+  }
+}

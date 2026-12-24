@@ -1,0 +1,42 @@
+name: シナリオ生成
+on:
+  schedule:
+    - cron: "10 18 * * 0" # 月曜 3:10 JST → Anima用
+    - cron: "10 18 * * 3" # 木曜 3:10 JST → Dreamshaper用
+  workflow_dispatch:
+    inputs:
+      image_model:
+        type: choice
+        options: [anima, dreamshaper]
+        required: true
+permissions:
+  contents: write
+jobs:
+  write:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      IMAGE_MODEL: ${{ inputs.image_model || (github.event.schedule == '10 18 * * 0' && 'anima' || 'dreamshaper') }}
+      LLAMA_TAG: b13642
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: llama
+        with:
+          path: llama-bin
+          key: llama-${{ env.LLAMA_TAG }}-${{ runner.os }}
+      - name: llama.cppをビルド
+        if: steps.llama.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 -b "$LLAMA_TAG" https://github.com/ggml-org/llama.cpp /tmp/llama
+          cmake -S /tmp/llama -B /tmp/llama/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DLLAMA_BUILD_TESTS=OFF
+          cmake --build /tmp/llama/build -j4 --target llama-server
+          mkdir -p llama-bin && cp /tmp/llama/build/bin/llama-server llama-bin/
+      - name: モデルを取得して起動
+        run: |
+          sh scripts/fetch_text_model.sh /tmp/text.gguf
+          llama-bin/llama-server -m /tmp/text.gguf -c 4096 -t 4 -np 1 --port 8080 --jinja --cache-ram 0 --ctx-checkpoints 2 > /tmp/server.log 2>&1 &
+          for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health && exit 0; sleep 2; done
+          cat /tmp/server.log; exit 1
+      - run: python3 scripts/generate_scenario.py --image-model "$IMAGE_MODEL" --text-model gemma-4-12B-it-qat-Q4
+      - run: sh scripts/push.sh "シナリオを追加（$IMAGE_MODEL）"

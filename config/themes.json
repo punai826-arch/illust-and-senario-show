@@ -1,0 +1,10 @@
+[
+  {"id": "ido", "omission": "井戸の水が塩辛くなったことを言っていない", "scene": "村の共同井戸。つるべの縄が乾き、釣瓶の底に白い塩が残る", "item_tags": "holding a small tin bucket"},
+  {"id": "bus", "omission": "バスがもう来ないことを言っていない", "scene": "田んぼの中のバス停。時刻表は日に焼け、稲だけが伸びている", "item_tags": "holding an old bus ticket"},
+  {"id": "kairanban", "omission": "回覧板を三日止めている", "scene": "空き家の並ぶ坂道。どの家の郵便受けにも、蝉の抜け殻がある", "item_tags": "holding a clipboard"},
+  {"id": "kome", "omission": "米がもう少ししかないことを言っていない", "scene": "農協の倉庫。米袋の数より、棚の空きのほうが多い", "item_tags": "holding a small cloth rice bag"},
+  {"id": "yakuba", "omission": "潮位の記録を先週から付けていない", "scene": "職員のいない村役場。壁の潮位表に、赤鉛筆の線が途中まで引かれている", "item_tags": "holding a red pencil and a notebook"},
+  {"id": "denwa", "omission": "隣の村が電話に出なくなったことを言っていない", "scene": "公民館の黒電話の前。扇風機が首を振り、受話器だけが重い", "item_tags": "holding an old telephone receiver"},
+  {"id": "hatake", "omission": "借りた鎌を返していない", "scene": "海の見える段々畑。いちばん下の一枚が、濡れているようにも見える", "item_tags": "holding a straw hat"},
+  {"id": "gakko", "omission": "預かった家の鍵をなくしたことを言っていない", "scene": "子どものいない分校。朝顔の鉢だけが、昇降口に並んでいる", "item_tags": "holding a small key ring"}
+]

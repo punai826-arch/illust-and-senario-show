@@ -1,0 +1,42 @@
+name: イラスト生成
+on:
+  schedule:
+    - cron: "40 19 * * *" # 毎日 4:40 JST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [anima, dreamshaper]
+    concurrency: images-${{ matrix.model }}
+    env:
+      MODELS_DIR: ${{ github.workspace }}/models
+      SD_CLI: ${{ github.workspace }}/sd-bin/sd-cli
+      SD_TAG: master-1288-addada6
+      SD_ZIP: sd-master-addada6-bin-Linux-Ubuntu-24.04-x86_64.zip
+      SD_SHA256: 919569945b991605dd33465ed0fad4223017cf2f2eed53d2ee2895b97a9981cd
+      U2NET_HOME: ${{ github.workspace }}/models/rembg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            models
+            sd-bin
+          key: ${{ matrix.model }}-v1
+      - name: モデルを取得（キャッシュが無いときだけ）
+        run: sh scripts/fetch_image_model.sh "${{ matrix.model }}"
+      - run: python scripts/generate_images.py --model "${{ matrix.model }}"
+        timeout-minutes: 120
+      - if: always() # 途中で止まっても、できた分は保存する
+        run: sh scripts/push.sh "イラストを追加（${{ matrix.model }}）"

@@ -1,0 +1,5 @@
+models/
+sd-bin/
+llama-bin/
+__pycache__/
+site/shows.json

@@ -1,0 +1,190 @@
+{
+  "id": "20261223-anima",
+  "title": "塩の井戸",
+  "created": "2026-12-23T17:35:00+09:00",
+  "seed": 111,
+  "season": "真夏",
+  "theme": {
+    "id": "ido",
+    "omission": "井戸の水が塩辛くなったことを言っていない",
+    "scene": "村の共同井戸。つるべの縄が乾き、釣瓶の底に白い塩が残る",
+    "item_tags": "holding a small tin bucket"
+  },
+  "character": {
+    "name": "澪",
+    "pronoun": "わたし",
+    "appearance_tags": "1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back",
+    "image_seed": 728552788
+  },
+  "image_model": "anima",
+  "text_model": "gemma-4-12B-it-qat-Q4",
+  "acts": [
+    "つるべを磨く",
+    "つるべを海へ捨てる",
+    "井戸の蓋を外す"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "phase": "驚き",
+      "sentences": [
+        "蝉の声が、熱を帯びた空に溶ける。",
+        "「今日は暑いですね」",
+        "あなたは動かない。"
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "驚き",
+      "sentences": [
+        "喉の奥が熱く詰まる。",
+        "塩の味が舌の裏に残った。",
+        "「まだ言っていませんでしたね」"
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "驚き",
+      "sentences": [
+        "あなたの沈黙は重い。",
+        "「そんなに怒ってるんですか」",
+        "目は何も映さない。"
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "暴走",
+      "sentences": [
+        "「つるべを磨きます」",
+        "わたしは布を握った。",
+        "砂を払う指が震える。"
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "暴走",
+      "sentences": [
+        "縄を解く手が速い。",
+        "「これ、捨てていいですか」",
+        "つるべを海へ投げた。"
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "暴走",
+      "sentences": [
+        "蓋を外すと底が見えた。",
+        "井戸から湿った風が吹く。",
+        "「もう、何もありません」"
+      ]
+    },
+    {
+      "step": 7,
+      "phase": "後悔",
+      "sentences": [
+        "「勝手なことを思いました」",
+        "あなたは怒ってはいなかった。",
+        "わたしは震える手で蓋を置く。"
+      ]
+    },
+    {
+      "step": 8,
+      "phase": "後悔",
+      "sentences": [
+        "空の井戸が虚ろだ。",
+        "「取り返せませんね」",
+        "つるべの跡だけが残る。"
+      ]
+    },
+    {
+      "step": 9,
+      "phase": "謝罪",
+      "sentences": [
+        "誤解で井戸を壊した。",
+        "つるべも海に捨てた。",
+        "「ごめんなさい」"
+      ]
+    },
+    {
+      "step": 10,
+      "phase": "謝罪",
+      "sentences": [
+        "太陽がすべてを白く焼く。",
+        "「本当にすみません」",
+        "蝉が鳴り続けている。"
+      ]
+    }
+  ],
+  "images": {
+    "01-a": {
+      "file": "images/20261223-anima/01-a.webp",
+      "pose_id": 24,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, lying on side, curled up, looking at viewer, full body, anxious, tense expression, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
+    },
+    "02-a": {
+      "file": "images/20261223-anima/02-a.webp",
+      "pose_id": 8,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, standing, shading eyes with one hand, looking up, upper body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
+    },
+    "03-a": {
+      "file": "images/20261223-anima/03-a.webp",
+      "pose_id": 30,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, standing, stretching both arms upward, looking up, full body, anxious, tense expression, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
+    },
+    "04-a": {
+      "file": "images/20261223-anima/04-a.webp",
+      "pose_id": 4,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, standing, hand on own chest, looking up at viewer, upper body, desperate, serious expression, clenched teeth, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
+    },
+    "05-a": {
+      "file": "images/20261223-anima/05-a.webp",
+      "pose_id": 15,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, sitting on floor, leaning back on hands, looking up, full body, desperate, serious expression, clenched teeth, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
+    },
+    "06-a": {
+      "file": "images/20261223-anima/06-a.webp",
+      "pose_id": 22,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, lying on back, one arm over forehead, full body, frantic, strained expression, heavy breathing, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
+    },
+    "07-a": {
+      "file": "images/20261223-anima/07-a.webp",
+      "pose_id": 25,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, lying on stomach, reaching forward, looking up, full body, hollow expression, looking down, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
+    },
+    "08-a": {
+      "file": "images/20261223-anima/08-a.webp",
+      "pose_id": 27,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, running, arms swinging, looking up, full body, guilty, teary eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
+    },
+    "09-a": {
+      "file": "images/20261223-anima/09-a.webp",
+      "pose_id": 14,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, sitting cross-legged, looking up at viewer, full body, solemn, sorrowful expression, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
+    },
+    "10-a": {
+      "file": "images/20261223-anima/10-a.webp",
+      "pose_id": 17,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, sitting sideways on floor, looking over shoulder, full body, remorseful, teary eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
+    }
+  }
+}
