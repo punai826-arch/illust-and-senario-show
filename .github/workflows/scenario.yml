@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "10 18 * * 0" # 月曜 3:10 JST → Anima用
     - cron: "10 18 * * 3" # 木曜 3:10 JST → Dreamshaper用
+  push: # 試運転用。マージ前に外す
+    branches: [claude/project-thread-kyx4ha]
+    paths: [.github/workflows/scenario.yml]
   workflow_dispatch:
     inputs:
       image_model:

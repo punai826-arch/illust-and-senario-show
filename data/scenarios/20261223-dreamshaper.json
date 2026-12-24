@@ -13,7 +13,7 @@
   "character": {
     "name": "澪",
     "pronoun": "わたし",
-    "appearance_tags": "1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back",
+    "appearance_tags": "1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white summer dress, small sunflower hairpin",
     "image_seed": 1484533269
   },
   "image_model": "dreamshaper",
@@ -116,27 +116,6 @@
     }
   ],
   "images": {
-    "01-a": {
-      "file": "images/20261223-dreamshaper/01-a.webp",
-      "pose_id": 8,
-      "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, standing, shading eyes with one hand, looking up, upper body, shocked, wide eyes, parted lips, plain pale background",
-      "placeholder": false
-    },
-    "02-a": {
-      "file": "images/20261223-dreamshaper/02-a.webp",
-      "pose_id": 7,
-      "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, standing, arms spread wide, looking up, full body, anxious, tense expression, plain pale background",
-      "placeholder": false
-    },
-    "03-a": {
-      "file": "images/20261223-dreamshaper/03-a.webp",
-      "pose_id": 19,
-      "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, crouching, holding head with both hands, full body, anxious, tense expression, plain pale background",
-      "placeholder": false
-    },
     "04-a": {
       "file": "images/20261223-dreamshaper/04-a.webp",
       "pose_id": 26,

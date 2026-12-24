@@ -13,7 +13,7 @@
   "character": {
     "name": "澪",
     "pronoun": "わたし",
-    "appearance_tags": "1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back",
+    "appearance_tags": "1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon",
     "image_seed": 728552788
   },
   "image_model": "anima",
@@ -116,27 +116,6 @@
     }
   ],
   "images": {
-    "01-a": {
-      "file": "images/20261223-anima/01-a.webp",
-      "pose_id": 2,
-      "seed": 728552788,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, standing, one hand reaching up toward viewer, upper body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
-    },
-    "02-a": {
-      "file": "images/20261223-anima/02-a.webp",
-      "pose_id": 23,
-      "seed": 728552788,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, lying on back, arms spread, looking at viewer, full body, anxious, tense expression, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
-    },
-    "03-a": {
-      "file": "images/20261223-anima/03-a.webp",
-      "pose_id": 8,
-      "seed": 728552788,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, standing, shading eyes with one hand, looking up, upper body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
-    },
     "04-a": {
       "file": "images/20261223-anima/04-a.webp",
       "pose_id": 4,

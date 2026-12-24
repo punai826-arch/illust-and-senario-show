@@ -93,7 +93,7 @@ class Placeholder:
 
     def __call__(self, prompt, seed):
         r = random.Random(seed)
-        hue = (sum(map(ord, prompt.split("adult, ")[1][:12])) % 100) / 100
+        hue = (sum(map(ord, prompt.split("solo, ")[1][:24])) % 100) / 100
         body = tuple(int(c * 255) for c in colorsys.hls_to_rgb(hue, .62, .35))
         im = Image.new("RGB", (768, 768), "white")
         d = ImageDraw.Draw(im)
@@ -109,11 +109,26 @@ class Placeholder:
         return im
 
 
+def clean_alpha(cut):
+    """人物の周りに残る薄い影と、離れた切れ端を消す。"""
+    import numpy as np
+    from scipy import ndimage
+    a = np.asarray(cut.getchannel("A")).astype(np.float32)
+    a = np.clip((a - 100) * 255 / 110, 0, 255).astype(np.uint8)
+    labels, n = ndimage.label(a > 0)
+    if n > 1:
+        sizes = np.bincount(labels.ravel())[1:]
+        small = 1 + np.flatnonzero(sizes < sizes.max() * 0.03)
+        a[np.isin(labels, small)] = 0
+    cut.putalpha(Image.fromarray(a))
+    return cut
+
+
 def on_pale_background(im, color):
     """人物だけを切り抜いて淡い単色に載せる。背景の条件を生成の当たり外れに任せない。"""
     from rembg import new_session, remove
     on_pale_background.session = getattr(on_pale_background, "session", None) or new_session("isnet-anime")
-    cut = remove(im, session=on_pale_background.session)
+    cut = clean_alpha(remove(im, session=on_pale_background.session))
     ratio = sum(cut.getchannel("A").histogram()[128:]) / (im.width * im.height)
     if not 0.08 <= ratio <= 0.92:
         return None

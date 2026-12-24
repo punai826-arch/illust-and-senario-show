@@ -1,9 +1,6 @@
 name: シナリオ用モデルの選定テスト
 on:
   workflow_dispatch:
-  push: # 試運転用。マージ前に外す
-    branches: [claude/project-thread-kyx4ha]
-    paths: [.github/workflows/compare.yml]
 permissions:
   contents: read
 jobs:

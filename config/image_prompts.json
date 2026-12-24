@@ -30,7 +30,7 @@
       "background": "simple background, plain pale pastel background, no scenery"
     },
     "dreamshaper": {
-      "prefix": "anime illustration, flat color",
+      "prefix": "anime screencap, cel shading, flat color",
       "width": 512,
       "height": 512,
       "steps": 4,

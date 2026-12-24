@@ -9,7 +9,7 @@ PARTS = json.loads((pathlib.Path(__file__).resolve().parent.parent
 def make_character(rng):
     pick = {k: rng.choice(v) for k, v in PARTS.items()}
     person = pick["person"]
-    tags = [person["tag"], "solo", "adult", pick["hair_color"] + " hair", pick["hair_style"],
+    tags = [person["tag"], "solo", person["adult"], pick["hair_color"] + " hair", pick["hair_style"],
             pick["eyes"] + " eyes", rng.choice(person["outfits"]), pick["accessory"]]
     return {"name": rng.choice(person["names"]), "pronoun": person["pronoun"],
             "appearance_tags": ", ".join(tags), "image_seed": rng.randrange(2**31)}
