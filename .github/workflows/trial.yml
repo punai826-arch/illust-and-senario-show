@@ -1,0 +1,47 @@
+name: Dreamshaperの調整（一時的）
+on:
+  push:
+    branches: [claude/project-thread-kyx4ha]
+    paths: [.github/workflows/trial.yml]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MODELS_DIR: ${{ github.workspace }}/models
+      SD_CLI: ${{ github.workspace }}/sd-bin/sd-cli
+      U2NET_HOME: ${{ github.workspace }}/models/rembg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            models
+            sd-bin
+          key: dreamshaper-v1
+      - run: sh scripts/fetch_image_model.sh dreamshaper
+      - run: |
+          mkdir out
+          PYTHONPATH=scripts python - <<'P'
+          import json, generate_images as g
+          m = g.IMG["models"]["dreamshaper"]; pipe = g.Dreamshaper(m)
+          sc = json.load(open("data/scenarios/20261223-dreamshaper.json")); look = sc["character"]["appearance_tags"]; base = sc["character"]["image_seed"]
+          # 立って両腕を広げる / 頭を抱えてしゃがむ / 仰向け / 走る
+          for pid in (7, 19, 23, 27):
+              p = next(x for x in g.POSES if x["id"] == pid)
+              text = ", ".join([m["prefix"], m["camera"], p["framing"], p["pose"], look, "anxious, tense expression", m["background"]])
+              for mode, seed in (("fixed", base), ("varied", base + pid)):
+                  g.on_pale_background(pipe(text, seed), "#F3F5E9").save(f"out/{pid:02d}-{mode}.webp")
+          P
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trial
+          path: out
+          retention-days: 3
