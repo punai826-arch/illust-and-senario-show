@@ -118,31 +118,17 @@
   "images": {
     "04-a": {
       "file": "images/20261223-dreamshaper/04-a.webp",
-      "pose_id": 26,
+      "pose_id": 28,
       "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, walking, mid-step, looking up at viewer, full body, frantic, strained expression, heavy breathing, plain pale background",
-      "placeholder": true
-    },
-    "05-a": {
-      "file": "images/20261223-dreamshaper/05-a.webp",
-      "pose_id": 23,
-      "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, lying on back, arms spread, looking at viewer, full body, desperate, serious expression, clenched teeth, plain pale background",
-      "placeholder": true
-    },
-    "06-a": {
-      "file": "images/20261223-dreamshaper/06-a.webp",
-      "pose_id": 15,
-      "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, sitting on floor, leaning back on hands, looking up, full body, obsessed, intense stare, sweating, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, turning around, clothes fluttering, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, desperate, serious expression, clenched teeth, plain pale background",
+      "placeholder": false
     },
     "07-a": {
       "file": "images/20261223-dreamshaper/07-a.webp",
-      "pose_id": 20,
+      "pose_id": 15,
       "seed": 1484533269,
-      "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, kneeling on one knee, one hand extended, full body, guilty, teary eyes, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting on floor, leaning back on hands, looking up, dejected, sad, downcast eyes, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
+      "placeholder": false
     },
     "08-a": {
       "file": "images/20261223-dreamshaper/08-a.webp",
@@ -184,6 +170,20 @@
       "pose_id": 19,
       "seed": 1484533269,
       "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, crouching, holding head with both hands, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, stunned, pale face, wide eyes, plain pale background",
+      "placeholder": false
+    },
+    "05-a": {
+      "file": "images/20261223-dreamshaper/05-a.webp",
+      "pose_id": 13,
+      "seed": 1484533269,
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, seiza, bowing deeply, head down, desperate, serious expression, clenched teeth, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
+      "placeholder": false
+    },
+    "06-a": {
+      "file": "images/20261223-dreamshaper/06-a.webp",
+      "pose_id": 12,
+      "seed": 1484533269,
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting, seiza, hands on lap, looking up, obsessed, intense stare, furrowed brow, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
       "placeholder": false
     }
   }

@@ -130,33 +130,19 @@
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, kneeling, palms pressed together, looking up, full body, desperate, serious expression, clenched teeth, simple background, plain pale pastel background, no scenery",
       "placeholder": false
     },
-    "07-a": {
-      "file": "images/20261223-anima/07-a.webp",
-      "pose_id": 16,
-      "seed": 728552788,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, wariza, hands on floor, looking up, full body, hollow expression, looking down, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
-    },
-    "08-a": {
-      "file": "images/20261223-anima/08-a.webp",
-      "pose_id": 30,
-      "seed": 728552788,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, stretching both arms upward, looking up, full body, hollow expression, looking down, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
-    },
     "09-a": {
       "file": "images/20261223-anima/09-a.webp",
-      "pose_id": 14,
+      "pose_id": 30,
       "seed": 728552788,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, sitting cross-legged, looking up at viewer, full body, solemn, sorrowful expression, simple background, plain pale pastel background, no scenery",
-      "placeholder": true
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, stretching both arms upward, looking up, full body, solemn, sorrowful expression, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
     },
     "10-a": {
       "file": "images/20261223-anima/10-a.webp",
-      "pose_id": 17,
+      "pose_id": 25,
       "seed": 728552788,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, straw hat on back, sitting sideways on floor, looking over shoulder, full body, remorseful, teary eyes, simple background, plain pale pastel background, no scenery",
-      "placeholder": true
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, lying on stomach, reaching forward, looking up, full body, remorseful, teary eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
     },
     "01-a": {
       "file": "images/20261223-anima/01-a.webp",
@@ -184,6 +170,34 @@
       "pose_id": 3,
       "seed": 728552788,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, arms behind back, looking up, full body, desperate, serious expression, clenched teeth, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "07-a": {
+      "file": "images/20261223-anima/07-a.webp",
+      "pose_id": 23,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, lying on back, arms spread, looking at viewer, full body, guilty, teary eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "08-a": {
+      "file": "images/20261223-anima/08-a.webp",
+      "pose_id": 28,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, turning around, clothes fluttering, looking up, full body, regretful, downcast eyes, frown, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "01-b": {
+      "file": "images/20261223-anima/01-b.webp",
+      "pose_id": 1,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, looking up at viewer, hands clasped, full body, anxious, tense expression, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "02-b": {
+      "file": "images/20261223-anima/02-b.webp",
+      "pose_id": 26,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, walking, mid-step, looking up at viewer, full body, shocked, wide eyes, parted lips, simple background, plain pale pastel background, no scenery",
       "placeholder": false
     }
   }
