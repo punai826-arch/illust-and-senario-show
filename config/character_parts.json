@@ -1,12 +1,12 @@
 {
   "person": [
     {"tag": "1girl", "adult": "adult woman", "pronoun": "わたし", "names": ["澪", "千夏", "凪沙", "灯子", "紗夜"],
-     "outfits": ["white summer dress", "navy yukata with morning glory pattern", "pale blue blouse and long white skirt"]},
+     "outfits": ["white short-sleeved high-neck dress", "navy yukata with morning glory pattern", "pale blue blouse and long white skirt"]},
     {"tag": "1boy", "adult": "adult man", "pronoun": "ぼく", "names": ["透", "蓮司", "湊", "夏生", "朔"],
      "outfits": ["white linen shirt and beige trousers", "indigo jinbei", "pale green short-sleeved shirt and dark trousers"]}
   ],
   "hair_color": ["black", "dark brown", "silver", "chestnut", "ash blue"],
   "hair_style": ["short bob cut", "medium wavy hair", "neat short hair", "low ponytail"],
   "eyes": ["amber", "deep blue", "green", "grey", "brown"],
-  "accessory": ["round glasses", "small sunflower hairpin", "thin red wristband", "blue ribbon"]
+  "accessory": ["round glasses", "small yellow hairpin", "thin red wristband", "blue ribbon"]
 }

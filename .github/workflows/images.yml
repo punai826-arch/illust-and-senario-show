@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push: # 試運転用。マージ前に外す
     branches: [claude/project-thread-kyx4ha]
-    paths: [config/image_prompts.json]
+    paths: [.github/workflows/images.yml]
 permissions:
   contents: write
 jobs:
@@ -26,6 +26,8 @@ jobs:
       U2NET_HOME: ${{ github.workspace }}/models/rembg
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }} # 続けて実行したとき、待っていた回も最新の状態から始める
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
