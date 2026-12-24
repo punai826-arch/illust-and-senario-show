@@ -164,6 +164,27 @@
       "seed": 1484533269,
       "prompt": "anime illustration, flat color, from above, high angle, 1girl, solo, adult, dark brown hair, short bob cut, brown eyes, white summer dress, straw hat on back, standing, arms behind back, looking up, full body, remorseful, teary eyes, plain pale background",
       "placeholder": true
+    },
+    "01-a": {
+      "file": "images/20261223-dreamshaper/01-a.webp",
+      "pose_id": 28,
+      "seed": 1484533269,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, turning around, clothes fluttering, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, anxious, tense expression, plain pale background",
+      "placeholder": true
+    },
+    "02-a": {
+      "file": "images/20261223-dreamshaper/02-a.webp",
+      "pose_id": 16,
+      "seed": 1484533269,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, wariza, hands on floor, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, anxious, tense expression, plain pale background",
+      "placeholder": true
+    },
+    "03-a": {
+      "file": "images/20261223-dreamshaper/03-a.webp",
+      "pose_id": 10,
+      "seed": 1484533269,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, standing, leaning forward, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, stunned, pale face, wide eyes, plain pale background",
+      "placeholder": true
     }
   }
 }

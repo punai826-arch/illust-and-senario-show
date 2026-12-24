@@ -178,6 +178,13 @@
       "seed": 728552788,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, one hand raised toward viewer, looking up, full body, anxious, tense expression, simple background, plain pale pastel background, no scenery",
       "placeholder": false
+    },
+    "06-a": {
+      "file": "images/20261223-anima/06-a.webp",
+      "pose_id": 11,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, sitting on floor, hugging knees, looking up, full body, desperate, serious expression, clenched teeth, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
     }
   }
 }
