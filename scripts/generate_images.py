@@ -41,11 +41,11 @@ def next_jobs(model, count, placeholder=False):
     return jobs[:count]
 
 
-def build_prompt(sc, slot, rng):
+def build_prompt(sc, slot, rng, tried=()):
     m = IMG["models"][sc["image_model"]]
     step = 1 if slot == "cover" else int(slot[:2])
     phase = sc["steps"][step - 1]["phase"]
-    used = {v["pose_id"] for v in sc["images"].values()}
+    used = {v["pose_id"] for v in sc["images"].values() if not v["placeholder"]} | set(tried)
     pose = rng.choice([p for p in POSES if p["id"] not in used] or POSES)
     look = sc["character"]["appearance_tags"]
     mood = rng.choice(IMG["phases"][phase])
@@ -142,6 +142,39 @@ def on_pale_background(im, color):
     return bg.convert("RGB")
 
 
+def outline(im):
+    """構図を比べるための、粗い白黒の見取り図。"""
+    import numpy as np
+    a = np.asarray(im.convert("L").resize((24, 24)), dtype=np.float32)
+    a = a - a.mean()
+    return a / max(float(np.sqrt((a * a).sum())), 1e-6)
+
+
+def draw_distinct(backend, sc, slot, rng, color, can_retry):
+    """同じ作品のどの絵とも構図が似ていない絵を描く。似たら別のポーズで描き直し、最も似ていないものを使う。"""
+    others = [outline(Image.open(ROOT / "site" / v["file"])) for k, v in sc["images"].items()
+              if k != slot and not v["placeholder"]]
+    best, tried = None, []
+    for attempt in range(IMG["models"][sc["image_model"]]["max_tries"]):
+        if attempt and not can_retry():
+            break
+        prompt, pose_id = build_prompt(sc, slot, rng, tried)
+        tried.append(pose_id)
+        # 顔立ちを寄せるため、シードはなるべく固定する。ポーズを替えるだけで足りないときにずらす
+        seed = sc["character"]["image_seed"] + attempt // 2
+        im = on_pale_background(backend(prompt, seed), color)
+        if im is None:
+            continue
+        mine = outline(im)
+        near = max((float((mine * o).sum()) for o in others), default=0.0)
+        if best is None or near < best[0]:
+            best = (near, im, prompt, pose_id, seed)
+        if near <= IMG["max_similarity"]:
+            break
+        print(f"{sc['id']} {slot}: ポーズ{pose_id}は他の絵と似ている（{near:.2f}）", flush=True)
+    return best
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=["anima", "dreamshaper"], required=True)
@@ -154,27 +187,26 @@ def main():
         return
     backend = (Placeholder if a.placeholder else
                {"anima": Anima, "dreamshaper": Dreamshaper}[a.model])(IMG["models"][a.model])
-    made = 0
+    made, began = 0, time.time()
     for path, slot in jobs:
         started = time.time()
         sc = json.loads(path.read_text("utf-8"))
         rng = random.SystemRandom()
         color = CFG["background_colors"][sc["seed"] % len(CFG["background_colors"])]
-        prompt, pose_id = build_prompt(sc, slot, rng)
-        for attempt in range(3):
-            # 顔立ちを寄せるため、シードはシナリオ内で固定し、失敗時だけずらす
-            seed = sc["character"]["image_seed"] + attempt
+        if a.placeholder:
+            prompt, pose_id = build_prompt(sc, slot, rng)
+            seed, near = sc["character"]["image_seed"], 0.0
             im = backend(prompt, seed)
-            if a.placeholder:
-                ImageDraw.floodfill(im, (0, 0), tuple(int(color[i:i + 2], 16) for i in (1, 3, 5)))
-                break
-            im = on_pale_background(im, color)
-            if im:
-                break
+            ImageDraw.floodfill(im, (0, 0), tuple(int(color[i:i + 2], 16) for i in (1, 3, 5)))
         else:
-            # 次の回に別のポーズでやり直す。できあがった他の絵は無駄にしない
-            print(f"{sc['id']} {slot}: 人物を切り抜けませんでした。次の回に回します", flush=True)
-            continue
+            # 描き直しで時間切れにならないよう、始めてから一定時間を過ぎたら描き直さない
+            best = draw_distinct(backend, sc, slot, rng, color,
+                                 lambda: time.time() - began < IMG["retry_until_minutes"] * 60)
+            if best is None:
+                # 次の回に別のポーズでやり直す。できあがった他の絵は無駄にしない
+                print(f"{sc['id']} {slot}: 人物を切り抜けませんでした。次の回に回します", flush=True)
+                continue
+            near, im, prompt, pose_id, seed = best
         rel = f"images/{sc['id']}/{slot}.webp"
         out = ROOT / "site" / rel
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -183,7 +215,7 @@ def main():
                               "placeholder": a.placeholder}
         path.write_text(json.dumps(sc, ensure_ascii=False, indent=2) + "\n", "utf-8")
         made += 1
-        print(sc["id"], slot, f"ポーズ{pose_id}", f"{out.stat().st_size // 1024}KB", f"{time.time() - started:.0f}秒", flush=True)
+        print(sc["id"], slot, f"ポーズ{pose_id}", f"類似{near:.2f}", f"{out.stat().st_size // 1024}KB", f"{time.time() - started:.0f}秒", flush=True)
     if not made:
         raise SystemExit("1枚も作れませんでした")
 
