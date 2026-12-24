@@ -7,8 +7,8 @@
     ],
     "暴走": [
       "desperate, serious expression, clenched teeth",
-      "obsessed, intense stare, sweating",
-      "frantic, strained expression, heavy breathing"
+      "obsessed, intense stare, furrowed brow",
+      "frantic, wide eyes, strained expression"
     ],
     "後悔": [
       "regretful, downcast eyes, frown",
@@ -30,6 +30,7 @@
       "background": "simple background, plain pale pastel background, no scenery"
     },
     "dreamshaper": {
+      "pose_first": true,
       "prefix": "anime screencap, cel shading, flat color",
       "width": 512,
       "height": 512,
