@@ -15,8 +15,7 @@ THEMES = {t["id"]: t for t in json.loads((g.ROOT / "config/themes.json").read_te
 
 def novel(url, theme, name, pronoun, seed):
     # 学習時の書式: 指示文、レーティング、「# 項目:」の順
-    acts = {"act1": "小さな償いをする", "act2": "頼まれていない償いを重ねる", "act3": "村の暮らしに要るものを壊す"}
-    plot = "\n".join(f"{i}. {r.format(**theme, **acts)}" for i, r in enumerate(g.CFG["step_roles"], 1))
+    plot = "\n".join(f"{i}. {r.format(**theme, who=g.CFG["people_in_trouble"][0])}" for i, r in enumerate(g.CFG["step_roles"], 1))
     prompt = ("[INST]以下の情報に基づいて小説本文を生成してください。レーティング: general\n"
               f"# ジャンル:\n日常、掌編\n# 設定:\n{g.CFG['world']}。季節は真夏の盛り。{theme['scene']}。語り手は{name}、一人称は「{pronoun}」。"
               "目の前の「あなた」は何も言わず、何もしない。地の文はなく、所帯じみた、くだけた話し言葉の台詞だけ。\n"
