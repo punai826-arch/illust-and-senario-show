@@ -199,6 +199,27 @@
       "seed": 728552788,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, walking, mid-step, looking up at viewer, full body, shocked, wide eyes, parted lips, simple background, plain pale pastel background, no scenery",
       "placeholder": false
+    },
+    "03-b": {
+      "file": "images/20261223-anima/03-b.webp",
+      "pose_id": 7,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, arms spread wide, looking up, full body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "04-b": {
+      "file": "images/20261223-anima/04-b.webp",
+      "pose_id": 19,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, crouching, holding head with both hands, full body, desperate, serious expression, clenched teeth, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "05-b": {
+      "file": "images/20261223-anima/05-b.webp",
+      "pose_id": 22,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, lying on back, one arm over forehead, full body, frantic, wide eyes, strained expression, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
     }
   }
 }
