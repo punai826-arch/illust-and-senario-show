@@ -245,6 +245,27 @@
       "seed": 728552788,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, sitting on floor, hugging knees, looking up, full body, regretful, downcast eyes, frown, simple background, plain pale pastel background, no scenery",
       "placeholder": false
+    },
+    "09-b": {
+      "file": "images/20261223-anima/09-b.webp",
+      "pose_id": 27,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, running, arms swinging, looking up, full body, remorseful, teary eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "10-b": {
+      "file": "images/20261223-anima/10-b.webp",
+      "pose_id": 6,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, both hands covering mouth, looking up, upper body, remorseful, teary eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "cover": {
+      "file": "images/20261223-anima/cover.webp",
+      "pose_id": 15,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, sitting on floor, leaning back on hands, looking up, holding a small tin bucket, full body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
     }
   }
 }
