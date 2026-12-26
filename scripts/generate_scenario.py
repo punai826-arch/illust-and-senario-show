@@ -32,12 +32,14 @@ SYSTEM = """あなたは、ご近所の世間話を書くのがうまい日本�
 - 3文とも、語り手が声に出す台詞にして、1文ずつ「」で囲む。地の文、情景や動作の説明、ト書きは一切書かない。
 - 語り手が何をしたかは、「〜しますね」「〜しちゃいました」「あ、割れた」のように、台詞だけで分かるようにする。
 - 何の話か、台詞だけを読んで分かるように、物の名前をはっきり言う。「これ」「それ」だけで済ませない。井戸、桶、受話器のように毎回名指しする。
-- 3文は話がつながるように書く。別々のひとことを並べない。「あ、」で始める文は続けて使わない。
+- 話はとても簡単にする。小学生が一度聞いただけで筋が分かるようにする。1回に起こることは1つだけ。
+- 話に出す物は「{item}」、困る人は「{who}」だけにしぼる。ほかの物の名前、ほかの人、新しい出来事、昔の事情を足さない。
+- 3文は同じひとつのことを話す。別々のひとことを並べない。「あ、」で始める文は続けて使わない。
 - 台詞は、近所の人に立ち話でこぼすような、くだけた口語にする。「〜ですって」「〜ですよね」「〜しちゃいました」「やだ」「うわ」「だって」のような、口をついて出る言い方を使う。
-- 台詞の中身は、暮らしの細かい損得と世間体にする。食べ物、残りの数、値段、弁償、修理、当番、もらい物、貸し借り、暑さ、腰や肩の痛み、人にどう思われるか。毎回ちがう具体的な物の名前を入れる。
+- 台詞の中身は、ふだんの暮らしの用事にする。むずかしい言葉や回りくどい言い方は使わず、短くはっきり言う。
 - 台詞は14字以内で、文として言い終える。詩的な比喩、情緒的な言い回し、終末を語る言葉、しみじみした台詞は使わない。
 - 「沈黙」「静寂」「虚ろ」「溶ける」「響く」のような文学的な言葉は使わない。滅亡や海のことは、わざわざ説明しない。
-- 8番目からは深刻にする。失ったもののせいで、村の誰の暮らしが立ち行かなくなるのかを、残りの数や日数、困る人を挙げて具体的に言う。困る人は、赤ん坊、妊婦、隣の夫婦など話ごとに変え、見本のおじいさんは使わない。取り返しはつかない。慰め、解決策、明るい締めくくり、食事の誘いは書かない。言葉づかいは最後まで普段のままにする。
+- 8番目からは深刻にする。「{item}」がなくなって「{who}」がどう困るのかを、はっきり言う。取り返しはつかない。慰め、解決策、明るい締めくくり、食事の誘いは書かない。言葉づかいは最後まで普段のままにする。
 - 冗談や笑わせる芝居にはしない。語り手は所帯じみたことを、本気で焦りながら言っている。語り手が自分の体を傷つける描写はしない。
 - 1文は{max_s}字以内、3文の合計は{min_t}字以上{max_t}字以内。短い文と長めの文を混ぜ、話す調子を変える。
 - 毎回、指示された出来事を必ず本文の中で起こす。世間話だけで終わらせない。
@@ -48,11 +50,10 @@ SYSTEM = """あなたは、ご近所の世間話を書くのがうまい日本�
 - 本文だけを書く。番号や見出しは書かない。
 
 文体の見本（別の話。真似るのは調子だけで、言葉は使わない）:
-「洗濯物、まだ生乾きなんですよ」「柔軟剤も切らしちゃって」「すぐ取り込みますから」
-「雨戸、外しちゃいますね」「あ、蝶番が取れた」「うわ、これ直すの高いのに」
-「雨戸、薪にして燃やしました」「うちの分、全部です」「もう引き返せませんね」
-「台風が来たら終わりなんです」「裏のおじいさん、寝たきりで」「板も釘も、村に残ってません」
-「怒ってると勘違いして」「雨戸をみんな燃やしました」「おじいさんまで巻き込みました」"""
+「おわびに雨戸を拭きますね」「雨戸、砂だらけですもんね」「すぐきれいにします」
+「あっ、雨戸が外れた」「下に落ちて割れちゃった」「もう直せません」
+「雨戸は村にあれ一枚なんです」「もう台風を防げません」「隣のご夫婦の家なのに」
+「怒ってると勘違いして」「大事な雨戸を割りました」「本当にごめんなさい」"""
 
 
 # 上限ちょうどで切ると語の途中で終わるため、文法は緩めにし、超過は validate_step で弾く
@@ -105,10 +106,6 @@ def validate_step(sentences, previous, step):
     return errors
 
 
-PLAN_GRAMMAR = ('root ::= l "\\n" l "\\n" l\n'
-                'l ::= [ぁ-んァ-ヶ一-龠々ー]{5,20} [るすくぐうつむぶぬ]')
-
-
 def chat(url, messages, seed, gbnf=None, max_tokens=140, temperature=0.8):
     body = {"messages": messages, "temperature": temperature, "top_p": 0.95,
             "seed": seed, "max_tokens": max_tokens, "cache_prompt": True,
@@ -122,22 +119,15 @@ def chat(url, messages, seed, gbnf=None, max_tokens=140, temperature=0.8):
 
 
 def generate(url, theme, name, pronoun, seed, max_tries=10):
+    # 筋は題材ごとに決めてある。出す物はひとつ、壊すのも一度、困る人もひとりにして、話を簡単に保つ
+    who = random.Random(seed).choice(CFG["people_in_trouble"])
     messages = [{"role": "system", "content": SYSTEM.format(
         name=name, pronoun=pronoun, world=CFG["world"], scene=theme["scene"],
+        item=theme["item"], who=who,
         max_s=CFG["max_chars_per_sentence"], min_t=CFG["min_chars_per_step"], max_t=CFG["max_chars_per_step"])}]
-    ask = {"role": "user", "content":
-           f"構想です。語り手は「{theme['omission']}」ことを、あなたが深く不満に思っていると読み違えます。"
-           "追いつめられた語り手がする償いの行動を3つ、だんだん深刻で取り返しがつかなくなる順に、"
-           "1行に1つ、20字以内で書いてください。最初は小さな償い、最後は村の暮らしに欠かせないものを失う行動にします。"
-           "可笑しい行動や、人の体を傷つける行動は書きません。"
-           "台詞ではなく、手を動かす具体的な行動を「〜する」の形で書きます。"
-           "例（別の話）: 雨戸を拭く／雨戸を全部外す／雨戸を燃やす"}
-    plan = chat(url, messages + [ask], seed, PLAN_GRAMMAR)
-    acts = dict(zip(("act1", "act2", "act3"), plan.split("\n")))
-    messages += [ask, {"role": "assistant", "content": plan}]
     steps, previous, retries = [], [], 0
     for i, role in enumerate(CFG["step_roles"], 1):
-        ask = {"role": "user", "content": f"{i}/10。{role.format(**theme, **acts)}。台詞だけを3文。"}
+        ask = {"role": "user", "content": f"{i}/10。{role.format(**theme, who=who)}。台詞だけを3文。"}
         for attempt in range(max_tries):
             note = f"（前の案は{'・'.join(errors)}で不採用。1文は8〜13字で）" if attempt else ""
             retry = {"role": "user", "content": ask["content"] + note}
@@ -156,7 +146,7 @@ def generate(url, theme, name, pronoun, seed, max_tries=10):
     title = chat(url, messages + [{"role": "user", "content":
                  "この話の題名を、暮らしの物の名前を使った普通の言葉で、10字以内で、題名だけ書いてください。"}], seed,
                  'root ::= [ぁ-んァ-ヶ一-龠々ー]{2,10}', 24)
-    return re.sub(r"[「」『』\s#*]", "", title), list(acts.values()), steps, retries
+    return re.sub(r"[「」『』\s#*]", "", title), [theme["act"], theme["accident"], f"{who}が{theme['trouble']}"], steps, retries
 
 
 def main():
@@ -169,7 +159,11 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(2**31)
     rng = random.Random(seed)
-    theme = rng.choice(json.loads((ROOT / "config/themes.json").read_text("utf-8")))
+    themes = json.loads((ROOT / "config/themes.json").read_text("utf-8"))
+    # 直近の作品と同じ題材は避け、全部を使い切ってから繰り返す
+    recent = sorted((ROOT / "data/scenarios").glob("*.json"))[-(len(themes) - 1):]
+    used = {json.loads(p.read_text("utf-8"))["theme"]["id"] for p in recent}
+    theme = rng.choice([t for t in themes if t["id"] not in used])
     character = make_character(rng)
     started = time.time()
     title, acts, steps, retries = generate(a.url, theme, character["name"], character["pronoun"], seed)

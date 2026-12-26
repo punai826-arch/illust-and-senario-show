@@ -1,10 +1,10 @@
 [
-  {"id": "ido", "omission": "井戸の水が塩辛くなったことを言っていない", "scene": "村の共同井戸。つるべの縄が乾き、釣瓶の底に白い塩が残る", "item_tags": "holding a small tin bucket"},
-  {"id": "bus", "omission": "バスがもう来ないことを言っていない", "scene": "田んぼの中のバス停。時刻表は日に焼け、稲だけが伸びている", "item_tags": "holding an old bus ticket"},
-  {"id": "kairanban", "omission": "回覧板を三日止めている", "scene": "空き家の並ぶ坂道。どの家の郵便受けにも、蝉の抜け殻がある", "item_tags": "holding a clipboard"},
-  {"id": "kome", "omission": "米がもう少ししかないことを言っていない", "scene": "農協の倉庫。米袋の数より、棚の空きのほうが多い", "item_tags": "holding a small cloth rice bag"},
-  {"id": "yakuba", "omission": "潮位の記録を先週から付けていない", "scene": "職員のいない村役場。壁の潮位表に、赤鉛筆の線が途中まで引かれている", "item_tags": "holding a red pencil and a notebook"},
-  {"id": "denwa", "omission": "隣の村が電話に出なくなったことを言っていない", "scene": "公民館の黒電話の前。扇風機が首を振り、受話器だけが重い", "item_tags": "holding an old telephone receiver"},
-  {"id": "hatake", "omission": "借りた鎌を返していない", "scene": "海の見える段々畑。いちばん下の一枚が、濡れているようにも見える", "item_tags": "holding a straw hat"},
-  {"id": "gakko", "omission": "預かった家の鍵をなくしたことを言っていない", "scene": "子どものいない分校。朝顔の鉢だけが、昇降口に並んでいる", "item_tags": "holding a small key ring"}
+  {"id": "ido", "omission": "井戸の水がしょっぱいことを黙っていた", "item": "井戸の桶", "act": "井戸の桶を洗う", "accident": "手がすべって、桶を井戸の底に落とす", "trouble": "飲み水をくめない", "scene": "村の共同井戸。つるべの縄が乾き、釣瓶の底に白い塩が残る", "item_tags": "holding a small tin bucket"},
+  {"id": "bus", "omission": "バスがもう来ないことを黙っていた", "item": "自転車", "act": "代わりに貸す自転車を直す", "accident": "力を入れすぎて、自転車の鎖を切る", "trouble": "診療所に行けない", "scene": "田んぼの中のバス停。時刻表は日に焼け、稲だけが伸びている", "item_tags": "holding an old bus ticket"},
+  {"id": "kairanban", "omission": "回覧板を三日も止めていることを黙っていた", "item": "回覧板", "act": "回覧板の汚れを水で拭く", "accident": "水がしみて、回覧板の字を全部消す", "trouble": "薬をもらえる日が分からない", "scene": "空き家の並ぶ坂道。どの家の郵便受けにも、蝉の抜け殻がある", "item_tags": "holding a clipboard"},
+  {"id": "kome", "omission": "米があと一袋しかないことを黙っていた", "item": "最後の米袋", "act": "最後の米袋を運んでくる", "accident": "袋が破けて、米を全部川に落とす", "trouble": "食べる米がない", "scene": "農協の倉庫。米袋の数より、棚の空きのほうが多い", "item_tags": "holding a small cloth rice bag"},
+  {"id": "yakuba", "omission": "潮の高さの記録を先週からさぼっていることを黙っていた", "item": "潮の記録帳", "act": "潮の記録帳を書き直す", "accident": "墨をこぼして、記録帳を全部読めなくする", "trouble": "舟を出していい日が分からない", "scene": "職員のいない村役場。壁の潮位表に、赤鉛筆の線が途中まで引かれている", "item_tags": "holding a red pencil and a notebook"},
+  {"id": "denwa", "omission": "隣の村が電話に出ないことを黙っていた", "item": "黒電話", "act": "黒電話を磨く", "accident": "手がすべって、黒電話を落として割る", "trouble": "助けを呼べない", "scene": "公民館の黒電話の前。扇風機が首を振り、受話器だけが重い", "item_tags": "holding an old telephone receiver"},
+  {"id": "hatake", "omission": "借りた鎌をまだ返していないことを黙っていた", "item": "草刈りの鎌", "act": "鎌を研ぐ", "accident": "力を入れすぎて、鎌の刃を折る", "trouble": "草が刈れず、食べる野菜がだめになる", "scene": "海の見える段々畑。いちばん下の一枚が、濡れているようにも見える", "item_tags": "holding a straw hat"},
+  {"id": "gakko", "omission": "預かった家の鍵をなくしたことを黙っていた", "item": "家の戸", "act": "鍵のかかった戸を開けようとする", "accident": "力を入れすぎて、戸を壊す", "trouble": "夜、寝る場所がない", "scene": "子どものいない分校。朝顔の鉢だけが、昇降口に並んでいる", "item_tags": "holding a small key ring"}
 ]
