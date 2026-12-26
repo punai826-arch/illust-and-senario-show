@@ -95,8 +95,11 @@ def validate_step(sentences, previous, step):
     openings = [s.startswith("「あ、") for s in previous[-3:] + sentences]
     if sum(openings) > 1:
         errors.append("「あ、」の続けすぎ")
-    if "".join(previous + sentences).count("本当に") > 3 and "本当に" in "".join(sentences):
-        errors.append("「本当に」の使いすぎ")
+    for word in ("本当に", "ずっと", "最低"):
+        if "".join(previous + sentences).count(word) > 3 and word in "".join(sentences):
+            errors.append(f"「{word}」の使いすぎ")
+    if re.search(r"死|消え", "".join(sentences)):
+        errors.append("死を思わせる言葉")
     if LITERARY.search("".join(sentences)):
         errors.append("文学的な言葉")
     if OFF_SEASON.search("".join(sentences)):
