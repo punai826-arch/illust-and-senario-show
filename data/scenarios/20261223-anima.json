@@ -224,6 +224,27 @@
       "seed": 728552788,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, lying on back, one arm over forehead, full body, frantic, wide eyes, strained expression, simple background, plain pale pastel background, no scenery",
       "placeholder": false
+    },
+    "06-b": {
+      "file": "images/20261223-anima/06-b.webp",
+      "pose_id": 20,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, kneeling on one knee, one hand extended, full body, obsessed, intense stare, furrowed brow, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "07-b": {
+      "file": "images/20261223-anima/07-b.webp",
+      "pose_id": 24,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, lying on side, curled up, looking at viewer, full body, guilty, teary eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "08-b": {
+      "file": "images/20261223-anima/08-b.webp",
+      "pose_id": 11,
+      "seed": 728552788,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, silver hair, low ponytail, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, sitting on floor, hugging knees, looking up, full body, regretful, downcast eyes, frown, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
     }
   }
 }
