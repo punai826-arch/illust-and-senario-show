@@ -54,7 +54,9 @@ def build_prompt(sc, slot, rng, tried=()):
     if m.get("pose_first"):
         # Dreamshaperは77トークンで切れるので、背景・ポーズ・外見を先に書き、切れてもよい表情を最後にする。
         # 外見を先にすると、シード固定ではほぼ同じ姿勢になる
-        parts = [m["prefix"], m["background"], m["camera"], pose["framing"], pose["pose"], look, mood]
+        # 「on floor」と書くと板の床まで描くので外す
+        parts = [m["prefix"], m["background"], m["camera"], pose["framing"],
+                 pose["pose"].replace(" on floor", ""), look, mood]
     else:
         parts = [m["prefix"], m["camera"], look, pose["pose"], pose["framing"], mood, m["background"]]
     # 手がふさがるポーズと矛盾しないよう、小物は表紙だけに持たせる
