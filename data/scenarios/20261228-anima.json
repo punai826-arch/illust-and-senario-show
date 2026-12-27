@@ -1,0 +1,116 @@
+{
+  "id": "20261228-anima",
+  "title": "もうダメなのかな",
+  "created": "2026-12-28T07:18:41+09:00",
+  "seed": 85349281,
+  "season": "真夏",
+  "theme": {
+    "id": "yakuba",
+    "feeling": "自分に自信がなくて、間違っていないか不安でたまらない",
+    "outburst": "認めてほしくて、答えを無理に求める",
+    "ending": "自分のことをもう信じられなくなっている",
+    "scene": "職員のいない村役場。壁の潮位表に、赤鉛筆の線が途中まで引かれている",
+    "item_tags": "holding a red pencil and a notebook"
+  },
+  "character": {
+    "name": "朔",
+    "pronoun": "ぼく",
+    "appearance_tags": "1boy, solo, adult man, dark brown hair, medium wavy hair, amber eyes, indigo jinbei, round glasses",
+    "image_seed": 1064298366
+  },
+  "image_model": "anima",
+  "text_model": "gemma-4-12B-it-qat-Q4",
+  "steps": [
+    {
+      "step": 1,
+      "phase": "驚き",
+      "sentences": [
+        "「なんで何も言わないの」",
+        "「ちょっと怖いですよ」",
+        "「ぼくのこと見てます？」"
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "驚き",
+      "sentences": [
+        "「ぼく、自信ないんです」",
+        "「間違ってるのかな」",
+        "「ずっと不安でたまらない」"
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "驚き",
+      "sentences": [
+        "「怒ってるんですよね」",
+        "「嫌われちゃったのかな」",
+        "「もう、すごく怖いんです」"
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "暴走",
+      "sentences": [
+        "「ねえ、見てる？」",
+        "「ぼくのこと認めてよ」",
+        "「ねえ、何か言ってよ」"
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "暴走",
+      "sentences": [
+        "「いい加減言ってよ」",
+        "「もう限界なんです」",
+        "「ねえ、お願いだから」"
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "暴走",
+      "sentences": [
+        "「ずっと憎かったよ」",
+        "「最低な人なんだね」",
+        "「本当に最低だよ」"
+      ]
+    },
+    {
+      "step": 7,
+      "phase": "後悔",
+      "sentences": [
+        "「ぼくの勝手だった」",
+        "「全部、ぼくのせいだ」",
+        "「なんてことして……」"
+      ]
+    },
+    {
+      "step": 8,
+      "phase": "後悔",
+      "sentences": [
+        "「あんなこと言わなきゃ」",
+        "「もう戻れないよね」",
+        "「本当に最悪です」"
+      ]
+    },
+    {
+      "step": 9,
+      "phase": "謝罪",
+      "sentences": [
+        "「本当にごめんなさい」",
+        "「全部ぼくの勝手でした」",
+        "「許してほしいんです」"
+      ]
+    },
+    {
+      "step": 10,
+      "phase": "謝罪",
+      "sentences": [
+        "「ぼくなんてダメだ」",
+        "「もう信じられない」",
+        "「ごめんなさい」"
+      ]
+    }
+  ],
+  "images": {}
+}
