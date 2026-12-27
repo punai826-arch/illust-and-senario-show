@@ -112,5 +112,27 @@
       ]
     }
   ],
-  "images": {}
+  "images": {
+    "01-a": {
+      "file": "images/20261228-anima/01-a.webp",
+      "pose_id": 17,
+      "seed": 1064298366,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1boy, solo, adult man, dark brown hair, medium wavy hair, amber eyes, indigo jinbei, round glasses, sitting sideways on floor, looking over shoulder, full body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "02-a": {
+      "file": "images/20261228-anima/02-a.webp",
+      "pose_id": 19,
+      "seed": 1064298366,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1boy, solo, adult man, dark brown hair, medium wavy hair, amber eyes, indigo jinbei, round glasses, crouching, holding head with both hands, full body, shocked, wide eyes, parted lips, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "03-a": {
+      "file": "images/20261228-anima/03-a.webp",
+      "pose_id": 8,
+      "seed": 1064298366,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1boy, solo, adult man, dark brown hair, medium wavy hair, amber eyes, indigo jinbei, round glasses, standing, shading eyes with one hand, looking up, upper body, anxious, tense expression, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    }
+  }
 }
