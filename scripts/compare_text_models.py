@@ -15,10 +15,10 @@ THEMES = {t["id"]: t for t in json.loads((g.ROOT / "config/themes.json").read_te
 
 def novel(url, theme, name, pronoun, seed):
     # 学習時の書式: 指示文、レーティング、「# 項目:」の順
-    plot = "\n".join(f"{i}. {r.format(**theme, who=g.CFG["people_in_trouble"][0])}" for i, r in enumerate(g.CFG["step_roles"], 1))
+    plot = "\n".join(f"{i}. {r.format(**theme)}" for i, r in enumerate(g.CFG["step_roles"], 1))
     prompt = ("[INST]以下の情報に基づいて小説本文を生成してください。レーティング: general\n"
-              f"# ジャンル:\n日常、掌編\n# 設定:\n{g.CFG['world']}。季節は真夏の盛り。{theme['scene']}。語り手は{name}、一人称は「{pronoun}」。"
-              "目の前の「あなた」は何も言わず、何もしない。地の文はなく、所帯じみた、くだけた話し言葉の台詞だけ。\n"
+              f"# ジャンル:\n日常、掌編\n# 設定:\n{g.CFG['world']}。季節は真夏の盛り。語り手は{name}、一人称は「{pronoun}」。"
+              "目の前の「あなた」は何も言わず、何もしない。地の文はなく、気持ちだけを言う、くだけた話し言葉の台詞だけ。物の名前や説明は出さない。\n"
               f"# プロット:\n{plot}\n# セリフ量: 台詞のみ[/INST]")
     gbnf = "root ::= " + "q q q " * 10 + "\nq ::= \"「\" c{4,24} \"」\"\nc ::= [ぁ-んァ-ヶ一-龠々ー、…]"
     body = {"prompt": prompt, "grammar": gbnf, "seed": seed, "n_predict": 900,
@@ -39,7 +39,7 @@ for tid, seed in (("ido", 11), ("denwa", 22)):
     t = time.time()
     try:
         if a.mode == "chat":
-            steps = [s["sentences"] for s in g.generate(a.url, THEMES[tid], "澪", "わたし", seed)[2]]
+            steps = [s["sentences"] for s in g.generate(a.url, THEMES[tid], "澪", "わたし", seed)[1]]
         else:
             steps = novel(a.url, THEMES[tid], "澪", "わたし", seed)
     except RuntimeError as e:

@@ -1,111 +1,104 @@
 {
   "id": "20261223-dreamshaper",
-  "title": "黒電話",
+  "title": "返事がこわい",
   "created": "2026-12-23T17:35:00+09:00",
   "seed": 22,
   "season": "真夏",
   "theme": {
     "id": "denwa",
-    "omission": "隣の村が電話に出ないことを黙っていた",
-    "item": "黒電話",
-    "act": "黒電話を磨く",
-    "accident": "手がすべって、黒電話を落として割る",
-    "trouble": "助けを呼べない",
+    "feeling": "返事がないと不安で、ずっと心細い",
+    "outburst": "怖さのあまり、なぜ黙るのかと問い詰める",
+    "ending": "怖さは消えず、もう信じてもらえないと感じている",
     "scene": "公民館の黒電話の前。扇風機が首を振り、受話器だけが重い",
     "item_tags": "holding an old telephone receiver"
   },
   "character": {
     "name": "澪",
     "pronoun": "わたし",
-    "appearance_tags": "1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin",
+    "appearance_tags": "1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
     "image_seed": 1484533269
   },
   "image_model": "dreamshaper",
-  "text_model": "gemma-4-12B-it-qat-Q4（世俗的な口調にClaudeが書き直し）",
-  "acts": [
-    "黒電話を磨く",
-    "手がすべって、黒電話を落として割る",
-    "お産の近い奥さんが助けを呼べない"
-  ],
+  "text_model": "gemma-4-12B-it-qat-Q4（感情だけの台詞にClaudeが書き直し）",
   "steps": [
     {
       "step": 1,
       "phase": "驚き",
       "sentences": [
-        "「今日もほんと蒸しますね」",
-        "「扇風機、そっちに向けますね」",
-        "「あれ、聞こえてます？」"
+        "「あの、聞こえてます？」",
+        "「返事がないと不安で」",
+        "「変なこと言いましたか」"
       ]
     },
     {
       "step": 2,
       "phase": "驚き",
       "sentences": [
-        "「隣の村、電話に出ないんです」",
-        "「もう一週間になります」",
-        "「言ってませんでしたね」"
+        "「最近ずっと心細いんです」",
+        "「気が休まらなくて」",
+        "「平気なふりしてました」"
       ]
     },
     {
       "step": 3,
       "phase": "驚き",
       "sentences": [
-        "「やっぱり怒ってますよね」",
-        "「さっきから返事がないし」",
-        "「わたしが黙ってたからだ」"
+        "「怒ってるんですか」",
+        "「わたしのこと、嫌ですか」",
+        "「お願い、何か言って」"
       ]
     },
     {
       "step": 4,
       "phase": "暴走",
       "sentences": [
-        "「おわびに電話を磨きます」",
-        "「黒電話、ほこりだらけだし」",
-        "「ぴかぴかにしますね」"
+        "「黙ってないでください」",
+        "「悪いほうに考えちゃう」",
+        "「もう、頭がぐちゃぐちゃ」"
       ]
     },
     {
       "step": 5,
       "phase": "暴走",
       "sentences": [
-        "「裏側も拭いておきますね」",
-        "「電話って、けっこう重いな」",
-        "「片手で持てるかな」"
+        "「ねえ、なんでですか」",
+        "「どうして黙ってるんですか」",
+        "「怖いんです、わかります？」"
       ]
     },
     {
       "step": 6,
       "phase": "暴走",
       "sentences": [
-        "「あっ、電話を落とした」",
-        "「真っ二つに割れてます」",
-        "「もう音がしません」"
+        "「もういいです」",
+        "「どうせ見捨てるんでしょう」",
+        "「信じたわたしがばかでした」"
       ]
     },
     {
       "step": 7,
       "phase": "後悔",
       "sentences": [
-        "「え、怒ってないんですか」",
-        "「最初から怒ってなかったんだ」",
-        "「わたしの早とちりでした」"
+        "「え、怒ってなかったんだ」",
+        "「最初から、ずっとですか」",
+        "「わたしの早とちりだ」"
       ]
     },
     {
       "step": 8,
       "phase": "後悔",
       "sentences": [
-        "「電話は村にこれ一台なんです」",
-        "「もう助けを呼べません」",
-        "「お産の近い奥さんがいるのに」"
+        "「ひどいこと言っちゃった」",
+        "「疑ってたのは、わたしだ」",
+        "「言わなきゃよかった」"
       ]
     },
     {
       "step": 9,
       "phase": "謝罪",
       "sentences": [
-        "「怒ってると勘違いして」",
-        "「村の電話を壊しました」",
+        "「疑ってばかりでした」",
+        "「傷つけたと思います」",
         "「本当に申し訳ありません」"
       ]
     },
@@ -113,32 +106,46 @@
       "step": 10,
       "phase": "謝罪",
       "sentences": [
-        "「奥さんのお産、もうすぐです」",
-        "「電話がないと誰も呼べない」",
+        "「まだ怖いままなんです」",
+        "「もう信じてもらえませんね」",
         "「ごめんなさい」"
       ]
     }
   ],
   "images": {
+    "04-a": {
+      "file": "images/20261223-dreamshaper/04-a.webp",
+      "pose_id": 28,
+      "seed": 1484533269,
+      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, turning around, clothes fluttering, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin, desperate, serious expression, clenched teeth, plain pale background",
+      "placeholder": false
+    },
+    "07-a": {
+      "file": "images/20261223-dreamshaper/07-a.webp",
+      "pose_id": 15,
+      "seed": 1484533269,
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting on floor, leaning back on hands, looking up, dejected, sad, downcast eyes, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
+      "placeholder": false
+    },
     "08-a": {
       "file": "images/20261223-dreamshaper/08-a.webp",
       "pose_id": 17,
-      "seed": 1484533270,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting sideways on floor, looking over shoulder, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, regretful, downcast eyes, frown",
+      "seed": 1484533269,
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting sideways on floor, looking over shoulder, regretful, downcast eyes, frown, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
       "placeholder": false
     },
     "09-a": {
       "file": "images/20261223-dreamshaper/09-a.webp",
-      "pose_id": 26,
+      "pose_id": 29,
       "seed": 1484533269,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, walking, mid-step, looking up at viewer, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, solemn, sorrowful expression",
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, stumbling, off balance, arms out, solemn, sorrowful expression, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
       "placeholder": false
     },
     "10-a": {
       "file": "images/20261223-dreamshaper/10-a.webp",
-      "pose_id": 11,
+      "pose_id": 16,
       "seed": 1484533269,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting on floor, hugging knees, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, remorseful, teary eyes",
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, wariza, hands on floor, looking up, remorseful, teary eyes, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
       "placeholder": false
     },
     "01-a": {
@@ -169,25 +176,11 @@
       "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, seiza, bowing deeply, head down, desperate, serious expression, clenched teeth, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
       "placeholder": false
     },
-    "04-a": {
-      "file": "images/20261223-dreamshaper/04-a.webp",
-      "pose_id": 30,
-      "seed": 1484533269,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, standing, stretching both arms upward, looking up, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, frantic, wide eyes, strained expression",
-      "placeholder": false
-    },
     "06-a": {
       "file": "images/20261223-dreamshaper/06-a.webp",
-      "pose_id": 4,
+      "pose_id": 12,
       "seed": 1484533269,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, upper body, standing, hand on own chest, looking up at viewer, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, desperate, serious expression, clenched teeth",
-      "placeholder": false
-    },
-    "07-a": {
-      "file": "images/20261223-dreamshaper/07-a.webp",
-      "pose_id": 9,
-      "seed": 1484533269,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, upper body, standing, hand gripping own arm, looking away, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white collared dress, small hairpin, guilty, teary eyes",
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting, seiza, hands on lap, looking up, obsessed, intense stare, furrowed brow, 1girl, solo, adult woman, dark brown hair, short bob cut, brown eyes, white short-sleeved high-neck dress, small hairpin",
       "placeholder": false
     }
   }
