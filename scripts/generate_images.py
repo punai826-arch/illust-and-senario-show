@@ -1,6 +1,6 @@
 """指定モデルの未作成イラストを最大3枚つくり、シナリオJSONに記録する。
 
-順番は「まだ10枚そろっていないシナリオの1枚目テイク(a)」が先、「別テイク(b)」「表紙」が後。
+順番は「まだ10枚そろっていないシナリオの1枚目テイク(a)」、「似た絵の描き直し」、「別テイク(b)」「表紙」。
 日付でなく不足分を見て決めるので、実行が抜けた日があっても次の回で続きから進む。
 """
 import argparse
@@ -14,6 +14,8 @@ import tempfile
 import time
 
 from PIL import Image, ImageDraw
+
+from characters import PARTS, outfits_for
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config/settings.json").read_text("utf-8"))
@@ -31,14 +33,57 @@ def slots():
 def next_jobs(model, count, placeholder=False):
     paths = [p for p in sorted((ROOT / "data/scenarios").glob("*.json"))
              if json.loads(p.read_text("utf-8"))["image_model"] == model]
-    jobs = []
-    for group in range(2):
-        for p in paths:
-            done = json.loads(p.read_text("utf-8"))["images"]
+    missing, redraw = ([], []), []
+    for p in paths:
+        sc = json.loads(p.read_text("utf-8"))
+        done = sc["images"]
+        for group in range(2):
             # 仮の絵は未作成とみなし、本番の生成で置き換える
-            jobs += [(p, s) for s in slots()[group]
-                     if s not in done or (done[s]["placeholder"] and not placeholder)]
-    return jobs[:count]
+            missing[group].extend((p, s) for s in slots()[group]
+                                  if s not in done or (done[s]["placeholder"] and not placeholder))
+        if not placeholder:
+            redraw += [(p, s) for s in similar_slots(sc)]
+    return (missing[0] + redraw + missing[1])[:count]
+
+
+def similar_slots(sc):
+    """前の場面の絵とポーズや構図が重なる絵と、使わないことにしたポーズの絵。描き直しは1枚につき1回だけ。"""
+    m, kept, poses, out = IMG["models"][sc["image_model"]], [], set(), []
+    first, second = slots()
+    for slot in first + second:
+        v = sc["images"].get(slot)
+        if not v or v["placeholder"]:
+            continue
+        mine = outline(Image.open(ROOT / "site" / v["file"]))
+        if not v.get("redrawn") and (v["pose_id"] in poses or v["pose_id"] in m.get("skip_poses", [])
+                                     or nearest(mine, kept) > IMG["max_similarity"]):
+            out.append(slot)
+            continue
+        kept.append(mine)
+        poses.add(v["pose_id"])
+    return out
+
+
+def change_outfits(model):
+    """描けない服の人物は、公開前の作品に限って服を替え、最初から描き直す。"""
+    avoid = IMG["models"][model].get("avoid_outfits", [])
+    for p in sorted((ROOT / "data/scenarios").glob("*.json")):
+        sc = json.loads(p.read_text("utf-8"))
+        look = sc["character"]["appearance_tags"]
+        done = {k for k, v in sc["images"].items() if not v["placeholder"]}
+        if sc["image_model"] != model or not any(a in look for a in avoid) or done >= set(slots()[0]):
+            continue
+        person = next(x for x in PARTS["person"] if look.startswith(x["tag"]))
+        old = next((o for o in person["outfits"] if o in look), None)
+        if not old:
+            continue
+        new = random.Random(sc["seed"]).choice(outfits_for(person, model))
+        sc["character"]["appearance_tags"] = look.replace(old, new)
+        for v in sc["images"].values():
+            (ROOT / "site" / v["file"]).unlink(missing_ok=True)
+        sc["images"] = {}
+        p.write_text(json.dumps(sc, ensure_ascii=False, indent=2) + "\n", "utf-8")
+        print(f"{sc['id']}: 服を「{old}」から「{new}」に替えて描き直します", flush=True)
 
 
 def build_prompt(sc, slot, rng, tried=()):
@@ -161,6 +206,11 @@ def outline(im):
     return a / max(float(np.sqrt((a * a).sum())), 1e-6)
 
 
+def nearest(mine, others):
+    """最も似ている絵との近さ。1に近いほど似ている。"""
+    return max((float((mine * o).sum()) for o in others), default=0.0)
+
+
 def draw_distinct(backend, sc, slot, rng, color, can_retry):
     """同じ作品のどの絵とも構図が似ていない絵を描く。似たら別のポーズで描き直し、最も似ていないものを使う。"""
     others = [outline(Image.open(ROOT / "site" / v["file"])) for k, v in sc["images"].items()
@@ -176,8 +226,7 @@ def draw_distinct(backend, sc, slot, rng, color, can_retry):
         im = on_pale_background(backend(prompt, seed), color)
         if im is None:
             continue
-        mine = outline(im)
-        near = max((float((mine * o).sum()) for o in others), default=0.0)
+        near = nearest(outline(im), others)
         if best is None or near < best[0]:
             best = (near, im, prompt, pose_id, seed)
         if near <= IMG["max_similarity"]:
@@ -192,6 +241,8 @@ def main():
     ap.add_argument("--count", type=int, default=CFG["images_per_run"])
     ap.add_argument("--placeholder", action="store_true")
     a = ap.parse_args()
+    if not a.placeholder:
+        change_outfits(a.model)
     jobs = next_jobs(a.model, a.count, a.placeholder)
     if not jobs:
         print("作るイラストはありません")
@@ -204,6 +255,7 @@ def main():
         sc = json.loads(path.read_text("utf-8"))
         rng = random.SystemRandom()
         color = CFG["background_colors"][sc["seed"] % len(CFG["background_colors"])]
+        redrawing = slot in sc["images"] and not sc["images"][slot]["placeholder"]
         if a.placeholder:
             prompt, pose_id = build_prompt(sc, slot, rng)
             seed, near = sc["character"]["image_seed"], 0.0
@@ -224,6 +276,8 @@ def main():
         im.save(out, quality=82)
         sc["images"][slot] = {"file": rel, "pose_id": pose_id, "seed": seed, "prompt": prompt,
                               "placeholder": a.placeholder}
+        if redrawing:
+            sc["images"][slot]["redrawn"] = True
         path.write_text(json.dumps(sc, ensure_ascii=False, indent=2) + "\n", "utf-8")
         made += 1
         print(sc["id"], slot, f"ポーズ{pose_id}", f"類似{near:.2f}", f"{out.stat().st_size // 1024}KB", f"{time.time() - started:.0f}秒", flush=True)
