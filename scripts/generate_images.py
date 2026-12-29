@@ -21,6 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config/settings.json").read_text("utf-8"))
 IMG = json.loads((ROOT / "config/image_prompts.json").read_text("utf-8"))
 POSES = json.loads((ROOT / "config/poses.json").read_text("utf-8"))
+FIRST = "01-a"  # 作品の1枚目
 MODELS = pathlib.Path(os.environ.get("MODELS_DIR", ROOT / "models"))
 
 
@@ -113,16 +114,14 @@ class Anima:
     def __init__(self, m):
         self.m = m
 
-    def __call__(self, prompt, seed):
+    def __call__(self, prompt, seed, ref=None):
         out = pathlib.Path(tempfile.mkdtemp()) / "out.png"
-        subprocess.run([os.environ.get("SD_CLI", "sd-cli"),
-                        "--diffusion-model", str(MODELS / "anima-turbo.gguf"),
-                        "--llm", str(MODELS / "qwen_3_06b_base.safetensors"),
-                        "--vae", str(MODELS / "qwen_image_vae.safetensors"), "--vae-tiling",
-                        "--cfg-scale", "1", "--sampling-method", "euler",
-                        "--steps", str(self.m["steps"]), "-W", str(self.m["width"]),
-                        "-H", str(self.m["height"]), "--seed", str(seed),
-                        "-p", prompt, "-o", str(out)], check=True)
+        cmd = [str(pathlib.Path(os.environ["COMFY_VENV"]) / "bin/python"), str(ROOT / "scripts/draw_anima.py"),
+               "--prompt", prompt, "--seed", str(seed), "--steps", str(self.m["steps"]),
+               "--width", str(self.m["width"]), "--height", str(self.m["height"]), "--out", str(out)]
+        if ref:
+            cmd += ["--ref", str(ref), "--ref-megapixels", str(self.m["ref_megapixels"])]
+        subprocess.run(cmd, check=True)
         return Image.open(out).convert("RGB")
 
 
@@ -132,7 +131,7 @@ class Dreamshaper:
         self.m = m
         self.pipe = openvino_genai.Text2ImagePipeline(str(MODELS / "dreamshaper"), "CPU")
 
-    def __call__(self, prompt, seed):
+    def __call__(self, prompt, seed, ref=None):
         # LCM版は4ステップ・ガイダンス内蔵で、ネガティブプロンプトは効かない
         t = self.pipe.generate(prompt, width=self.m["width"], height=self.m["height"],
                                num_inference_steps=self.m["steps"], rng_seed=seed)
@@ -144,7 +143,7 @@ class Placeholder:
     def __init__(self, m):
         self.m = m
 
-    def __call__(self, prompt, seed):
+    def __call__(self, prompt, seed, ref=None):
         r = random.Random(seed)
         hue = (sum(map(ord, prompt.split("solo, ")[1][:24])) % 100) / 100
         body = tuple(int(c * 255) for c in colorsys.hls_to_rgb(hue, .62, .35))
@@ -210,11 +209,23 @@ def nearest(mine, others):
     return max((float((mine * o).sum()) for o in others), default=0.0)
 
 
+def reference(sc, slot):
+    """人物の見た目を揃えるための手本。作品の1枚目を、2枚目以降の絵で使う。
+
+    Dreamshaperは手本を渡すとポーズまで同じになるので使わない（ref_megapixelsを書いたモデルだけが使う）。
+    """
+    first = sc["images"].get(FIRST)
+    if slot == FIRST or "ref_megapixels" not in IMG["models"][sc["image_model"]]:
+        return None
+    return ROOT / "site" / first["file"] if first and not first["placeholder"] else None
+
+
 def draw_distinct(backend, sc, slot, rng, color, can_retry):
     """同じ作品のどの絵とも構図が似ていない絵を描く。似たら別のポーズで描き直し、最も似ていないものを使う。"""
     others = [outline(Image.open(ROOT / "site" / v["file"])) for k, v in sc["images"].items()
               if k != slot and not v["placeholder"]]
     best, tried, m = None, [], IMG["models"][sc["image_model"]]
+    ref = reference(sc, slot)
     for attempt in range(m["max_tries"]):
         if attempt and not can_retry():
             break
@@ -222,7 +233,7 @@ def draw_distinct(backend, sc, slot, rng, color, can_retry):
         tried.append(pose_id)
         # 顔立ちを寄せるため、シードはなるべく固定する。ポーズを替えるだけで足りないときにずらす
         seed = sc["character"]["image_seed"] + max(0, attempt - m["max_tries"] // 2)
-        im = on_pale_background(backend(prompt, seed), color)
+        im = on_pale_background(backend(prompt, seed, ref), color)
         if im is None:
             continue
         near = nearest(outline(im), others)
@@ -253,6 +264,9 @@ def main():
         started = time.time()
         sc = json.loads(path.read_text("utf-8"))
         rng = random.SystemRandom()
+        if not a.placeholder and slot != FIRST and "ref_megapixels" in IMG["models"][a.model] and not reference(sc, slot):
+            print(f"{sc['id']} {slot}: 手本になる1枚目がまだ無いので、次の回に回します", flush=True)
+            continue
         color = CFG["background_colors"][sc["seed"] % len(CFG["background_colors"])]
         redrawing = slot in sc["images"] and not sc["images"][slot]["placeholder"]
         if a.placeholder:
