@@ -178,10 +178,10 @@
     },
     "10-a": {
       "file": "images/20261224-dreamshaper/10-a.webp",
-      "pose_id": 12,
+      "pose_id": 9,
       "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, from above, high angle, full body, sitting, seiza, hands on lap, looking up, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin, remorseful, teary eyes, plain pale background",
-      "placeholder": true
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, upper body, standing, hand gripping own arm, looking away, remorseful, teary eyes, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
+      "placeholder": false
     }
   }
 }
