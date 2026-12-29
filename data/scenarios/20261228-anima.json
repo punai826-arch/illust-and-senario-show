@@ -133,6 +133,27 @@
       "seed": 1064298366,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1boy, solo, adult man, dark brown hair, medium wavy hair, amber eyes, indigo jinbei, round glasses, standing, shading eyes with one hand, looking up, upper body, anxious, tense expression, simple background, plain pale pastel background, no scenery",
       "placeholder": false
+    },
+    "04-a": {
+      "file": "images/20261228-anima/04-a.webp",
+      "pose_id": 18,
+      "seed": 1064298366,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1boy, solo, adult man, dark brown hair, medium wavy hair, amber eyes, indigo jinbei, round glasses, crouching, hands on knees, looking up, full body, desperate, serious expression, clenched teeth, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "05-a": {
+      "file": "images/20261228-anima/05-a.webp",
+      "pose_id": 29,
+      "seed": 1064298366,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1boy, solo, adult man, dark brown hair, medium wavy hair, amber eyes, indigo jinbei, round glasses, stumbling, off balance, arms out, full body, desperate, serious expression, clenched teeth, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "06-a": {
+      "file": "images/20261228-anima/06-a.webp",
+      "pose_id": 14,
+      "seed": 1064298366,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1boy, solo, adult man, dark brown hair, medium wavy hair, amber eyes, indigo jinbei, round glasses, sitting cross-legged, looking up at viewer, full body, frantic, wide eyes, strained expression, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
     }
   }
 }
