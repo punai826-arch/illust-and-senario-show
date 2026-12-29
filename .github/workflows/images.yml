@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "40 19 * * *" # 毎日 4:40 JST
   workflow_dispatch:
+    inputs:
+      model:
+        type: choice
+        options: [both, anima, dreamshaper]
+        default: both
 permissions:
   contents: write
 jobs:
@@ -12,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [anima, dreamshaper]
+        model: ${{ fromJSON((inputs.model == 'anima' || inputs.model == 'dreamshaper') && format('["{0}"]', inputs.model) || '["anima","dreamshaper"]') }}
     concurrency: images-${{ matrix.model }}
     env:
       MODELS_DIR: ${{ github.workspace }}/models

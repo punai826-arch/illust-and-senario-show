@@ -163,7 +163,7 @@ def main():
     recent = sorted((ROOT / "data/scenarios").glob("*.json"))[-(len(themes) - 1):]
     used = {json.loads(p.read_text("utf-8"))["theme"]["id"] for p in recent}
     theme = rng.choice([t for t in themes if t["id"] not in used])
-    character = make_character(rng)
+    character = make_character(rng, a.image_model)
     started = time.time()
     title, steps, retries = generate(a.url, theme, character["name"], character["pronoun"], seed)
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
