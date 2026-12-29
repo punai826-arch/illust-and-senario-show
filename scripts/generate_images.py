@@ -16,6 +16,7 @@ import time
 from PIL import Image, ImageDraw
 
 from characters import PARTS, outfits_for
+from dreamshaper import Dreamshaper, face_of
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config/settings.json").read_text("utf-8"))
@@ -125,19 +126,6 @@ class Anima:
         return Image.open(out).convert("RGB")
 
 
-class Dreamshaper:
-    def __init__(self, m):
-        import openvino_genai
-        self.m = m
-        self.pipe = openvino_genai.Text2ImagePipeline(str(MODELS / "dreamshaper"), "CPU")
-
-    def __call__(self, prompt, seed, ref=None):
-        # LCM版は4ステップ・ガイダンス内蔵で、ネガティブプロンプトは効かない
-        t = self.pipe.generate(prompt, width=self.m["width"], height=self.m["height"],
-                               num_inference_steps=self.m["steps"], rng_seed=seed)
-        return Image.fromarray(t.data[0])
-
-
 class Placeholder:
     """重みなしで画面と工程を確かめるための仮の絵（上から見た人型）。"""
     def __init__(self, m):
@@ -210,14 +198,11 @@ def nearest(mine, others):
 
 
 def reference(sc, slot):
-    """人物の見た目を揃えるための手本。作品の1枚目を、2枚目以降の絵で使う。
-
-    Dreamshaperは手本を渡すとポーズまで同じになるので使わない（ref_megapixelsを書いたモデルだけが使う）。
-    """
+    """人物の見た目を揃えるための手本。作品の1枚目を、2枚目以降の絵で使う。"""
     first = sc["images"].get(FIRST)
-    if slot == FIRST or "ref_megapixels" not in IMG["models"][sc["image_model"]]:
+    if slot == FIRST or not first or first["placeholder"]:
         return None
-    return ROOT / "site" / first["file"] if first and not first["placeholder"] else None
+    return ROOT / "site" / first["file"]
 
 
 def draw_distinct(backend, sc, slot, rng, color, can_retry):
@@ -235,6 +220,10 @@ def draw_distinct(backend, sc, slot, rng, color, can_retry):
         seed = sc["character"]["image_seed"] + max(0, attempt - m["max_tries"] // 2)
         im = on_pale_background(backend(prompt, seed, ref), color)
         if im is None:
+            continue
+        if slot == FIRST and m["reference"] == "face" and face_of(im) is None:
+            # 1枚目は2枚目以降の手本になるので、顔がはっきり見えるものだけを使う
+            print(f"{sc['id']} {slot}: ポーズ{pose_id}は顔が見つからないので描き直します", flush=True)
             continue
         near = nearest(outline(im), others)
         if best is None or near < best[0]:
@@ -264,7 +253,7 @@ def main():
         started = time.time()
         sc = json.loads(path.read_text("utf-8"))
         rng = random.SystemRandom()
-        if not a.placeholder and slot != FIRST and "ref_megapixels" in IMG["models"][a.model] and not reference(sc, slot):
+        if not a.placeholder and slot != FIRST and not reference(sc, slot):
             print(f"{sc['id']} {slot}: 手本になる1枚目がまだ無いので、次の回に回します", flush=True)
             continue
         color = CFG["background_colors"][sc["seed"] % len(CFG["background_colors"])]
@@ -280,7 +269,7 @@ def main():
                                  lambda: time.time() - began < IMG["retry_until_minutes"] * 60)
             if best is None:
                 # 次の回に別のポーズでやり直す。できあがった他の絵は無駄にしない
-                print(f"{sc['id']} {slot}: 人物を切り抜けませんでした。次の回に回します", flush=True)
+                print(f"{sc['id']} {slot}: 使える絵になりませんでした。次の回に回します", flush=True)
                 continue
             near, im, prompt, pose_id, seed = best
         rel = f"images/{sc['id']}/{slot}.webp"
