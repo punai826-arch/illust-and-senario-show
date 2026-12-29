@@ -1,5 +1,6 @@
 models/
-sd-bin/
+comfy/
+comfy-venv/
 llama-bin/
 __pycache__/
 site/shows.json

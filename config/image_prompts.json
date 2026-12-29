@@ -25,6 +25,7 @@
   "models": {
     "anima": {
       "avoid_outfits": ["jinbei"],
+      "ref_megapixels": 0.25,
       "max_tries": 3,
       "prefix": "masterpiece, best quality, score_7, safe, anime illustration",
       "width": 768,
