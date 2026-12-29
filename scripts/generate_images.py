@@ -65,13 +65,12 @@ def similar_slots(sc):
 
 
 def change_outfits(model):
-    """描けない服の人物は、公開前の作品に限って服を替え、最初から描き直す。"""
+    """描けない服の人物は、服を替えて最初から描き直す。公開中の作品は、10枚そろうまで公開から外れる。"""
     avoid = IMG["models"][model].get("avoid_outfits", [])
     for p in sorted((ROOT / "data/scenarios").glob("*.json")):
         sc = json.loads(p.read_text("utf-8"))
         look = sc["character"]["appearance_tags"]
-        done = {k for k, v in sc["images"].items() if not v["placeholder"]}
-        if sc["image_model"] != model or not any(a in look for a in avoid) or done >= set(slots()[0]):
+        if sc["image_model"] != model or not any(a in look for a in avoid):
             continue
         person = next(x for x in PARTS["person"] if look.startswith(x["tag"]))
         old = next((o for o in person["outfits"] if o in look), None)
