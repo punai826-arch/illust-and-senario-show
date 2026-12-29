@@ -8,7 +8,7 @@ MODELS = json.loads((CONFIG / "image_prompts.json").read_text("utf-8"))["models"
 
 
 def outfits_for(person, image_model):
-    """Dreamshaperは浴衣や甚平だと床や敷物まで描くので、洋服だけにする。"""
+    """モデルがうまく描けない服を外す。Dreamshaperの浴衣と甚平は床や敷物まで描かれ、Animaの甚平は絵ごとに別の服になる。"""
     avoid = MODELS[image_model].get("avoid_outfits", [])
     return [o for o in person["outfits"] if not any(a in o for a in avoid)]
 
