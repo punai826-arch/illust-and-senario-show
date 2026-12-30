@@ -15,7 +15,7 @@
   "character": {
     "name": "澪",
     "pronoun": "わたし",
-    "appearance_tags": "1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
+    "appearance_tags": "1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, white collared dress, small hairpin",
     "image_seed": 1233718458
   },
   "image_model": "dreamshaper",
@@ -115,72 +115,23 @@
   "images": {
     "01-a": {
       "file": "images/20261224-dreamshaper/01-a.webp",
-      "pose_id": 25,
+      "pose_id": 26,
       "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, lying on stomach, reaching forward, looking up, anxious, tense expression, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, walking, mid-step, looking up at viewer, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, white collared dress, small hairpin, stunned, pale face, wide eyes",
       "placeholder": false
     },
     "02-a": {
       "file": "images/20261224-dreamshaper/02-a.webp",
-      "pose_id": 28,
+      "pose_id": 13,
       "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, turning around, clothes fluttering, looking up, stunned, pale face, wide eyes, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, seiza, bowing deeply, head down, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, white collared dress, small hairpin, anxious, tense expression",
       "placeholder": false
     },
     "03-a": {
       "file": "images/20261224-dreamshaper/03-a.webp",
-      "pose_id": 10,
+      "pose_id": 14,
       "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, standing, leaning forward, looking up, anxious, tense expression, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
-      "placeholder": false
-    },
-    "04-a": {
-      "file": "images/20261224-dreamshaper/04-a.webp",
-      "pose_id": 7,
-      "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, standing, arms spread wide, looking up, frantic, wide eyes, strained expression, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
-      "placeholder": false
-    },
-    "05-a": {
-      "file": "images/20261224-dreamshaper/05-a.webp",
-      "pose_id": 21,
-      "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, kneeling, palms pressed together, looking up, frantic, wide eyes, strained expression, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
-      "placeholder": false
-    },
-    "06-a": {
-      "file": "images/20261224-dreamshaper/06-a.webp",
-      "pose_id": 11,
-      "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting on floor, hugging knees, looking up, desperate, serious expression, clenched teeth, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
-      "placeholder": false
-    },
-    "07-a": {
-      "file": "images/20261224-dreamshaper/07-a.webp",
-      "pose_id": 5,
-      "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, standing, one hand raised toward viewer, looking up, regretful, downcast eyes, frown, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
-      "placeholder": false
-    },
-    "08-a": {
-      "file": "images/20261224-dreamshaper/08-a.webp",
-      "pose_id": 19,
-      "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, crouching, holding head with both hands, guilty, teary eyes, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
-      "placeholder": false
-    },
-    "09-a": {
-      "file": "images/20261224-dreamshaper/09-a.webp",
-      "pose_id": 20,
-      "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, kneeling on one knee, one hand extended, remorseful, teary eyes, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
-      "placeholder": false
-    },
-    "10-a": {
-      "file": "images/20261224-dreamshaper/10-a.webp",
-      "pose_id": 9,
-      "seed": 1233718458,
-      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, upper body, standing, hand gripping own arm, looking away, remorseful, teary eyes, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, navy yukata with morning glory pattern, small hairpin",
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, sitting cross-legged, looking up at viewer, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, white collared dress, small hairpin, stunned, pale face, wide eyes",
       "placeholder": false
     }
   }
