@@ -25,7 +25,7 @@
 - 世界設定は1つに固定（`config/settings.json` の `world`）。海に沈むかどうかは明かさない。場所と題材は `config/themes.json` の8種から乱数で選び、直近の作品と同じ題材は避ける。
 - 題材ごとに決めてあるのは、もとの気持ち、あふれ方、終わりの気持ちの3つ（`config/themes.json`）。モデルは台詞だけを書く。`scene` と `item_tags` は台詞には使わず、`item_tags` は絵にだけ使う。
 - 1人のキャラクターは、AnimaかDreamshaperのどちらか一方だけで描く。
-- Animaの2枚目以降は、その作品の1枚目を手本に渡し、顔、髪、服を揃える（`scripts/draw_anima.py`）。Dreamshaperは、絵の全体を渡すとポーズまで同じになるので、1枚目の顔だけを切り抜いて弱めに渡す（`scripts/dreamshaper.py`）。
+- Animaの2枚目以降は、その作品の1枚目を手本に渡し、顔、髪、服を揃える（SnapRef）。Dreamshaperは、絵の全体を渡すとポーズまで同じになるので、1枚目の顔だけを切り抜いて弱めに渡す（`scripts/dreamshaper.py`）。
 - 構図は常に俯瞰。ポーズは `config/poses.json` の30種から乱数で選ぶ。Dreamshaperは寝転ぶ4種を除く26種。
 - 1つの作品の中で、同じポーズや似た構図の絵は使わない（`config/image_prompts.json` の `max_similarity`）。すでにある似た絵も、毎日の実行で少しずつ描き直す。
 - Dreamshaperは浴衣や甚平だと床や敷物まで描くので、洋服だけにする。Animaも、絵ごとに別の服になる甚平は使わない（`avoid_outfits`）。
@@ -38,8 +38,8 @@
 | 用途 | モデル | ライセンス |
 | --- | --- | --- |
 | シナリオ | Gemma 4 12B（QAT 4bit） | Apache 2.0 |
-| イラスト | Anima Turbo v1.2 | CircleStone Labs 非商用（生成画像は対象外） |
-| イラスト（1枚目の参照） | Anima Reference Adapter v2 | CircleStone Labs 非商用 |
+| イラスト | Anima Turbo v1.1（Q4、[anima-cpu](https://github.com/sepiablue-ai/anima-cpu)で実行） | CircleStone Labs 非商用（生成画像は対象外） |
+| イラスト（1枚目の参照） | SnapRef v3 | CircleStone Labs 非商用 |
 | イラスト | LCM Dreamshaper v7 | MIT |
 | イラスト（1枚目の参照） | IP-Adapter Plus（SD1.5） | Apache 2.0 |
 | 顔の検出 | lbpcascade_animeface | MIT |

@@ -4,12 +4,11 @@ set -eu
 mkdir -p "$MODELS_DIR"
 case "$1" in
 anima)
-  hf download circlestone-labs/Anima split_files/diffusion_models/anima-turbo-v1.2.safetensors split_files/text_encoders/qwen_3_06b_base.safetensors split_files/vae/qwen_image_vae.safetensors --local-dir /tmp/a
-  mv /tmp/a/split_files/* "$MODELS_DIR/"
-  # 1枚目の人物を引き継ぐための追加データ
-  hf download ElectronGirl/anima-ref-adapter anima_ref_adapter_v2_r64.safetensors --local-dir /tmp/r
-  mkdir -p "$MODELS_DIR/loras"
-  mv /tmp/r/*.safetensors "$MODELS_DIR/loras/" ;;
+  # anima-cpu（CPU向けに速くしたsd-cli）とモデル。版は描き比べで使ったものに固定し、中身は付属のinstall.shがSHA256で確かめる
+  git init -q /tmp/anima-cpu
+  git -C /tmp/anima-cpu fetch -q --depth 1 https://github.com/sepiablue-ai/anima-cpu 6de1e3d5a9ffc616bbfca854a58d4b537a0fe31a
+  git -C /tmp/anima-cpu checkout -q FETCH_HEAD
+  ANIMA_HOME="$MODELS_DIR/anima" bash /tmp/anima-cpu/install.sh --snapref ;;
 dreamshaper)
   # 描くときと同じ手順で一度読み込み、必要なファイルだけを保存する
   python scripts/dreamshaper.py

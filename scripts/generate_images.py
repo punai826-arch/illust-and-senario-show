@@ -112,17 +112,24 @@ def build_prompt(sc, slot, rng, tried=()):
 
 
 class Anima:
+    """anima-cpu（CPU向けのsd-cli）で描く。手本を渡すと、SnapRefが人物の顔、髪、服を引き継ぐ。"""
     def __init__(self, m):
-        self.m = m
+        self.m, self.home = m, MODELS.resolve() / "anima"
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
 
     def __call__(self, prompt, seed, ref=None):
-        out = pathlib.Path(tempfile.mkdtemp()) / "out.png"
-        cmd = [str(pathlib.Path(os.environ["COMFY_VENV"]) / "bin/python"), str(ROOT / "scripts/draw_anima.py"),
-               "--prompt", prompt, "--seed", str(seed), "--steps", str(self.m["steps"]),
-               "--width", str(self.m["width"]), "--height", str(self.m["height"]), "--out", str(out)]
+        out = self.tmp / "out.png"
+        out.unlink(missing_ok=True)
+        cmd = [str(self.home / "bin-lowmem/sd-cli"), "--diffusion-model", "anima-q4.gguf", "--llm", "qwen3-q4.gguf",
+               "--vae", "vae.safetensors", "--taesd", "taew.safetensors", "--mmap", "--attn-type", "flash",
+               "--cfg-scale", "1", "--sampling-method", "euler", "--scheduler", "beta",
+               "--steps", str(self.m["steps"]), "-W", str(self.m["width"]), "-H", str(self.m["height"]),
+               "-s", str(seed), "-p", prompt, "-o", str(out)]
         if ref:
-            cmd += ["--ref", str(ref), "--ref-megapixels", str(self.m["ref_megapixels"])]
-        subprocess.run(cmd, check=True)
+            Image.open(ref).convert("RGB").save(self.tmp / "ref.png")
+            cmd += ["-r", str(self.tmp / "ref.png"), "--snapref", "snapref_v3.safetensors"]
+        # 同じ手本の2枚目からは、読み取った結果を使い回して短くする
+        subprocess.run(cmd, cwd=self.home, env={**os.environ, "SD_SNAPREF_CACHE": str(self.tmp)}, check=True)
         return Image.open(out).convert("RGB")
 
 
