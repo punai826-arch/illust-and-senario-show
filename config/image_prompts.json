@@ -25,6 +25,7 @@
   "models": {
     "anima": {
       "avoid_outfits": ["jinbei"],
+      "reference": "whole",
       "ref_megapixels": 0.25,
       "max_tries": 3,
       "prefix": "masterpiece, best quality, score_7, safe, anime illustration",
@@ -35,6 +36,8 @@
       "background": "simple background, plain pale pastel background, no scenery"
     },
     "dreamshaper": {
+      "reference": "face",
+      "ref_strength": 0.4,
       "max_tries": 8,
       "skip_poses": [22, 23, 24, 25],
       "avoid_outfits": ["yukata", "jinbei"],

@@ -11,6 +11,10 @@ anima)
   mkdir -p "$MODELS_DIR/loras"
   mv /tmp/r/*.safetensors "$MODELS_DIR/loras/" ;;
 dreamshaper)
-  hf download OpenVINO/LCM_Dreamshaper_v7-int8-ov --exclude "safety_checker/*" --local-dir "$MODELS_DIR/dreamshaper" ;;
+  # 描くときと同じ手順で一度読み込み、必要なファイルだけを保存する
+  python scripts/dreamshaper.py
+  # アニメの顔を見つけるための検出器（MITライセンス）
+  curl -fsSL --retry 3 -o "$MODELS_DIR/animeface.xml" https://raw.githubusercontent.com/nagadomi/lbpcascade_animeface/master/lbpcascade_animeface.xml
+  echo "9376d30ac38db6bda2a68b88b3b76bbd7e6aa33af47f7f5c76bc88ca75f1ce30  $MODELS_DIR/animeface.xml" | sha256sum -c ;;
 esac
 touch "$MODELS_DIR/.ready"
