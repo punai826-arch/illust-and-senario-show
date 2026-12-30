@@ -1,4 +1,4 @@
-// 訪問者は何もしなくてよい。10ステップ×6秒を流し、終わったら乱数で選んだ別のシナリオへ移る。
+// 訪問者は何もしなくてよい。10ステップ×3.5秒を流し、終わったら乱数で選んだ別のシナリオへ移る。
 (async () => {
   const $ = (id) => document.getElementById(id);
   const arts = document.querySelectorAll(".art");
