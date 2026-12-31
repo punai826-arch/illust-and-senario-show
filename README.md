@@ -11,7 +11,7 @@
 以後は自動です（日本時間の早朝に始まる設定。GitHubの混み具合で数時間遅れることがある）。
 
 - シナリオは週6本。月・水・金がAnima用、火・木・土がDreamshaper用（`.github/workflows/scenario.yml`）。
-- 読み上げは、シナリオができるたびに作る（`.github/workflows/voices.yml`）。1作品10場面でおよそ5分。
+- 読み上げは、シナリオができるたびに作る（`.github/workflows/voices.yml`）。1作品10場面で、GitHubのCPUなら15分ほど。
 - イラストは毎日、モデルごとに最大10枚（`config/settings.json` の `images_per_run`）。
 - 1作品に使う絵は21枚（1枚目10、別構図10、表紙1）。モデルごとに週3本で63枚、描けるのは週70枚なので、残りは描き直しに回る。片方を増やすときは、もう片方も合わせて増やす。
 
