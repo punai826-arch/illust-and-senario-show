@@ -33,10 +33,13 @@
     const fresh = list.length > 1 ? list.filter((f) => f !== shown[key]) : list;
     return (shown[key] = fresh[Math.floor(Math.random() * fresh.length)]);
   };
+  const bare = (t) => t.replace(/^「|」$/g, ""); // 全文が台詞なので、かぎ括弧は画面に出さない
   let files = [];
   const prepare = () => {
     files = data.shows[show].steps.map((s, i) => pick(s.images, `${show}-${i}`));
     document.documentElement.style.setProperty("--bg", data.shows[show].background);
+    // 作品の中では字の大きさと書き出しの位置を変えないよう、いちばん長い台詞に合わせる
+    $("stage").style.setProperty("--len", Math.max(...data.shows[show].steps.flatMap((s) => s.sentences.map((t) => bare(t).length))));
     $("title").textContent = data.shows[show].title;
     // 何場面目かの目印。驚き・暴走・後悔・謝罪の変わり目で間をあける
     $("marks").replaceChildren(...data.shows[show].steps.map((s, i, all) => {
@@ -53,7 +56,7 @@
     next.src = files[step];
     $("text").replaceChildren(...s.sentences.map((t) => {
       const el = document.createElement("span");
-      el.textContent = t.replace(/^「|」$/g, ""); // 全文が台詞なので、かぎ括弧は画面に出さない
+      el.textContent = bare(t);
       return el;
     }));
     if (files[step + 1]) new Image().src = files[step + 1];
