@@ -1,4 +1,5 @@
 // 訪問者は何もしなくてよい。10ステップ×3.5秒を流し、終わったら乱数で選んだ別のシナリオへ移る。
+// 待たずに進みたい人は、画面のどこかを押すか、右矢印キーで次へ送れる。
 (async () => {
   const $ = (id) => document.getElementById(id);
   const arts = document.querySelectorAll(".art");
@@ -7,7 +8,7 @@
   if (!data.shows.length) {
     $("text").textContent = "ただいま準備中です。";
     $("text").classList.add("empty");
-    $("pause").hidden = true;
+    $("pause").hidden = $("next").hidden = true;
     return;
   }
   const stepMs = data.seconds_per_step * 1000;
@@ -130,17 +131,28 @@
     next.onload = () => swap(true); next.onerror = () => swap(false);
     next.src = files[step];
   };
+  const advance = () => {
+    if (++step === data.shows[show].steps.length) { step = 0; nextShow(); prepare(); }
+    draw();
+  };
+  // 手動で次へ送る。送った場面も3.5秒まるごと見せる。止めている間は、送っても止めたまま。絵が届く前の連打は数えない
+  const skip = () => {
+    if (waiting) return;
+    left = stepMs;
+    advance();
+  };
   const tick = (now) => {
     if (!paused && !waiting && !document.hidden) left -= Math.min(now - last, 250);
     last = now;
     if (left <= 0) {
       left += stepMs;
-      if (++step === data.shows[show].steps.length) { step = 0; nextShow(); prepare(); }
-      draw();
+      advance();
     }
     requestAnimationFrame(tick);
   };
   addEventListener("resize", place);
   $("pause").onclick = () => { paused = !paused; $("pause").textContent = paused ? "続ける" : "止める"; };
+  $("stage").onclick = (e) => { if (!e.target.closest("#pause")) skip(); }; // 「次へ」のボタンもここで受ける
+  addEventListener("keydown", (e) => { if (e.key === "ArrowRight" && !e.altKey && !e.ctrlKey && !e.metaKey) skip(); });
   nextShow(); prepare(); draw(); requestAnimationFrame(tick);
 })();
