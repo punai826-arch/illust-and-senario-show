@@ -1,7 +1,6 @@
 # Dreamshaperを動かす部品。版は、顔の参照の試運転と同じ時期のもの
 accelerate
 diffusers==0.44.0
-opencv-python-headless==4.14.0.94
 safetensors==0.8.0
 tokenizers==0.23.3
 torch==2.16.0

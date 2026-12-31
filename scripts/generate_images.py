@@ -15,8 +15,9 @@ import time
 
 from PIL import Image, ImageChops, ImageDraw
 
+import faces
 from characters import PARTS, outfits_for
-from dreamshaper import Dreamshaper, face_of
+from dreamshaper import Dreamshaper
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config/settings.json").read_text("utf-8"))
@@ -87,20 +88,25 @@ def change_outfits(model):
         print(f"{sc['id']}: 服を「{old}」から「{new}」に替えて描き直します", flush=True)
 
 
+def keeps_old_style(sc):
+    """前の画風で描き始めた作品は、途中で画風や人物が変わらないように、最後まで前の描き方で描く。"""
+    old = IMG["models"][sc["image_model"]].get("old_prefix")
+    return bool(old and sc["images"].get(FIRST, {}).get("prompt", "").startswith(old))
+
+
 def style_of(sc, pose_id):
     """画風の指定を、文の先頭に置く分と末尾に置く分で返す。Animaは座りポーズだけ別の画風にする。"""
     m = IMG["models"][sc["image_model"]]
     special = m.get("pose_style")
     if special and pose_id in special["poses"]:
         return special["prefix"], ""
-    # 前の画風で描き始めた作品は、途中で画風が変わらないように、最後まで前の画風で描く
-    old = m.get("old_prefix")
-    if old and sc["images"].get(FIRST, {}).get("prompt", "").startswith(old):
-        return old, ""
+    if keeps_old_style(sc):
+        return m["old_prefix"], ""
     return m["prefix"], m.get("suffix", "")
 
 
 def build_prompt(sc, slot, rng, tried=()):
+    """絵の指示文、ポーズの番号、頭だけを描き直すときの指示文（描き直さないモデルでは空）を返す。"""
     m = IMG["models"][sc["image_model"]]
     step = 1 if slot == "cover" else int(slot[:2])
     phase = sc["steps"][step - 1]["phase"]
@@ -109,6 +115,9 @@ def build_prompt(sc, slot, rng, tried=()):
     usable = [p for p in POSES if p["id"] not in m.get("skip_poses", [])]
     pose = rng.choice([p for p in usable if p["id"] not in used] or usable)
     look = sc["character"]["appearance_tags"]
+    if not keeps_old_style(sc):
+        for plain, grown in m.get("look_words", {}).items():
+            look = look.replace(plain, grown)
     mood = rng.choice(IMG["phases"][phase])
     head, tail = style_of(sc, pose["id"])
     if m.get("pose_first"):
@@ -124,7 +133,11 @@ def build_prompt(sc, slot, rng, tried=()):
         parts.insert(4, sc["theme"]["item_tags"])
     if tail:
         parts.append(tail)
-    return ", ".join(parts), pose["id"]
+    face = ""
+    # 手が顔にかかるポーズは、描き直すと手が崩れるので外す
+    if "face_redraw" in m and pose["id"] not in m["face_redraw"]["skip_poses"] and not keeps_old_style(sc):
+        face = ", ".join([head, "portrait, face close-up", look, "detailed eyes", mood, tail])
+    return ", ".join(parts), pose["id"], face
 
 
 class Anima:
@@ -133,7 +146,7 @@ class Anima:
         self.m, self.home = m, MODELS.resolve() / "anima"
         self.tmp = pathlib.Path(tempfile.mkdtemp())
 
-    def __call__(self, prompt, seed, ref=None):
+    def __call__(self, prompt, seed, ref=None, face_prompt=""):
         out = self.tmp / "out.png"
         out.unlink(missing_ok=True)
         cmd = [str(self.home / "bin-lowmem/sd-cli"), "--diffusion-model", "anima-q4.gguf", "--llm", "qwen3-q4.gguf",
@@ -154,7 +167,7 @@ class Placeholder:
     def __init__(self, m):
         self.m = m
 
-    def __call__(self, prompt, seed, ref=None):
+    def __call__(self, prompt, seed, ref=None, face_prompt=""):
         r = random.Random(seed)
         hue = (sum(map(ord, prompt.split("solo, ")[1][:24])) % 100) / 100
         body = tuple(int(c * 255) for c in colorsys.hls_to_rgb(hue, .62, .35))
@@ -233,33 +246,49 @@ def reference(sc, slot):
     return ROOT / "site" / first["file"]
 
 
+def person(im):
+    """人物を比べるための特徴。瞳と顔を重く見るため頭だけで比べ、顔が隠れた絵は全体で比べる。"""
+    head = faces.head(im)
+    return faces.feature(im), faces.feature(head) if head else None
+
+
+def person_gap(a, b):
+    i = 1 if a[1] is not None and b[1] is not None else 0
+    return faces.difference(a[i], b[i])
+
+
 def draw_distinct(backend, sc, slot, rng, color, can_retry):
-    """同じ作品のどの絵とも構図が似ていない絵を描く。似たら別のポーズで描き直し、最も似ていないものを使う。"""
+    """1枚目と同じ人物に見え、同じ作品のどの絵とも構図が似ていない絵を描く。
+
+    だめなら別のポーズで描き直す。全部だめなら、人物のずれが少ないものを先に、次に構図が似ていないものを選ぶ。"""
     others = [outline(Image.open(ROOT / "site" / v["file"])) for k, v in sc["images"].items()
               if k != slot and not v["placeholder"]]
     best, tried, m = None, [], IMG["models"][sc["image_model"]]
     ref = reference(sc, slot)
+    first = person(Image.open(ref)) if ref else None
     for attempt in range(m["max_tries"]):
         if attempt and not can_retry():
             break
-        prompt, pose_id = build_prompt(sc, slot, rng, tried)
+        prompt, pose_id, face_prompt = build_prompt(sc, slot, rng, tried)
         tried.append(pose_id)
         # 顔立ちを寄せるため、シードはなるべく固定する。ポーズを替えるだけで足りないときにずらす
         seed = sc["character"]["image_seed"] + max(0, attempt - m["max_tries"] // 2)
-        im = on_pale_background(backend(prompt, seed, ref), color)
+        im = on_pale_background(backend(prompt, seed, ref, face_prompt), color)
         if im is None:
             continue
-        if slot == FIRST and m["reference"] == "face" and face_of(im) is None:
+        if slot == FIRST and faces.find(im) is None:
             # 1枚目は2枚目以降の手本になるので、顔がはっきり見えるものだけを使う
             print(f"{sc['id']} {slot}: ポーズ{pose_id}は顔が見つからないので描き直します", flush=True)
             continue
         near = nearest(outline(im), others)
-        if best is None or near < best[0]:
-            best = (near, im, prompt, pose_id, seed)
-        if near <= IMG["max_similarity"]:
+        gap = person_gap(first, person(im)) if first else 0.0
+        rank = (max(gap, IMG["max_person_gap"]), near)
+        if best is None or rank < best[0]:
+            best = (rank, near, gap, im, prompt, pose_id, seed)
+        if gap <= IMG["max_person_gap"] and near <= IMG["max_similarity"]:
             break
-        print(f"{sc['id']} {slot}: ポーズ{pose_id}は他の絵と似ている（{near:.2f}）", flush=True)
-    return best
+        print(f"{sc['id']} {slot}: ポーズ{pose_id}は描き直します（他の絵との近さ{near:.2f}、人物のずれ{gap:.3f}）", flush=True)
+    return best and best[1:]
 
 
 def main():
@@ -287,8 +316,8 @@ def main():
         color = CFG["background_colors"][sc["seed"] % len(CFG["background_colors"])]
         redrawing = slot in sc["images"] and not sc["images"][slot]["placeholder"]
         if a.placeholder:
-            prompt, pose_id = build_prompt(sc, slot, rng)
-            seed, near = sc["character"]["image_seed"], 0.0
+            prompt, pose_id, _ = build_prompt(sc, slot, rng)
+            seed, near, gap = sc["character"]["image_seed"], 0.0, 0.0
             im = backend(prompt, seed)
             ImageDraw.floodfill(im, (0, 0), tuple(int(color[i:i + 2], 16) for i in (1, 3, 5)))
         else:
@@ -299,7 +328,7 @@ def main():
                 # 次の回に別のポーズでやり直す。できあがった他の絵は無駄にしない
                 print(f"{sc['id']} {slot}: 使える絵になりませんでした。次の回に回します", flush=True)
                 continue
-            near, im, prompt, pose_id, seed = best
+            near, gap, im, prompt, pose_id, seed = best
         rel = f"images/{sc['id']}/{slot}.webp"
         out = ROOT / "site" / rel
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -310,7 +339,7 @@ def main():
             sc["images"][slot]["redrawn"] = True
         path.write_text(json.dumps(sc, ensure_ascii=False, indent=2) + "\n", "utf-8")
         made += 1
-        print(sc["id"], slot, f"ポーズ{pose_id}", f"類似{near:.2f}", f"{out.stat().st_size // 1024}KB", f"{time.time() - started:.0f}秒", flush=True)
+        print(sc["id"], slot, f"ポーズ{pose_id}", f"類似{near:.2f}", f"人物のずれ{gap:.3f}", f"{out.stat().st_size // 1024}KB", f"{time.time() - started:.0f}秒", flush=True)
     if not made:
         raise SystemExit("1枚も作れませんでした")
 
