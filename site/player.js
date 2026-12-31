@@ -61,24 +61,26 @@
   };
 
   // 配置の決まり:
-  // 1. 人物の外枠を画面いっぱいに広げ、下端にそろえる。粗く見えないよう、元の大きさ（MAX_ZOOM倍）より大きくしない
+  // 1. 人物の外枠を画面いっぱいに広げ、画面の中央より少し下に置く（LOWER。画面の高さに対する割合）。粗く見えないよう、元の大きさ（MAX_ZOOM倍）より大きくしない
   // 2. 四隅のうち、いちばん薄い隅に台詞を置く。同じくらいなら右上、左上、右下、左下の順
-  // 3. それでも濃い所にかかるなら、かからなくなるまで絵を5%ずつ縮める（60%まで）
-  const TOP = 46, MAX_ZOOM = 1, PALE = 1.2, MAX_FONT = 40;
+  // 3. それでも濃い所にかかるなら、絵をあと少しだけ下げ、足りなければ5%ずつ縮める（60%まで）
+  const TOP = 46, MAX_ZOOM = 1, PALE = .6, MAX_FONT = 40, LOWER = [.05, .08, .11];
   const plan = (pic, sentences, longest) => {
     const sw = innerWidth, H = innerHeight, tall = sw < H, [x0, y0, x1, y1] = pic.box, max = pic.size * MAX_ZOOM;
     const W = Math.min(sw, max * 1.25, tall ? sw : H * 1.25), ox = (sw - W) / 2;
     const full = Math.min(W * 1.04 / (x1 - x0), (H - TOP) / (y1 - y0), max);
-    const size = Math.min(W * .075, (tall ? (H - TOP) * .5 : full * (y1 - y0) * .8) / (longest * 1.08 + .2), MAX_FONT), col = size * 1.8;
+    const size = Math.min(W * .075, (tall ? (H - TOP) * .42 : Math.min(H - TOP, max) * .75) / (longest * 1.08 + .2), MAX_FONT), col = size * 1.8;
     const lens = sentences.map((t) => (bare(t).length * 1.08 + .1) * size), h = Math.max(...lens), gap = Math.max(10, W * .03);
-    const right = ox + W - gap - col * 2, left = ox + gap, bottom = H - gap - h;
-    for (let k = 1; ; k -= .05) {
-      const d = full * k, im = { d, x: ox + (W - (x1 - x0) * d) / 2 - x0 * d, y: H - y1 * d };
-      const head = im.y + y0 * d, top = Math.max(TOP + 6, tall ? head - h : Math.min(head, bottom)); // 絵が小さい画面では、台詞も絵の近くまで下げる
+    const right = ox + W - gap - col * 2, left = ox + gap;
+    for (let k = 1; ; k -= .05) for (const lower of LOWER) {
+      const d = full * k, im = { d, x: ox + (W - (x1 - x0) * d) / 2 - x0 * d, y: 0 };
+      // 外枠の中心を中央の少し下に合わせる。大きくて下にはみ出すときは下端で止める
+      im.y = Math.min(TOP + (H - TOP) / 2 + H * lower - (y0 + y1) / 2 * d, H - y1 * d);
+      const head = im.y + y0 * d, foot = im.y + y1 * d, bottom = Math.min(H - gap - h, tall ? foot : foot - h), top = Math.max(TOP + 6, tall ? head - h : Math.min(head, bottom)); // 絵が小さい画面では、台詞も絵の近くに寄せる
       const best = [[right, top], [left, top], [right, bottom], [left, bottom]]
         .map(([x, y], i) => ({ x, y, ink: inkIn(pic, im, { x, y, w: col * 2, h }) + i * .15 })).reduce((p, q) => (q.ink < p.ink ? q : p));
       const at = [{ x: best.x + col, y: best.y }, { x: best.x, y: best.y }];
-      if (k < .61 || at.every((p, i) => inkIn(pic, im, { ...p, w: col, h: lens[i] }) < PALE)) return { im, at, size };
+      if ((k < .61 && lower === LOWER.at(-1)) || at.every((p, i) => inkIn(pic, im, { ...p, w: col, h: lens[i] }) < PALE)) return { im, at, size };
     }
   };
 
@@ -100,6 +102,10 @@
     if (!now) return;
     const p = plan(now.pic, now.sentences, longest);
     Object.assign(arts[front].style, { left: `${p.im.x}px`, top: `${p.im.y}px`, width: `${p.im.d}px`, height: `${p.im.d}px` });
+    // 絵の端で切れている側だけ、淡くぼかして切り口を見せない
+    const [x0, y0, x1, y1] = now.pic.box, cut = (on, a) => (on ? a : 0);
+    const mask = `linear-gradient(transparent, #000 ${cut(y0 < .02, 5)}%, #000 ${100 - cut(y1 > .98, 9)}%, transparent), linear-gradient(90deg, transparent, #000 ${cut(x0 < .02, 5)}%, #000 ${100 - cut(x1 > .98, 5)}%, transparent)`;
+    Object.assign(arts[front].style, { maskImage: mask, maskComposite: "intersect", webkitMaskImage: mask, webkitMaskComposite: "source-in" });
     [...$("text").children].forEach((el, i) => Object.assign(el.style, { left: `${p.at[i].x}px`, top: `${p.at[i].y}px`, fontSize: `${p.size}px` }));
   };
   // 絵が届いてから、絵と台詞を同時に替える。届くまでは時計を止める

@@ -4,8 +4,7 @@ html, body { height: 100%; }
 body { --ink: #14162a; background: var(--bg, #F6EFE6); color: var(--ink); transition: background-color 1.2s; overflow: hidden;
   font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 500; }
 #stage { position: relative; height: 100dvh; overflow: hidden; }
-.art { position: absolute; opacity: 0; transition: opacity .5s;
-  -webkit-mask-image: linear-gradient(transparent, #000 4%); mask-image: linear-gradient(transparent, #000 4%); }
+.art { position: absolute; opacity: 0; transition: opacity .5s; }
 .art.on { opacity: 1; }
 .art:not([src]) { visibility: hidden; }
 #text span { position: absolute; writing-mode: vertical-rl; white-space: nowrap; font-weight: 600; line-height: 1.8; letter-spacing: .08em;
