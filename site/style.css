@@ -1,52 +1,23 @@
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
-body { background: var(--bg, #F6EFE6); color: #1d2450; transition: background-color 1.2s; overflow: hidden;
+/* 絵と台詞の位置と大きさは player.js の plan が決める */
+body { --ink: #14162a; background: var(--bg, #F6EFE6); color: var(--ink); transition: background-color 1.2s; overflow: hidden;
   font-family: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; font-weight: 500; }
-#stage { position: relative; height: 100dvh; overflow: hidden; --fig: min(100dvh, 62vw);
-  /* --len はその作品でいちばん長い台詞の字数（player.jsが入れる）。字送り.08em込みの行の長さにする */
-  --line: calc(var(--len, 18) * 1.08); --size: min(62dvh / var(--line), 2.5vw);
-  --left: max(11vw, (100vw - var(--fig) - var(--size) * 6) / 2); }
-
-/* 視線の道すじ: 台詞は右から左へ読み、3文目を読み終えたすぐ先に顔がくる。
-   書き出しの位置は作品の間ずっと動かさず、次の場面で探させない。 */
-
-/* 横長の画面: 左に題名、中央に絵、絵のすぐ右・顔の高さに縦書きの台詞 */
-#figure { position: absolute; left: var(--left); bottom: 0; width: var(--fig); aspect-ratio: 1;
-  -webkit-mask-image: linear-gradient(transparent, #000 4%, #000 97%, transparent);
-  mask-image: linear-gradient(transparent, #000 4%, #000 97%, transparent); }
-.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .5s; }
+#stage { position: relative; height: 100dvh; overflow: hidden; }
+.art { position: absolute; opacity: 0; transition: opacity .5s; }
 .art.on { opacity: 1; }
 .art:not([src]) { visibility: hidden; }
-#text { position: absolute; left: calc(var(--left) + var(--fig)); top: 10dvh; writing-mode: vertical-rl;
-  font-size: var(--size); line-height: 2; letter-spacing: .08em; }
-#stage #text.empty { inset: 0; display: flex; align-items: center; justify-content: center; }
-#text span { display: block; height: calc(var(--line) * 1em); white-space: nowrap; animation: in .35s both; }
-#text span:nth-child(2) { animation-delay: .3s; }
-#text span:nth-child(3) { animation-delay: .6s; }
-#name { position: absolute; left: 3vw; top: 7dvh; writing-mode: vertical-rl; line-height: 1.5; }
-#title { font-weight: 600; font-size: min(5dvh, 3.4vw); letter-spacing: .12em; }
-#site { font-size: max(13px, 1.8dvh); letter-spacing: .1em; }
-#marks { position: absolute; left: calc(3vw + 12px); bottom: 7dvh; display: flex; flex-direction: column; gap: min(7px, .8dvh); }
-#marks i { width: 3px; height: min(14px, 1.8dvh); border-radius: 2px; background: #1d2450; opacity: .22; }
-#marks i.on { opacity: 1; }
-#marks i.gap { margin-top: min(7px, .8dvh); }
-#pause { position: absolute; right: 2vw; bottom: calc(2.5dvh + env(safe-area-inset-bottom)); min-width: 64px; min-height: 44px;
-  border: 0; background: none; font: inherit; font-size: 15px; color: inherit; cursor: pointer; }
+#text span { position: absolute; writing-mode: vertical-rl; white-space: nowrap; font-weight: 600; line-height: 1.8; letter-spacing: .08em;
+  text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 6px var(--bg), 0 0 6px var(--bg), 0 0 10px var(--bg), 0 0 10px var(--bg);
+  animation: in .35s both; }
+#stage #text.empty { position: absolute; inset: 0; display: grid; place-items: center; }
+#text span + span { animation-delay: .4s; }
+#title { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); font-size: 14px; font-weight: 600; opacity: .7; }
+#pause { position: absolute; right: calc(6px + env(safe-area-inset-right)); top: calc(2px + env(safe-area-inset-top)); min-width: 60px; min-height: 44px; border: 0; background: none; font: inherit; font-size: 14px; color: inherit; opacity: .7; cursor: pointer; }
+#marks { position: absolute; left: 16px; right: 16px; top: calc(6px + env(safe-area-inset-top)); display: flex; gap: 4px; }
+#marks i { flex: 1; height: 2px; border-radius: 1px; background: var(--ink); opacity: .18; }
+#marks i.on { opacity: .7; }
+#marks i.gap { margin-left: 5px; }
 #pause:focus-visible { outline: 2px solid #1f6fb8; }
 @keyframes in { from { opacity: 0; } }
-
-/* 縦長の画面: 右上に縦書きの台詞、その左下に顔がくるように絵、いちばん下に題名 */
-@media (max-aspect-ratio: 1/1) {
-  #stage { --fig: min(100vw, 50dvh); --foot: env(safe-area-inset-bottom);
-    --size: min((100dvh - var(--fig) - 92px - var(--foot) - env(safe-area-inset-top)) / var(--line), 6vw); }
-  #figure { left: calc(50vw - var(--fig) / 2); bottom: calc(64px + var(--foot)); }
-  #text { left: 46vw; top: auto; bottom: calc(68px + var(--foot) + var(--fig)); }
-  #name { writing-mode: horizontal-tb; left: 20px; top: auto; bottom: calc(24px + var(--foot)); }
-  #title { font-size: 17px; }
-  #site { display: none; }
-  #marks { flex-direction: row; left: 20px; right: 20px; bottom: calc(12px + var(--foot)); gap: 5px; }
-  #marks i { flex: 1; width: auto; height: 3px; }
-  #marks i.gap { margin: 0 0 0 5px; }
-  #pause { right: 8px; bottom: calc(18px + var(--foot)); }
-}
 @media (prefers-reduced-motion: reduce) { .art, body { transition: none; } #text span { animation: none; } }
