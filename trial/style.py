@@ -55,15 +55,14 @@ backend = {"anima": g.Anima, "dreamshaper": g.Dreamshaper}[MODEL](M)
 
 SUFFIX = M["suffix"]
 for who, sid in (("man", "20261231-dreamshaper"), ("woman", "20261224-dreamshaper")):
-    for kind, strength in (("tail40", 0.4), ("tail25", 0.25), ("old", 0.4)):
+    for kind, strength in (("white25", 0.25), ("white15", 0.15)):
         M["ref_strength"] = strength
         sc = scenario(sid)
         sc["images"] = {}
         seed, ref, seen = sc["character"]["image_seed"], None, []
         for slot, pose in (("01-a", 4), ("03-a", 12), ("05-a", 26), ("09-a", 20), ("07-a", 7)):
             prompt = with_pose(sc, slot, pose)
-            if kind == "old":
-                prompt = prompt.replace(M["prefix"], M["old_prefix"], 1).replace(", " + SUFFIX, "")
+            prompt += ", simple white background, no floor"
             im = backend(prompt, seed, ref)
             name = f"{who}-{kind}-{pose}"
             emit(name + "-raw", im)
