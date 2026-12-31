@@ -1,0 +1,35 @@
+name: 瞳と顔を揃える試運転（一時的）
+on:
+  push:
+    branches: [claude/project-thread-kyx4ha]
+    paths: [trial/**]
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [anima, 20261224-dreamshaper, 20261231-dreamshaper]
+    env:
+      MODELS_DIR: ${{ github.workspace }}/models
+      HF_HOME: ${{ github.workspace }}/models/hf
+      U2NET_HOME: ${{ github.workspace }}/models/rembg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - if: matrix.what != 'anima'
+        run: |
+          pip install -q $(grep -E "^torch(vision)?==" requirements-dreamshaper.txt) --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements-dreamshaper.txt
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models
+          key: ${{ matrix.what == 'anima' && 'anima-v3' || 'dreamshaper-v2' }}
+      - run: sh scripts/fetch_image_model.sh "${{ matrix.what == 'anima' && 'anima' || 'dreamshaper' }}"
+      - run: python trial/t.py "${{ matrix.what }}"
