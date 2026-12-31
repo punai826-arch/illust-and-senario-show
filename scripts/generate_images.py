@@ -16,7 +16,7 @@ import time
 from PIL import Image, ImageChops, ImageDraw
 
 import faces
-from characters import PARTS, outfits_for
+from characters import PARTS, make_character, outfits_for
 from dreamshaper import Dreamshaper
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -67,6 +67,27 @@ def similar_slots(sc):
     return out
 
 
+def clear_images(sc):
+    for v in sc["images"].values():
+        (ROOT / "site" / v["file"]).unlink(missing_ok=True)
+    sc["images"] = {}
+
+
+def change_people(model):
+    """いまの設定に無い人物（以前の男性）の作品は、台詞の一人称だけを替え、新しい人物で最初から描き直す。"""
+    for p in sorted((ROOT / "data/scenarios").glob("*.json")):
+        sc = json.loads(p.read_text("utf-8"))
+        old = sc["character"]
+        if sc["image_model"] != model or any(old["appearance_tags"].startswith(x["tag"]) for x in PARTS["person"]):
+            continue
+        new = sc["character"] = make_character(random.Random(sc["seed"]), model)
+        for step in sc["steps"]:
+            step["sentences"] = [t.replace(old["pronoun"], new["pronoun"]) for t in step["sentences"]]
+        clear_images(sc)
+        p.write_text(json.dumps(sc, ensure_ascii=False, indent=2) + "\n", "utf-8")
+        print(f"{sc['id']}: 人物を「{old['name']}」から「{new['name']}」に替えて描き直します", flush=True)
+
+
 def change_outfits(model):
     """描けない服の人物は、服を替えて最初から描き直す。公開中の作品は、10枚そろうまで公開から外れる。"""
     avoid = IMG["models"][model].get("avoid_outfits", [])
@@ -81,9 +102,7 @@ def change_outfits(model):
             continue
         new = random.Random(sc["seed"]).choice(outfits_for(person, model))
         sc["character"]["appearance_tags"] = look.replace(old, new)
-        for v in sc["images"].values():
-            (ROOT / "site" / v["file"]).unlink(missing_ok=True)
-        sc["images"] = {}
+        clear_images(sc)
         p.write_text(json.dumps(sc, ensure_ascii=False, indent=2) + "\n", "utf-8")
         print(f"{sc['id']}: 服を「{old}」から「{new}」に替えて描き直します", flush=True)
 
@@ -298,6 +317,7 @@ def main():
     ap.add_argument("--placeholder", action="store_true")
     a = ap.parse_args()
     if not a.placeholder:
+        change_people(a.model)
         change_outfits(a.model)
     jobs = next_jobs(a.model, a.count, a.placeholder)
     if not jobs:
