@@ -14,12 +14,13 @@ body { --ink: #14162a; background: var(--bg, #F6EFE6); color: var(--ink); transi
 #stage #text.empty { position: absolute; inset: 0; display: grid; place-items: center; }
 #text span + span { animation-delay: .4s; }
 #title { position: absolute; left: calc(16px + env(safe-area-inset-left)); top: calc(14px + env(safe-area-inset-top)); font-size: 14px; font-weight: 600; opacity: .7; }
-#pause, #next { position: absolute; right: calc(6px + env(safe-area-inset-right)); top: calc(2px + env(safe-area-inset-top)); min-width: 60px; min-height: 44px; border: 0; background: none; font: inherit; font-size: 14px; color: inherit; opacity: .7; cursor: pointer; }
+#pause, #next, #sound { position: absolute; right: calc(6px + env(safe-area-inset-right)); top: calc(2px + env(safe-area-inset-top)); min-width: 60px; min-height: 44px; border: 0; background: none; font: inherit; font-size: 14px; color: inherit; opacity: .7; cursor: pointer; }
 #next { right: calc(66px + env(safe-area-inset-right)); }
+#sound { right: calc(126px + env(safe-area-inset-right)); }
 #marks { position: absolute; left: 16px; right: 16px; top: calc(6px + env(safe-area-inset-top)); display: flex; gap: 4px; }
 #marks i { flex: 1; height: 2px; border-radius: 1px; background: var(--ink); opacity: .18; }
 #marks i.on { opacity: .7; }
 #marks i.gap { margin-left: 5px; }
-#pause:focus-visible, #next:focus-visible { outline: 2px solid #1f6fb8; }
+#pause:focus-visible, #next:focus-visible, #sound:focus-visible { outline: 2px solid #1f6fb8; }
 @keyframes in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .art, body { transition: none; } #text span { animation: none; } }

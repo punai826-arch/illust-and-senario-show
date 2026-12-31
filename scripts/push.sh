@@ -3,7 +3,8 @@
 set -eu
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-git add data site/images
+mkdir -p site/voices
+git add data site/images site/voices
 git diff --cached --quiet && { echo "変更なし"; exit 0; }
 git commit -m "$1"
 for i in 1 2 3 4 5; do

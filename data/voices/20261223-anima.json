@@ -1,0 +1,79 @@
+{
+  "model": "Aratako/Irodori-TTS-v5-Small",
+  "person": "1girl",
+  "voice": "若い大人の女性の声。女性らしい中くらいの高さで、柔らかく控えめな響き。かすかに息が混じる。",
+  "sample_seed": 728552789,
+  "hz": 197,
+  "steps": {
+    "01": {
+      "file": "voices/20261223-anima/01.mp3",
+      "text": "ねえ、聞いてます？黙られると弱いんです",
+      "seconds": 3.91,
+      "seed": 728552888,
+      "misread": 0.0
+    },
+    "02": {
+      "file": "voices/20261223-anima/02.mp3",
+      "text": "ずっと後ろめたくてもう隠すの、しんどいです",
+      "seconds": 4.35,
+      "seed": 728552988,
+      "misread": 0.0
+    },
+    "03": {
+      "file": "voices/20261223-anima/03.mp3",
+      "text": "あ、怒ってますよねどうしよう、怖い",
+      "seconds": 4.12,
+      "seed": 728553088,
+      "misread": 0.0
+    },
+    "04": {
+      "file": "voices/20261223-anima/04.mp3",
+      "text": "わたしが悪いんです自分が嫌になります",
+      "seconds": 4.02,
+      "seed": 728553188,
+      "misread": 0.0
+    },
+    "05": {
+      "file": "voices/20261223-anima/05.mp3",
+      "text": "なんで黙ってたんだろうもう、自分に腹が立つ",
+      "seconds": 4.58,
+      "seed": 728553288,
+      "misread": 0.0
+    },
+    "06": {
+      "file": "voices/20261223-anima/06.mp3",
+      "text": "いっそ怒鳴ってくださいもう耐えられない",
+      "seconds": 3.85,
+      "seed": 728553389,
+      "misread": 0.0
+    },
+    "07": {
+      "file": "voices/20261223-anima/07.mp3",
+      "text": "え、怒ってないんですか恥ずかしい、どうしよう",
+      "seconds": 4.16,
+      "seed": 728553488,
+      "misread": 0.0
+    },
+    "08": {
+      "file": "voices/20261223-anima/08.mp3",
+      "text": "ひどい言い方しましたねもう取り消せませんよね",
+      "seconds": 4.62,
+      "seed": 728553588,
+      "misread": 0.0
+    },
+    "09": {
+      "file": "voices/20261223-anima/09.mp3",
+      "text": "勝手に決めつけました本当にごめんなさい",
+      "seconds": 3.89,
+      "seed": 728553688,
+      "misread": 0.0
+    },
+    "10": {
+      "file": "voices/20261223-anima/10.mp3",
+      "text": "まだ自分が許せませんごめんなさい",
+      "seconds": 3.52,
+      "seed": 728553788,
+      "misread": 0.0
+    }
+  }
+}

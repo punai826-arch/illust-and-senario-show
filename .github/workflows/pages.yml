@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   workflow_run: # Actions自身のコミットではpushが発火しないため、生成の完了を合図にする
-    workflows: [イラスト生成, シナリオ生成]
+    workflows: [イラスト生成, シナリオ生成, 音声生成]
     types: [completed]
   workflow_dispatch:
 permissions:

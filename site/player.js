@@ -1,5 +1,6 @@
 // 訪問者は何もしなくてよい。10ステップ×3.5秒を流し、終わったら乱数で選んだ別のシナリオへ移る。
 // 待たずに進みたい人は、画面のどこかを押すか、右矢印キーで次へ送れる。
+// 声を出しているときは、秒数ではなく、読み終わって少し間を置いてから次へ進む。
 (async () => {
   const $ = (id) => document.getElementById(id);
   const arts = document.querySelectorAll(".art");
@@ -13,6 +14,32 @@
   }
   const stepMs = data.seconds_per_step * 1000;
   let show = -1, step = 0, front = 0, left = stepMs, last = performance.now(), paused = false;
+
+  // 読み上げ。ブラウザは、画面を一度押すまで音を出させない。それまでは無音で流し、最初に押されたときに声を付ける
+  const voice = new Audio(), GAP = 700;
+  let unlocked = false, muted = false, speaking = false, silence = 0;
+  try { muted = localStorage.getItem("muted") === "1"; } catch {}
+  const label = () => {
+    $("sound").textContent = unlocked && !muted ? "声を消す" : "声を出す";
+  };
+  const hush = () => { speaking = false; voice.pause(); };
+  const speak = () => {
+    const src = data.shows[show].steps[step].voice;
+    hush();
+    if (!src || muted) return;
+    if (voice.getAttribute("src") !== src) voice.src = src; else voice.currentTime = 0;
+    speaking = true; silence = 0;
+    if (paused || document.hidden) return; // 続けるときに読み始める
+    voice.play().then(() => { unlocked = true; label(); }, (e) => { if (e.name !== "AbortError") speaking = false; });
+  };
+  voice.onended = () => { speaking = false; left = GAP; };
+  voice.onerror = () => { speaking = false; };
+  // 止めたときと、画面が隠れたときは、声も途中で止め、戻ったら続きから読む
+  const resume = () => {
+    if (paused || document.hidden) voice.pause();
+    else if (speaking) voice.play().catch(() => { speaking = false; });
+  };
+  document.addEventListener("visibilitychange", resume);
 
   // 作品は乱数の順で流す。全作品を一巡するまで同じ作品は出さず、巡の変わり目でも続けて出さない
   let queue = [];
@@ -124,10 +151,12 @@
         el.textContent = bare(t);
         return el;
       }));
-      place();
+      place(); speak();
       if (files[step + 1]) new Image().src = files[step + 1];
+      const ahead = data.shows[show].steps[step + 1];
+      if (ahead && ahead.voice && !muted) fetch(ahead.voice).catch(() => {}); // 次の声を先に取っておく
     };
-    waiting = true;
+    waiting = true; hush();
     next.onload = () => swap(true); next.onerror = () => swap(false);
     next.src = files[step];
   };
@@ -142,7 +171,9 @@
     advance();
   };
   const tick = (now) => {
-    if (!paused && !waiting && !document.hidden) left -= Math.min(now - last, 250);
+    if (!paused && !waiting && !speaking && !document.hidden) left -= Math.min(now - last, 250);
+    // 声が8秒届かないときは、待たずに無音で進む
+    if (speaking && !paused && !document.hidden) { silence = voice.currentTime ? 0 : silence + Math.min(now - last, 250); if (silence > 8000) hush(); }
     last = now;
     if (left <= 0) {
       left += stepMs;
@@ -151,8 +182,22 @@
     requestAnimationFrame(tick);
   };
   addEventListener("resize", place);
-  $("pause").onclick = () => { paused = !paused; $("pause").textContent = paused ? "続ける" : "止める"; };
-  $("stage").onclick = (e) => { if (!e.target.closest("#pause")) skip(); }; // 「次へ」のボタンもここで受ける
+  $("pause").onclick = () => { paused = !paused; resume(); $("pause").textContent = paused ? "続ける" : "止める"; };
+  $("sound").hidden = !data.shows.some((s) => s.steps.some((t) => t.voice));
+  $("sound").onclick = () => {
+    muted = unlocked && !muted;
+    try { localStorage.setItem("muted", muted ? "1" : "0"); } catch {}
+    left = stepMs;
+    if (!waiting) speak(); // 絵を待っている間は、絵が届いたときに読む
+    label();
+  };
+  // 「次へ」のボタンもここで受ける。声がまだ出せていないときの最初の一押しは、送らずに今の場面から読み始める
+  $("stage").onclick = (e) => {
+    if (e.target.closest("#pause, #sound")) return;
+    const first = !unlocked && !muted && !paused && !waiting && data.shows[show].steps[step].voice;
+    if (first && !e.target.closest("#next")) { left = stepMs; speak(); } else skip();
+  };
+  label();
   addEventListener("keydown", (e) => { if (e.key === "ArrowRight" && !e.altKey && !e.ctrlKey && !e.metaKey) skip(); });
   nextShow(); prepare(); draw(); requestAnimationFrame(tick);
 })();
