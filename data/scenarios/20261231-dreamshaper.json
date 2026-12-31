@@ -1,0 +1,116 @@
+{
+  "id": "20261231-dreamshaper",
+  "title": "もうダメなんだ",
+  "created": "2026-12-31T08:40:46+09:00",
+  "seed": 1386556355,
+  "season": "真夏",
+  "theme": {
+    "id": "gakko",
+    "feeling": "失望されるのが怖くて、だめな自分を隠してきた",
+    "outburst": "恥ずかしさから、見ないでと相手を拒む",
+    "ending": "隠しきれなかった自分を、もう好きになれないと感じている",
+    "scene": "子どものいない分校。朝顔の鉢だけが、昇降口に並んでいる",
+    "item_tags": "holding a small key ring"
+  },
+  "character": {
+    "name": "夏生",
+    "pronoun": "ぼく",
+    "appearance_tags": "1boy, solo, adult man, black hair, short bob cut, amber eyes, pale green short-sleeved shirt and dark trousers, blue ribbon",
+    "image_seed": 171765137
+  },
+  "image_model": "dreamshaper",
+  "text_model": "gemma-4-12B-it-qat-Q4",
+  "steps": [
+    {
+      "step": 1,
+      "phase": "驚き",
+      "sentences": [
+        "「なんで何も言わないんです」",
+        "「すごく不安になっちゃう」",
+        "「ねえ、聞いてる？」"
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "驚き",
+      "sentences": [
+        "「ずっと隠してたんです」",
+        "「バレたら嫌だから」",
+        "「情けないですよね」"
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "驚き",
+      "sentences": [
+        "「怒ってるんでしょうか」",
+        "「嫌いになっちゃったの？」",
+        "「もう、怖いよ」"
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "暴走",
+      "sentences": [
+        "「見ないでほしいんです」",
+        "「恥ずかしくて無理」",
+        "「顔を逸らして」"
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "暴走",
+      "sentences": [
+        "「もう、無理なんです」",
+        "「見てないでよ」",
+        "「本当にいけない」"
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "暴走",
+      "sentences": [
+        "「全部壊したいんです」",
+        "「いなくなってよ」",
+        "「もう、耐えられない」"
+      ]
+    },
+    {
+      "step": 7,
+      "phase": "後悔",
+      "sentences": [
+        "「勘違いだったんです」",
+        "「なんてことするの」",
+        "「すごく恥ずかしい」"
+      ]
+    },
+    {
+      "step": 8,
+      "phase": "後悔",
+      "sentences": [
+        "「あんなこと言わなきゃ」",
+        "「消せなくて、つらい」",
+        "「もう、手遅れだよね」"
+      ]
+    },
+    {
+      "step": 9,
+      "phase": "謝罪",
+      "sentences": [
+        "「本当にごめんなさい」",
+        "「勝手なことした」",
+        "「許してほしいんです」"
+      ]
+    },
+    {
+      "step": 10,
+      "phase": "謝罪",
+      "sentences": [
+        "「自分を嫌いなんです」",
+        "「ずっと、苦しいよ」",
+        "「ごめんなさい」"
+      ]
+    }
+  ],
+  "images": {}
+}
