@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 import time
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 from characters import PARTS, outfits_for
 from dreamshaper import Dreamshaper, face_of
@@ -192,6 +192,11 @@ def on_pale_background(im, color):
     from rembg import new_session, remove
     on_pale_background.session = getattr(on_pale_background, "session", None) or new_session("isnet-anime")
     cut = clean_alpha(remove(im, session=on_pale_background.session))
+    # 床や影の残りを減らすため、淡い色に載せた絵をもう一度切り抜き、2回とも人物とされた所だけを残す
+    first = Image.new("RGBA", im.size, color)
+    first.alpha_composite(cut)
+    again = clean_alpha(remove(first.convert("RGB"), session=on_pale_background.session))
+    cut.putalpha(ImageChops.darker(cut.getchannel("A"), again.getchannel("A")))
     alpha = cut.getchannel("A")
 
     def filled(box, level=128):
