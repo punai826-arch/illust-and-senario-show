@@ -32,6 +32,6 @@ jobs:
           uv sync --project ../irodori --extra cpu --frozen
           uv pip install --python ../irodori/.venv/bin/python -r requirements-voices.txt
       # モデル（約5GB）は毎回取る。Actionsのキャッシュは合計10GBまでで、入れると絵のモデルが追い出されるため
-      - run: ../irodori/.venv/bin/python scripts/generate_voices.py --only 20261228-anima --steps 1
+      - run: rm -r data/voices/20261224-* && ../irodori/.venv/bin/python scripts/generate_voices.py --only 20261224-dreamshaper --steps 1
         env:
           PYTHONPATH: ${{ github.workspace }}/../irodori

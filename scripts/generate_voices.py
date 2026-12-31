@@ -1,7 +1,7 @@
 """まだ声の付いていない場面を、Irodori-TTS v5で読み上げる。
 
-1. 人物の性別と、題材ごとの気質に合う声を、言葉の指定から1つ作る（data/voices/<作品>.mp3）。
-   女性の指定でも男性のような低い声ができることがあるので、高さを測り、範囲（pitch_hz）の外なら作り直す。
+1. 題材ごとの気質に合う女性の声を、言葉の指定から1つ作る（data/voices/<作品>.mp3）。
+   男性のような低い声ができることがあるので、高さを測り、範囲（pitch_hz）の外なら作り直す。
 2. その声を手本に渡し、10場面を同じ人の声で読む。話し方は場面ごとの気持ちに合わせる（config/voices.json）。
 3. 読み上げを文字に起こし、台詞と読みが違えば別の乱数で読み直す。いちばん近いものを使う。
 
@@ -85,7 +85,9 @@ def person_of(sc):
 
 
 def work(sc, record):
-    """声の足りない場面の番号。人物の性別が変わった作品は、手本の声から全部作り直す。"""
+    """声の足りない場面の番号。人物の性別が変わった作品は、手本の声から全部作り直す。女性の声だけを用意しているので、男性の作品は読まない。"""
+    if person_of(sc) != "1girl":
+        return []
     done = record.get("steps", {}) if record.get("person") == person_of(sc) else {}
     return [i for i, two in enumerate(lines_of(sc), 1)
             if done.get(f"{i:02d}", {}).get("text") != "".join(two) or not (ROOT / "site" / done[f"{i:02d}"]["file"]).exists()]
@@ -95,9 +97,9 @@ def read_aloud(speaker, sc, record, record_path, todo):
     person, seed, theme = sc["character"], sc["character"]["image_seed"], sc["theme"]
     sample = ROOT / f"data/voices/{sc['id']}.mp3"
     if not sample.exists() or record.get("person") != person_of(sc):
-        caption = VOICES["voice"][person_of(sc)][theme["id"]]
+        caption = VOICES["voice"][theme["id"]]
         text = VOICES["sample"]["text"].format(pronoun=person["pronoun"])
-        take = speaker.say(text, re.sub(r"\[.*?\]", "", text), seed, VOICES["sample_tries"], VOICES["pitch_hz"][person_of(sc)],
+        take = speaker.say(text, re.sub(r"\[.*?\]", "", text), seed, VOICES["sample_tries"], VOICES["pitch_hz"],
                            voice_caption=caption, style_caption=VOICES["sample"]["style"])
         if take["off"]:
             raise ValueError(f"{sc['id']}: 人物に合う高さの声ができなかった（{take['hz']}Hz）。config/voices.json の言葉を見直す")
