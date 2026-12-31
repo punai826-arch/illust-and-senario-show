@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 import time
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 from characters import PARTS, outfits_for
 from dreamshaper import Dreamshaper, face_of
@@ -87,6 +87,19 @@ def change_outfits(model):
         print(f"{sc['id']}: 服を「{old}」から「{new}」に替えて描き直します", flush=True)
 
 
+def style_of(sc, pose_id):
+    """画風の指定を、文の先頭に置く分と末尾に置く分で返す。Animaは座りポーズだけ別の画風にする。"""
+    m = IMG["models"][sc["image_model"]]
+    special = m.get("pose_style")
+    if special and pose_id in special["poses"]:
+        return special["prefix"], ""
+    # 前の画風で描き始めた作品は、途中で画風が変わらないように、最後まで前の画風で描く
+    old = m.get("old_prefix")
+    if old and sc["images"].get(FIRST, {}).get("prompt", "").startswith(old):
+        return old, ""
+    return m["prefix"], m.get("suffix", "")
+
+
 def build_prompt(sc, slot, rng, tried=()):
     m = IMG["models"][sc["image_model"]]
     step = 1 if slot == "cover" else int(slot[:2])
@@ -97,17 +110,20 @@ def build_prompt(sc, slot, rng, tried=()):
     pose = rng.choice([p for p in usable if p["id"] not in used] or usable)
     look = sc["character"]["appearance_tags"]
     mood = rng.choice(IMG["phases"][phase])
+    head, tail = style_of(sc, pose["id"])
     if m.get("pose_first"):
-        # Dreamshaperは77トークンで切れるので、背景・ポーズ・外見を先に書き、切れてもよい表情を最後にする。
+        # 画風を長く先頭に書くとポーズが効かなくなるので、画風の大半は末尾に置く
         # 外見を先にすると、シード固定ではほぼ同じ姿勢になる
         # 「on floor」と書くと板の床まで描くので外す
-        parts = [m["prefix"], m["background"], m["camera"], pose["framing"],
+        parts = [head, m["background"], m["camera"], pose["framing"],
                  pose["pose"].replace(" on floor", ""), look, mood]
     else:
-        parts = [m["prefix"], m["camera"], look, pose["pose"], pose["framing"], mood, m["background"]]
+        parts = [head, m["camera"], look, pose["pose"], pose["framing"], mood, m["background"]]
     # 手がふさがるポーズと矛盾しないよう、小物は表紙だけに持たせる
     if slot == "cover":
         parts.insert(4, sc["theme"]["item_tags"])
+    if tail:
+        parts.append(tail)
     return ", ".join(parts), pose["id"]
 
 
@@ -176,6 +192,11 @@ def on_pale_background(im, color):
     from rembg import new_session, remove
     on_pale_background.session = getattr(on_pale_background, "session", None) or new_session("isnet-anime")
     cut = clean_alpha(remove(im, session=on_pale_background.session))
+    # 床や影の残りを減らすため、淡い色に載せた絵をもう一度切り抜き、2回とも人物とされた所だけを残す
+    first = Image.new("RGBA", im.size, color)
+    first.alpha_composite(cut)
+    again = clean_alpha(remove(first.convert("RGB"), session=on_pale_background.session))
+    cut.putalpha(ImageChops.darker(cut.getchannel("A"), again.getchannel("A")))
     alpha = cut.getchannel("A")
 
     def filled(box, level=128):
