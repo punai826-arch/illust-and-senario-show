@@ -10,7 +10,7 @@ concurrency: voices
 jobs:
   speak:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 170
     env:
       IRODORI_REV: ee0d11b343646317a147f5ffc7afc01452ed309b # 試作で使ったIrodori-TTSの版
       HF_HOME: ${{ github.workspace }}/../hf
