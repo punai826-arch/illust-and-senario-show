@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [anima, dreamshaper]
+        model: [dreamshaper]
     env:
       MODELS_DIR: ${{ github.workspace }}/models
       HF_HOME: ${{ github.workspace }}/models/hf

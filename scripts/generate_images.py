@@ -88,20 +88,16 @@ def change_outfits(model):
 
 
 def style_of(sc, pose_id):
-    """画風の指定。Animaは座りポーズだけ別の画風にする。
-
-    Dreamshaperは作品の1枚目の画風を最後まで使い、設定を変えても描きかけの作品の途中で画風が変わらないようにする。
-    """
+    """画風の指定を、文の先頭に置く分と末尾に置く分で返す。Animaは座りポーズだけ別の画風にする。"""
     m = IMG["models"][sc["image_model"]]
     special = m.get("pose_style")
-    if special:
-        return special["prefix"] if pose_id in special["poses"] else m["prefix"]
-    first = sc["images"].get(FIRST)
-    if first and not first["placeholder"]:
-        style, found, _ = first["prompt"].partition(", " + m["background"])
-        if found:
-            return style
-    return m["prefix"]
+    if special and pose_id in special["poses"]:
+        return special["prefix"], ""
+    # 前の画風で描き始めた作品は、途中で画風が変わらないように、最後まで前の画風で描く
+    old = m.get("old_prefix")
+    if old and sc["images"].get(FIRST, {}).get("prompt", "").startswith(old):
+        return old, ""
+    return m["prefix"], m.get("suffix", "")
 
 
 def build_prompt(sc, slot, rng, tried=()):
@@ -114,16 +110,20 @@ def build_prompt(sc, slot, rng, tried=()):
     pose = rng.choice([p for p in usable if p["id"] not in used] or usable)
     look = sc["character"]["appearance_tags"]
     mood = rng.choice(IMG["phases"][phase])
+    head, tail = style_of(sc, pose["id"])
     if m.get("pose_first"):
+        # 画風を長く先頭に書くとポーズが効かなくなるので、画風の大半は末尾に置く
         # 外見を先にすると、シード固定ではほぼ同じ姿勢になる
         # 「on floor」と書くと板の床まで描くので外す
-        parts = [style_of(sc, pose["id"]), m["background"], m["camera"], pose["framing"],
+        parts = [head, m["background"], m["camera"], pose["framing"],
                  pose["pose"].replace(" on floor", ""), look, mood]
     else:
-        parts = [style_of(sc, pose["id"]), m["camera"], look, pose["pose"], pose["framing"], mood, m["background"]]
+        parts = [head, m["camera"], look, pose["pose"], pose["framing"], mood, m["background"]]
     # 手がふさがるポーズと矛盾しないよう、小物は表紙だけに持たせる
     if slot == "cover":
         parts.insert(4, sc["theme"]["item_tags"])
+    if tail:
+        parts.append(tail)
     return ", ".join(parts), pose["id"]
 
 

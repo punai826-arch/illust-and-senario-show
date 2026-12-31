@@ -53,33 +53,29 @@ def with_pose(sc, slot, pose_id):
 backend = {"anima": g.Anima, "dreamshaper": g.Dreamshaper}[MODEL](M)
 
 
-def draw(name, prompt, seed, ref=None):
-    t = time.time()
-    im = backend(prompt, seed, ref)
-    print(f"RESULT {name} {time.time() - t:.0f}秒 | {prompt}", flush=True)
-    emit(name + "-raw", im)
-    for kind, f in (("one", g.on_pale_background), ("two", twice)):
-        cut = f(im, "#F6EFE6")
-        emit(f"{name}-{kind}", cut) if cut else print(f"NOCUT {name}-{kind}", flush=True)
-    return g.on_pale_background(im, "#F6EFE6")
-
-
-if MODEL == "anima":
-    sc = scenario("20261228-anima")
-    ref = ROOT / "site" / sc["images"]["01-a"]["file"]
-    sc["images"] = {}
-    for slot, pose in (("07-a", 12), ("08-a", 11), ("09-a", 16), ("09-a", 4)):
-        draw(f"anima-{pose}", with_pose(sc, slot, pose), sc["character"]["image_seed"], ref)
-else:
-    for who, sid in (("man", "20261231-dreamshaper"), ("woman", "20261224-dreamshaper")):
+SUFFIX = M["suffix"]
+for who, sid in (("man", "20261231-dreamshaper"), ("woman", "20261224-dreamshaper")):
+    for kind, strength in (("tail40", 0.4), ("tail25", 0.25), ("old", 0.4)):
+        M["ref_strength"] = strength
         sc = scenario(sid)
         sc["images"] = {}
-        seed, ref = sc["character"]["image_seed"], None
-        for slot, pose in (("01-a", 4), ("03-a", 12), ("05-a", 26), ("09-a", 9)):
+        seed, ref, seen = sc["character"]["image_seed"], None, []
+        for slot, pose in (("01-a", 4), ("03-a", 12), ("05-a", 26), ("09-a", 20), ("07-a", 7)):
             prompt = with_pose(sc, slot, pose)
-            print("TOKENS", who, pose, len(backend.pipe.tokenizer(prompt, truncation=False).input_ids), flush=True)
-            cut = draw(f"{who}-{pose}", prompt, seed, ref)
-            if ref is None and cut and g.face_of(cut):
-                ref = pathlib.Path("/tmp") / f"{who}.png"
-                cut.save(ref)
-                print("REF", who, pose, flush=True)
+            if kind == "old":
+                prompt = prompt.replace(M["prefix"], M["old_prefix"], 1).replace(", " + SUFFIX, "")
+            im = backend(prompt, seed, ref)
+            name = f"{who}-{kind}-{pose}"
+            emit(name + "-raw", im)
+            one, two = g.on_pale_background(im, "#F6EFE6"), twice(im, "#F6EFE6")
+            if one is None:
+                print("NOCUT", name, flush=True)
+                continue
+            emit(name + "-one", one)
+            emit(name + "-two", two)
+            face = g.face_of(one) is not None
+            print(f"RESULT {name} 似方{g.nearest(g.outline(one), seen):.2f} 顔{face} {prompt}", flush=True)
+            seen.append(g.outline(one))
+            if ref is None and face:
+                ref = pathlib.Path("/tmp") / f"{name}.png"
+                one.save(ref)
