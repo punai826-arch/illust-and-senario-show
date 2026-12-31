@@ -3,7 +3,7 @@ from PIL import Image
 
 DETECTOR = ("deepghs/anime_face_detection", "face_detect_v1.4_s/model.onnx")
 JUDGE = ("deepghs/ccip_onnx", "ccip-caformer-24-randaug-pruned/model_{}.onnx")
-_loaded = {}
+_loaded = {}  # このファイルを直接動かすと、重みの取得だけをする
 
 
 def _model(repo, name):
@@ -46,6 +46,12 @@ def crop(im, found, size=512):
     return out.resize((size, size), Image.LANCZOS)
 
 
+def head(im):
+    """頭だけを切り出した絵。顔が無ければNone。"""
+    found = find(im)
+    return crop(im, found) if found else None
+
+
 def paste(im, found, face):
     """描き足した頭を、境目をぼかして元の絵に戻す。"""
     from PIL import ImageDraw, ImageFilter
@@ -66,6 +72,11 @@ def feature(im):
 
 
 def difference(a, b):
-    """人物の違いの大きさ。0.178以下なら同じ人物とみなせる。"""
+    """人物の違いの大きさ。同じ作品の絵どうしはほぼ0.12以下、別の人物とは0.2以上になる。"""
     import numpy as np
     return float(_run(JUDGE[0], JUDGE[1].format("metrics"), np.stack([a, b]))[0, 1])
+
+
+if __name__ == "__main__":
+    for model in (DETECTOR, *((JUDGE[0], JUDGE[1].format(part)) for part in ("feat", "metrics"))):
+        _model(*model)

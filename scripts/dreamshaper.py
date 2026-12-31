@@ -1,33 +1,12 @@
-"""Dreamshaperで1枚描く。作品の1枚目の顔を弱めに渡し、髪型と顔立ちを揃える。
+"""Dreamshaperで1枚描く。作品の1枚目の顔を手本に渡し、瞳、顔立ち、髪型を揃える。
 
-絵の全体を渡すとポーズまで1枚目と同じになるので、顔だけを切り抜いて渡す。
+絵の全体を渡すとポーズまで1枚目と同じになるので、顔だけを切り抜いて弱めに渡す。
+それだけでは顔が小さい絵ほど瞳がぼやけるので、描いたあとに頭の部分だけを大きくして、手本を強めに渡して描き直す。
 このファイルを直接動かすと、重みの取得だけをする。
 """
-import os
-import pathlib
-
 from PIL import Image
 
-MODELS = pathlib.Path(os.environ.get("MODELS_DIR", "models"))
-
-
-def face_of(im):
-    """頭の部分を正方形に切り出す。はっきりした顔が無ければNone。"""
-    import cv2
-    import numpy as np
-    im = im.convert("RGB")
-    finder = cv2.CascadeClassifier(str(MODELS / "animeface.xml"))
-    gray = cv2.equalizeHist(cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2GRAY))
-    # 目だけなどの小さな誤検出を除くため、画面の幅の2割より小さいものは顔とみなさない
-    found = finder.detectMultiScale(gray, scaleFactor=1.05, minNeighbors=3, minSize=(im.width // 5,) * 2)
-    if not len(found):
-        return None
-    x, y, w, h = (int(v) for v in max(found, key=lambda b: b[2]))
-    cx, cy, half = x + w / 2, y + h * 0.22, w * 0.72  # 顔の枠より上に広げて、髪も入れる
-    box = [round(v) for v in (cx - half, cy - half, cx + half, cy + half)]
-    out = Image.new("RGB", (box[2] - box[0], box[3] - box[1]), im.getpixel((0, 0)))
-    out.paste(im, (-box[0], -box[1]))
-    return out.resize((512, 512), Image.LANCZOS)
+import faces
 
 
 def load():
@@ -56,16 +35,30 @@ class Dreamshaper:
         self.m = m
         self.pipe = load()
 
-    def __call__(self, prompt, seed, ref=None):
+        from diffusers import LatentConsistencyModelImg2ImgPipeline
+        self.redraw = LatentConsistencyModelImg2ImgPipeline(**self.pipe.components, requires_safety_checker=False)
+
+    def __call__(self, prompt, seed, ref=None, face_prompt=""):
         import torch
-        face = face_of(Image.open(ref)) if ref else None
+        face = faces.head(Image.open(ref)) if ref else None
         if ref and face is None:
             print("1枚目から顔が見つからないので、参照なしで描きます", flush=True)
         self.pipe.set_ip_adapter_scale(self.m["ref_strength"] if face else 0.0)
         # LCM版は4ステップ・ガイダンス内蔵で、ネガティブプロンプトは効かない
-        return self.pipe(prompt_embeds=encode(self.pipe, prompt), ip_adapter_image=face or Image.new("RGB", (512, 512), "white"),
+        im = self.pipe(prompt_embeds=encode(self.pipe, prompt), ip_adapter_image=face or Image.new("RGB", (512, 512), "white"),
                          width=self.m["width"], height=self.m["height"], num_inference_steps=self.m["steps"],
                          generator=torch.Generator().manual_seed(seed)).images[0]
+        found = faces.find(im) if face_prompt else None
+        if not found:
+            return im
+        # 1枚目も同じ手順で仕上げ、手本とほかの絵の質感を揃える
+        head = faces.crop(im, found)
+        again = self.m["face_redraw"]
+        self.pipe.set_ip_adapter_scale(again["ref_strength"])
+        head = self.redraw(prompt_embeds=encode(self.pipe, face_prompt), ip_adapter_image=face or head, image=head,
+                           strength=again["strength"], num_inference_steps=self.m["steps"],
+                           generator=torch.Generator().manual_seed(seed)).images[0]
+        return faces.paste(im, found, head)
 
 
 if __name__ == "__main__":

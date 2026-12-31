@@ -26,7 +26,9 @@
 - 世界設定は1つに固定（`config/settings.json` の `world`）。海に沈むかどうかは明かさない。場所と題材は `config/themes.json` の8種から乱数で選び、直近の作品と同じ題材は避ける。
 - 題材ごとに決めてあるのは、もとの気持ち、あふれ方、終わりの気持ちの3つ（`config/themes.json`）。モデルは台詞だけを書く。`scene` と `item_tags` は台詞には使わず、`item_tags` は絵にだけ使う。
 - 1人のキャラクターは、AnimaかDreamshaperのどちらか一方だけで描く。
-- Animaの2枚目以降は、その作品の1枚目を手本に渡し、顔、髪、服を揃える（SnapRef）。Dreamshaperは、絵の全体を渡すとポーズまで同じになるので、1枚目の顔だけを切り抜いて弱めに渡す（`scripts/dreamshaper.py`）。
+- Animaの2枚目以降は、その作品の1枚目を手本に渡し、顔、髪、服を揃える（SnapRef）。Dreamshaperは、絵の全体を渡すとポーズまで同じになるので、1枚目の顔だけを切り抜いて弱めに渡し、描いたあとに頭の部分だけを1枚目に合わせて描き直す（`scripts/dreamshaper.py`、強さは `face_redraw`）。
+- 揃える優先順位は、瞳と顔、髪型、服の順。描くたびに1枚目と同じ人物に見えるかを数値で確かめ、ずれが `max_person_gap` を超えたら描き直す（`scripts/faces.py`）。
+- Dreamshaperは「adult」だけでは子どもに見えるので、年齢と輪郭の言葉に置き換えて指示する（`look_words`）。前の画風で描き始めた作品には、置き換えも頭の描き直しも使わない。
 - 構図は常に俯瞰。ポーズは `config/poses.json` の30種から乱数で選ぶ。Dreamshaperは寝転ぶ4種を除く26種。
 - 1つの作品の中で、同じポーズや似た構図の絵は使わない（`config/image_prompts.json` の `max_similarity`）。すでにある似た絵も、毎日の実行で少しずつ描き直す。
 - Dreamshaperは浴衣や甚平だと床や敷物まで描くので、洋服だけにする。Animaも、絵ごとに別の服になる甚平は使わない（`avoid_outfits`）。
@@ -46,4 +48,5 @@
 | イラスト（1枚目の参照） | SnapRef v3 | CircleStone Labs 非商用 |
 | イラスト | LCM Dreamshaper v7 | MIT |
 | イラスト（1枚目の参照） | IP-Adapter Plus（SD1.5） | Apache 2.0 |
-| 顔の検出 | lbpcascade_animeface | MIT |
+| 顔の検出 | deepghs/anime_face_detection | LICDET |
+| 同じ人物かの判定 | CCIP（deepghs/ccip_onnx） | LICCCIP |
