@@ -1,10 +1,10 @@
 {
   "steps": 10,
-  "sentences_per_step": 3,
+  "sentences_per_step": 2,
   "seconds_per_step": 3.5,
   "max_chars_per_sentence": 18,
-  "min_chars_per_step": 28,
-  "max_chars_per_step": 42,
+  "min_chars_per_step": 18,
+  "max_chars_per_step": 30,
   "phases": [
     {
       "name": "驚き",

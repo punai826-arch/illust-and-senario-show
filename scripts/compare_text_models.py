@@ -1,7 +1,7 @@
 """シナリオ用モデルの選定テスト。起動中のllama-serverに同じ題材を書かせ、Markdownで出す。
 
 chat : 本番と同じ、1ステップずつの指示（Gemmaなど指示に従えるモデル）
-novel: 題名・設定・プロットを渡して30文を一度に書かせる（Wanabi-Novelistのような小説特化モデル）
+novel: 題名・設定・プロットを渡して全文を一度に書かせる（Wanabi-Novelistのような小説特化モデル）
 """
 import argparse
 import json
@@ -20,14 +20,15 @@ def novel(url, theme, name, pronoun, seed):
               f"# ジャンル:\n日常、掌編\n# 設定:\n{g.CFG['world']}。季節は真夏の盛り。語り手は{name}、一人称は「{pronoun}」。"
               "目の前の「あなた」は何も言わず、何もしない。地の文はなく、気持ちだけを言う、くだけた話し言葉の台詞だけ。物の名前や説明は出さない。\n"
               f"# プロット:\n{plot}\n# セリフ量: 台詞のみ[/INST]")
-    gbnf = "root ::= " + "q q q " * 10 + "\nq ::= \"「\" c{4,24} \"」\"\nc ::= [ぁ-んァ-ヶ一-龠々ー、…]"
+    n = g.CFG["sentences_per_step"]
+    gbnf = "root ::= " + "q " * (n * g.CFG["steps"]) + "\nq ::= \"「\" c{4,24} \"」\"\nc ::= [ぁ-んァ-ヶ一-龠々ー、…]"
     body = {"prompt": prompt, "grammar": gbnf, "seed": seed, "n_predict": 900,
             "temperature": 0.8, "top_p": 0.95, "repeat_penalty": 1.1}
     req = urllib.request.Request(url + "/completion", json.dumps(body).encode(),
                                  {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=1800) as r:
         s = g.split_sentences(json.load(r)["content"], pronoun)
-    return [s[i:i + 3] for i in range(0, len(s), 3)]
+    return [s[i:i + n] for i in range(0, len(s), n)]
 
 
 ap = argparse.ArgumentParser()
