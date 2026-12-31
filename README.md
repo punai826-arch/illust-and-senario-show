@@ -48,5 +48,5 @@
 | イラスト（1枚目の参照） | SnapRef v3 | CircleStone Labs 非商用 |
 | イラスト | LCM Dreamshaper v7 | MIT |
 | イラスト（1枚目の参照） | IP-Adapter Plus（SD1.5） | Apache 2.0 |
-| 顔の検出 | deepghs/anime_face_detection | LICDET |
-| 同じ人物かの判定 | CCIP（deepghs/ccip_onnx） | LICCCIP |
+| 顔の検出 | deepghs/anime_face_detection | MIT |
+| 同じ人物かの判定 | CCIP（deepghs/ccip_onnx） | OpenRAIL |
