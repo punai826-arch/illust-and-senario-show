@@ -39,6 +39,18 @@ def load():
     return pipe
 
 
+def encode(pipe, prompt):
+    """文を75トークンずつに分けて読み取り、つなげて渡す。そのままでは77トークンを超えた分（表情）が捨てられる。"""
+    import torch
+    tok = pipe.tokenizer
+    ids = tok(prompt, add_special_tokens=False, truncation=False, verbose=False).input_ids
+    parts = [ids[i:i + 75] for i in range(0, len(ids), 75)]
+    rows = [[tok.bos_token_id, *p, tok.eos_token_id] + [tok.pad_token_id] * (75 - len(p)) for p in parts]
+    with torch.no_grad():
+        out = pipe.text_encoder(torch.tensor(rows))[0]
+    return out.reshape(1, -1, out.shape[-1])
+
+
 class Dreamshaper:
     def __init__(self, m):
         self.m = m
@@ -51,7 +63,7 @@ class Dreamshaper:
             print("1枚目から顔が見つからないので、参照なしで描きます", flush=True)
         self.pipe.set_ip_adapter_scale(self.m["ref_strength"] if face else 0.0)
         # LCM版は4ステップ・ガイダンス内蔵で、ネガティブプロンプトは効かない
-        return self.pipe(prompt, ip_adapter_image=face or Image.new("RGB", (512, 512), "white"),
+        return self.pipe(prompt_embeds=encode(self.pipe, prompt), ip_adapter_image=face or Image.new("RGB", (512, 512), "white"),
                          width=self.m["width"], height=self.m["height"], num_inference_steps=self.m["steps"],
                          generator=torch.Generator().manual_seed(seed)).images[0]
 

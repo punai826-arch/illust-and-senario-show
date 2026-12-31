@@ -87,6 +87,23 @@ def change_outfits(model):
         print(f"{sc['id']}: 服を「{old}」から「{new}」に替えて描き直します", flush=True)
 
 
+def style_of(sc, pose_id):
+    """画風の指定。Animaは座りポーズだけ別の画風にする。
+
+    Dreamshaperは作品の1枚目の画風を最後まで使い、設定を変えても描きかけの作品の途中で画風が変わらないようにする。
+    """
+    m = IMG["models"][sc["image_model"]]
+    special = m.get("pose_style")
+    if special:
+        return special["prefix"] if pose_id in special["poses"] else m["prefix"]
+    first = sc["images"].get(FIRST)
+    if first and not first["placeholder"]:
+        style, found, _ = first["prompt"].partition(", " + m["background"])
+        if found:
+            return style
+    return m["prefix"]
+
+
 def build_prompt(sc, slot, rng, tried=()):
     m = IMG["models"][sc["image_model"]]
     step = 1 if slot == "cover" else int(slot[:2])
@@ -98,13 +115,12 @@ def build_prompt(sc, slot, rng, tried=()):
     look = sc["character"]["appearance_tags"]
     mood = rng.choice(IMG["phases"][phase])
     if m.get("pose_first"):
-        # Dreamshaperは77トークンで切れるので、背景・ポーズ・外見を先に書き、切れてもよい表情を最後にする。
         # 外見を先にすると、シード固定ではほぼ同じ姿勢になる
         # 「on floor」と書くと板の床まで描くので外す
-        parts = [m["prefix"], m["background"], m["camera"], pose["framing"],
+        parts = [style_of(sc, pose["id"]), m["background"], m["camera"], pose["framing"],
                  pose["pose"].replace(" on floor", ""), look, mood]
     else:
-        parts = [m["prefix"], m["camera"], look, pose["pose"], pose["framing"], mood, m["background"]]
+        parts = [style_of(sc, pose["id"]), m["camera"], look, pose["pose"], pose["framing"], mood, m["background"]]
     # 手がふさがるポーズと矛盾しないよう、小物は表紙だけに持たせる
     if slot == "cover":
         parts.insert(4, sc["theme"]["item_tags"])
