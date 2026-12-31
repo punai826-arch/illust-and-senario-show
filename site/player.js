@@ -35,53 +35,55 @@
   };
   const bare = (t) => t.replace(/^「|」$/g, ""); // 全文が台詞なので、かぎ括弧は画面に出さない
 
-  // 絵の濃さを32×32のますに分けて測る。0が背景と同じ色、9がいちばん濃い。boxは人物の外枠（0〜1）
-  const N = 32, FINE = 96;
+  // 人物が描かれている所を細かいますで調べる。boxは人物の外枠（0〜1）、sumは左上からの累計（四角の中のます数がすぐ分かる）
+  const FINE = 192;
   const measure = (img, background) => {
     const c = document.createElement("canvas"); c.width = c.height = FINE;
     const g = c.getContext("2d", { willReadFrequently: true });
     g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, FINE, FINE);
     const px = g.getImageData(0, 0, FINE, FINE).data, bg = [1, 3, 5].map((i) => parseInt(background.slice(i, i + 2), 16));
-    const ink = new Array(N * N).fill(0), box = [1, 1, 0, 0], k = FINE / N;
+    const box = [1, 1, 0, 0], M = FINE + 1, sum = new Uint32Array(M * M);
     for (let y = 0; y < FINE; y++) for (let x = 0; x < FINE; x++) {
-      const at = (y * FINE + x) * 4, d = Math.max(...bg.map((v, i) => Math.abs(px[at + i] - v)));
-      ink[Math.floor(y / k) * N + Math.floor(x / k)] += d / (k * k);
-      if (d > 24) { box[0] = Math.min(box[0], x / FINE); box[1] = Math.min(box[1], y / FINE); box[2] = Math.max(box[2], (x + 1) / FINE); box[3] = Math.max(box[3], (y + 1) / FINE); }
+      const at = (y * FINE + x) * 4, drawn = bg.some((v, i) => Math.abs(px[at + i] - v) > 14);
+      sum[(y + 1) * M + x + 1] = sum[y * M + x + 1] + sum[(y + 1) * M + x] - sum[y * M + x] + drawn;
+      if (drawn) { box[0] = Math.min(box[0], x / FINE); box[1] = Math.min(box[1], y / FINE); box[2] = Math.max(box[2], (x + 1) / FINE); box[3] = Math.max(box[3], (y + 1) / FINE); }
     }
-    return { size: img.naturalWidth, box: box[2] > box[0] ? box : [0, 0, 1, 1], ink: ink.map((d) => Math.min(9, Math.floor((d + 6) / 18))) };
+    return { size: img.naturalWidth, box: box[2] > box[0] ? box : [0, 0, 1, 1], sum };
   };
-  // 絵を im の位置に置いたとき、四角 r の中がどれだけ濃いか。濃いますほど重く数える
-  const inkIn = (pic, im, r) => {
-    let sum = 0;
-    for (let i = 0; i < 8; i++) for (let j = 0; j < 16; j++) {
-      const u = Math.floor((r.x + r.w * (i + .5) / 8 - im.x) / im.d * N), v = Math.floor((r.y + r.h * (j + .5) / 16 - im.y) / im.d * N);
-      if (u >= 0 && v >= 0 && u < N && v < N) sum += pic.ink[v * N + u] ** 2 / 3;
-    }
-    return sum / 128;
+  // 絵を im の位置に置いたとき、四角の中に人物が少しでも入るか
+  const hits = (pic, im, l, t, r, b) => {
+    const M = FINE + 1, at = (v, o, f) => Math.max(0, Math.min(FINE, f((v - o) / im.d * FINE)));
+    const x0 = at(l, im.x, Math.floor), x1 = at(r, im.x, Math.ceil), y0 = at(t, im.y, Math.floor), y1 = at(b, im.y, Math.ceil);
+    return x1 > x0 && y1 > y0 && pic.sum[y1 * M + x1] - pic.sum[y0 * M + x1] - pic.sum[y1 * M + x0] + pic.sum[y0 * M + x0] > 0;
   };
 
   // 配置の決まり:
-  // 1. 人物の外枠を画面いっぱいに広げ、画面の中央より少し下に置く（LOWER。画面の高さに対する割合）。粗く見えないよう、元の大きさ（MAX_ZOOM倍）より大きくしない
-  // 2. 四隅のうち、いちばん薄い隅に台詞を置く。同じくらいなら右上、左上、右下、左下の順
-  // 3. それでも濃い所にかかるなら、絵をあと少しだけ下げ、足りなければ5%ずつ縮める（60%まで）
-  const TOP = 46, MAX_ZOOM = 1, PALE = .6, MAX_FONT = 40, LOWER = [.05, .08, .11];
+  // 1. 人物の外枠を画面いっぱいに広げ、中央より少し下に置く（LOWER。画面の高さに対する割合）。粗く見えないよう、元の大きさ（MAX_ZOOM倍）より大きくしない
+  // 2. 台詞は四隅のどこかに置く。人物と少しでも重なる置き方は選ばない（CLEARは空ける幅）
+  // 3. 重ならない置き方のうち、絵と字がなるべく大きいものを選ぶ。同じくらいなら右上、左上、右下、左下の順
+  const TOP = 46, MAX_ZOOM = 1, MAX_FONT = 40, CLEAR = 6, LOWER = [.05, .08, .11], FONT = [1, .92, .84, .76];
   const plan = (pic, sentences, longest) => {
     const sw = innerWidth, H = innerHeight, tall = sw < H, [x0, y0, x1, y1] = pic.box, max = pic.size * MAX_ZOOM;
-    const W = Math.min(sw, max * 1.25, tall ? sw : H * 1.25), ox = (sw - W) / 2;
+    const W = Math.min(sw, max * 1.25, tall ? sw : H * 1.25), ox = (sw - W) / 2, gap = Math.max(10, W * .03);
     const full = Math.min(W * 1.04 / (x1 - x0), (H - TOP) / (y1 - y0), max);
-    const size = Math.min(W * .075, (tall ? (H - TOP) * .42 : Math.min(H - TOP, max) * .75) / (longest * 1.08 + .2), MAX_FONT), col = size * 1.8;
-    const lens = sentences.map((t) => (bare(t).length * 1.08 + .1) * size), h = Math.max(...lens), gap = Math.max(10, W * .03);
-    const right = ox + W - gap - col * 2, left = ox + gap;
-    for (let k = 1; ; k -= .05) for (const lower of LOWER) {
-      const d = full * k, im = { d, x: ox + (W - (x1 - x0) * d) / 2 - x0 * d, y: 0 };
+    const base = Math.min(W * .075, (tall ? (H - TOP) * .42 : Math.min(H - TOP, max) * .75) / (longest * 1.08 + .2), MAX_FONT);
+    let best = null;
+    for (let k = 1; k > .1 && !(best && best.score > k); k -= .025) for (const f of FONT) for (const [n, lower] of LOWER.entries()) {
+      const size = base * f, col = size * 1.8, lens = sentences.map((t) => (bare(t).length * 1.08 + .1) * size), h = Math.max(...lens);
+      const d = full * k, im = { d, x: ox + (W - (x1 - x0) * d) / 2 - x0 * d };
       // 外枠の中心を中央の少し下に合わせる。大きくて下にはみ出すときは下端で止める
       im.y = Math.min(TOP + (H - TOP) / 2 + H * lower - (y0 + y1) / 2 * d, H - y1 * d);
-      const head = im.y + y0 * d, foot = im.y + y1 * d, bottom = Math.min(H - gap - h, tall ? foot : foot - h), top = Math.max(TOP + 6, tall ? head - h : Math.min(head, bottom)); // 絵が小さい画面では、台詞も絵の近くに寄せる
-      const best = [[right, top], [left, top], [right, bottom], [left, bottom]]
-        .map(([x, y], i) => ({ x, y, ink: inkIn(pic, im, { x, y, w: col * 2, h }) + i * .15 })).reduce((p, q) => (q.ink < p.ink ? q : p));
-      const at = [{ x: best.x + col, y: best.y }, { x: best.x, y: best.y }];
-      if ((k < .61 && lower === LOWER.at(-1)) || at.every((p, i) => inkIn(pic, im, { ...p, w: col, h: lens[i] }) < PALE)) return { im, at, size };
+      const head = im.y + y0 * d, foot = im.y + y1 * d, right = ox + W - gap - col * 2, left = ox + gap;
+      const bottom = Math.min(H - gap - h, tall ? foot : foot - h), top = Math.max(TOP + 6, tall ? head - h : Math.min(head, bottom)); // 絵が小さい画面では、台詞も絵の近くに寄せる
+      [[right, top], [left, top], [right, bottom], [left, bottom]].forEach(([x, y], i) => {
+        const score = k - (1 - f) * .6 - n * .02 - i * .02;
+        if (best && best.score >= score) return;
+        const at = [{ x: x + col, y }, { x, y }];
+        if (at.some((p, j) => hits(pic, im, p.x + (col - size) / 2 - CLEAR, p.y - CLEAR, p.x + (col + size) / 2 + CLEAR, p.y + lens[j] + CLEAR))) return;
+        best = { im, at, size, score };
+      });
     }
+    return best;
   };
 
   let files = [], longest = 18, now = null, waiting = false;
@@ -113,7 +115,7 @@
     const s = data.shows[show].steps[step], next = arts[1 - front], background = data.shows[show].background;
     const swap = (ok) => {
       next.onload = next.onerror = null; waiting = false;
-      now = { sentences: s.sentences, pic: ok ? measure(next, background) : { size: 768, box: [0, 0, 1, 1], ink: new Array(N * N).fill(0) } };
+      now = { sentences: s.sentences, pic: ok ? measure(next, background) : { size: 768, box: [0, 0, 1, 1], sum: new Uint32Array((FINE + 1) ** 2) } };
       next.classList.toggle("on", ok); arts[front].classList.remove("on"); front = 1 - front;
       [...$("marks").children].forEach((el, i) => el.classList.toggle("on", i <= step));
       $("text").replaceChildren(...s.sentences.map((t) => {
