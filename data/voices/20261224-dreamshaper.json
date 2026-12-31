@@ -1,0 +1,78 @@
+{
+  "model": "Aratako/Irodori-TTS-v5-Small",
+  "person": "1girl",
+  "voice": "やや高めの若い大人の女性の声。甘く温かみのある響きで、柔らかく息が混じる。",
+  "sample_seed": 1233718458,
+  "steps": {
+    "01": {
+      "file": "voices/20261224-dreamshaper/01.mp3",
+      "text": "会えてうれしいですあれ、嫌でしたか",
+      "seconds": 3.95,
+      "seed": 1233718558,
+      "misread": 0.0
+    },
+    "02": {
+      "file": "voices/20261224-dreamshaper/02.mp3",
+      "text": "本当はさみしかったひとりはもう嫌です",
+      "seconds": 4.15,
+      "seed": 1233718658,
+      "misread": 0.048
+    },
+    "03": {
+      "file": "voices/20261224-dreamshaper/03.mp3",
+      "text": "もしかして、迷惑でした？嫌われたんだ、わたし",
+      "seconds": 5.29,
+      "seed": 1233718758,
+      "misread": 0.0
+    },
+    "04": {
+      "file": "voices/20261224-dreamshaper/04.mp3",
+      "text": "嫌いにならないでひとりにしないで",
+      "seconds": 3.74,
+      "seed": 1233718858,
+      "misread": 0.0
+    },
+    "05": {
+      "file": "voices/20261224-dreamshaper/05.mp3",
+      "text": "行かないでくださいわたしだけ見ててください",
+      "seconds": 4.15,
+      "seed": 1233718958,
+      "misread": 0.0
+    },
+    "06": {
+      "file": "voices/20261224-dreamshaper/06.mp3",
+      "text": "どうして平気なんですかあなたも苦しめばいい",
+      "seconds": 4.37,
+      "seed": 1233719058,
+      "misread": 0.0
+    },
+    "07": {
+      "file": "voices/20261224-dreamshaper/07.mp3",
+      "text": "え、迷惑じゃなかった？全部わたしの思い込みだ",
+      "seconds": 5.07,
+      "seed": 1233719158,
+      "misread": 0.0
+    },
+    "08": {
+      "file": "voices/20261224-dreamshaper/08.mp3",
+      "text": "なんてこと言ったんだろう自分がいちばん怖いです",
+      "seconds": 4.52,
+      "seed": 1233719258,
+      "misread": 0.0
+    },
+    "09": {
+      "file": "voices/20261224-dreamshaper/09.mp3",
+      "text": "さみしさをぶつけました本当にごめんなさい",
+      "seconds": 4.02,
+      "seed": 1233719358,
+      "misread": 0.045
+    },
+    "10": {
+      "file": "voices/20261224-dreamshaper/10.mp3",
+      "text": "もう、そばにいられませんごめんなさい",
+      "seconds": 3.84,
+      "seed": 1233719458,
+      "misread": 0.0
+    }
+  }
+}
