@@ -1,0 +1,69 @@
+{
+  "id": "20270101-anima",
+  "title": "恥ずかしくて困ったの",
+  "created": "2027-01-01T21:32:01+09:00",
+  "seed": 2107026138,
+  "season": "真夏",
+  "theme": {
+    "id": "body_parts:お腹",
+    "category": "body_parts",
+    "item": "お腹"
+  },
+  "character": {
+    "name": "千夏",
+    "pronoun": "わたし",
+    "role": "maid",
+    "appearance_tags": "1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon",
+    "image_seed": 1018776220
+  },
+  "image_model": "anima",
+  "text_model": "gemma-4-12B-it-qat-Q4",
+  "steps": [
+    {
+      "step": 1,
+      "phase": "平坦",
+      "sentences": [
+        "「おはようございます」",
+        "「今日もお呼び出しでしょうか」"
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "戸惑い",
+      "sentences": [
+        "「お腹のことですか」",
+        "「……少し驚きました」"
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "恥じらい",
+      "sentences": [
+        "「そんなこと、お断りします」",
+        "「恥ずかしくて、とても無理です」"
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "不服",
+      "sentences": [
+        "「そんなことはできません」",
+        "「お腹のことは、お話しできません」"
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "不服",
+      "sentences": [
+        "「……承知いたしました」",
+        "「お腹を見せることは、いたします」"
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "恥じらい",
+      "sentences": []
+    }
+  ],
+  "images": {}
+}
