@@ -95,7 +95,7 @@ def person_of(sc):
 
 def work(sc, record):
     """声の足りない場面の番号。人物の性別が変わった作品は、手本の声から全部作り直す。女性の声だけを用意しているので、男性の作品は読まない。"""
-    if person_of(sc) != "1girl":
+    if person_of(sc) != "1girl" or sc["theme"]["id"] not in VOICES["voice"]:  # 声を用意していない題材は読まない
         return []
     done = record.get("steps", {}) if record.get("person") == person_of(sc) else {}
     return [i for i, two in enumerate(lines_of(sc), 1)
