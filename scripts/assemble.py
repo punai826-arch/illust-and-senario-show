@@ -1,4 +1,4 @@
-"""10枚そろったシナリオだけを site/shows.json にまとめる（新しい順）。
+"""全場面の絵がそろったシナリオだけを site/shows.json にまとめる（新しい順）。
 
 --preview を付けると、仮の絵も数に入れる（手元での画面確認用）。
 """
@@ -25,13 +25,13 @@ def voice_of(sc):
 for p in sorted((ROOT / "data/scenarios").glob("*.json"), reverse=True):
     sc = json.loads(p.read_text("utf-8"))
     images = {k: v for k, v in sc["images"].items() if PREVIEW or not v["placeholder"]}
-    n = range(1, CFG["steps"] + 1)
-    if not all(f"{i:02d}-a" in images for i in n):
-        print(f"{sc['id']}: {sum(k.endswith('-a') for k in images)}/10枚。統合待ち")
+    n = len(sc["steps"])  # 6場面。以前の作品は10場面
+    if not all(f"{i:02d}-a" in images for i in range(1, n + 1)):
+        print(f"{sc['id']}: {sum(k.endswith('-a') for k in images)}/{n}枚。統合待ち")
         continue
     voices = voice_of(sc)
-    if len(voices) < CFG["steps"]:
-        print(f"{sc['id']}: 声は{len(voices)}/{CFG['steps']}場面。足りない場面は無音で公開")
+    if len(voices) < n:
+        print(f"{sc['id']}: 声は{len(voices)}/{n}場面。足りない場面は無音で公開")
     shows.append({"id": sc["id"], "title": sc["title"], "name": sc["character"]["name"],
                   "background": CFG["background_colors"][sc["seed"] % len(CFG["background_colors"])],
                   "steps": [{"phase": s["phase"], "sentences": chosen(s["sentences"], CFG["sentences_per_step"]),

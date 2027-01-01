@@ -1,4 +1,4 @@
-"""シナリオを1本（10ステップ×2文）生成して data/scenarios/ に保存する。
+"""シナリオを1本（6ステップ×2文）生成して data/scenarios/ に保存する。
 
 llama.cpp の llama-server（OpenAI互換API）に、1ステップずつ書かせる。
 文の数と1文の長さは文法（GBNF）で強制し、合計文字数・重複・季節は
@@ -15,6 +15,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config/settings.json").read_text("utf-8"))
+APOLOGY = next(p["steps"][0] for p in CFG["phases"] if p["name"] == "謝罪")  # 謝り始めるステップ
 OFF_SEASON = re.compile(r"桜|紅葉|落ち葉|雪|こたつ|木枯らし|枯れ葉|春|秋|冬")
 FACE = re.compile(r"顔色|顔し|顔つき|目つき|にらま")
 LITERARY = re.compile(r"沈黙|静寂|虚ろ|溶け|響[くいき]|儚|彼方|蝉時雨|陽炎|宿命|永遠")
@@ -40,11 +41,11 @@ SYSTEM = """あなたは、人の気持ちをふだんの話し言葉で書く�
 - 近所の人にこぼすような、くだけた口語にする。「〜なんです」「〜ですよね」「〜しちゃった」「だって」「もう」「なんで」のような、口をついて出る言い方を使う。
 - 台詞は14字以内で、文として言い終える。詩的な比喩、しみじみした言い回し、むずかしい言葉は使わない。
 - 冗談や笑わせる芝居にはしない。語り手は本気で追いつめられている。自分や相手の体を傷つける話、死ぬ話はしない。
-- 8番目からは深刻にする。取り返しはつかない。慰め、仲直り、明るい締めくくりは書かない。
+- {grave}番目からは深刻にする。取り返しはつかない。慰め、仲直り、明るい締めくくりは書かない。
 - 1文は{max_s}字以内、2文の合計は{min_t}字以上{max_t}字以内。短い文と長めの文を混ぜ、話す調子を変える。
 - 毎回、指示された気持ちの動きを必ず台詞に出す。主語と述語の通った、声に出して読める文にする。
 - 「わ」「のよ」「わね」のような役割語や、甘い褒め言葉は使わない。
-- 謝罪の言葉「ごめんなさい」「すみません」「許して」「申し訳」は、9番目より前では使わない。
+- 謝罪の言葉「ごめんなさい」「すみません」「許して」「申し訳」は、{apology}番目より前では使わない。
 - 前に使った言い回しや語尾を繰り返さない。同じ台詞を二度言わせない。
 - 本文だけを書く。番号や見出しは書かない。
 
@@ -76,7 +77,7 @@ def validate_step(sentences, previous, step):
         errors.append("役割語の語尾")
     if sum(s.startswith("「") for s in sentences) != CFG["sentences_per_step"]:
         errors.append("台詞の数")
-    if step < 9 and re.search(r"ごめん|許して|すまな|すみません|申し訳", "".join(sentences)):
+    if step < APOLOGY and re.search(r"ごめん|許して|すまな|すみません|申し訳", "".join(sentences)):
         errors.append("早すぎる謝罪")
     if len(sentences) != CFG["sentences_per_step"]:
         errors.append("文の数")
@@ -123,10 +124,11 @@ def generate(url, theme, name, pronoun, seed, max_tries=10):
     # 題材ごとに決めてあるのは気持ちの流れだけ。出来事や物は台詞に出さない
     messages = [{"role": "system", "content": SYSTEM.format(
         name=name, pronoun=pronoun, world=CFG["world"],
-        max_s=CFG["max_chars_per_sentence"], min_t=CFG["min_chars_per_step"], max_t=CFG["max_chars_per_step"])}]
+        max_s=CFG["max_chars_per_sentence"], min_t=CFG["min_chars_per_step"], max_t=CFG["max_chars_per_step"],
+        grave=APOLOGY - 1, apology=APOLOGY)}]
     steps, previous, retries = [], [], 0
     for i, role in enumerate(CFG["step_roles"], 1):
-        ask = {"role": "user", "content": f"{i}/10。{role.format(**theme)}。台詞だけを2文。"}
+        ask = {"role": "user", "content": f"{i}/{CFG['steps']}。{role.format(**theme)}。台詞だけを2文。"}
         for attempt in range(max_tries):
             note = f"（前の案は{'・'.join(errors)}で不採用。1文は8〜13字で）" if attempt else ""
             retry = {"role": "user", "content": ask["content"] + note}

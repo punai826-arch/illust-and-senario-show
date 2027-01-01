@@ -2,7 +2,7 @@
 
 1. 題材ごとの気質に合う女性の声を、言葉の指定から1つ作る（data/voices/<作品>.mp3）。
    男性のような低い声ができることがあるので、高さを測り、範囲（pitch_hz）の外なら作り直す。
-2. その声を手本に渡し、10場面を同じ人の声で読む。話し方は場面ごとの気持ちに合わせる（config/voices.json）。
+2. その声を手本に渡し、全場面を同じ人の声で読む。話し方は場面ごとの気持ちに合わせる（config/voices.json）。
 3. 抑揚を測り、声が揺れすぎたり文末が下がりすぎたりした場面は読み直す（scripts/prosody.py）。
    読み直しても外れる場面が多い作品は、手本の声が合っていないので、手本から作り直す。
 4. 読み上げを文字に起こし、台詞と読みが違えば別の乱数で読み直す。いちばん近いものを使う。
@@ -114,7 +114,7 @@ def make_sample(speaker, sc, seed):
 
 
 def read_scene(speaker, sc, sample, i):
-    two, how, start = lines_of(sc)[i - 1], VOICES["delivery"][i - 1], time.time()
+    two, how, start = lines_of(sc)[i - 1], VOICES["delivery"][str(len(sc["steps"]))][i - 1], time.time()
     # 文の切れ目で息をつがせる。「。」がないと2文がつながって読まれる
     spoken = how["tag"] + "[pause]".join(t if t[-1] in "？?！!。…" else t + "。" for t in two)
     take = speaker.say(spoken, "".join(two), sc["character"]["image_seed"] + i * 100, VOICES["tries"],
@@ -140,6 +140,7 @@ def read_aloud(speaker, sc, record, record_path, todo):
         return
     # 新しい作品は、手本の声を変えながら、抑揚が範囲に収まる声を探す。収まらなければ、いちばん近いものを使う
     best, seed = None, sc["character"]["image_seed"]
+    allowed = int(len(sc["steps"]) * VOICES["max_off_share"])  # 外れてもよい場面の数。6場面なら1、10場面なら2
     for n in range(VOICES["voices"]):
         if n and time.time() > speaker.deadline:
             break
@@ -150,11 +151,11 @@ def read_aloud(speaker, sc, record, record_path, todo):
             save(trial, voice)
             for i in todo:
                 takes[i] = read_scene(speaker, sc, trial, i)
-                if sum(t["off"] > SLIGHT for t in takes.values()) > VOICES["max_off_scenes"]:
+                if sum(t["off"] > SLIGHT for t in takes.values()) > allowed:
                     break  # この手本は合わない
         whole = len(takes) == len(todo)
         off = work_excess([t["tone"] for t in takes.values()])
-        good = whole and not off and sum(t["off"] > SLIGHT for t in takes.values()) <= VOICES["max_off_scenes"]
+        good = whole and not off and sum(t["off"] > SLIGHT for t in takes.values()) <= allowed
         print(f"{sc['id']}: 手本{n + 1}は{'採用' if good else '不採用'}（作品全体の外れ {off}、{len(takes)}場面まで）", flush=True)
         if best is None or (not whole, off) < best[0]:
             best = ((not whole, off), voice, info, takes)
