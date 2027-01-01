@@ -1,27 +1,163 @@
 {
-  "おでこ": {"face": true, "part": "the forehead and bangs", "detail": "one hand lifting the bangs"},
-  "鼻": {"face": true, "part": "the nose", "detail": "faint blush across the nose and cheeks"},
-  "耳": {"face": true, "part": "one ear, side view", "detail": "hair tucked behind the ear, ear slightly red"},
-  "唇": {"face": true, "part": "the closed mouth", "detail": "lips pressed together, faint blush"},
-  "首の正面": {"face": true, "part": "the buttoned white collar at the neck, front view", "detail": "one hand touching the collar"},
-  "首の横": {"face": true, "part": "the buttoned white collar at the neck, side view", "detail": "head turned aside"},
-  "腕": {"part": "a forearm in a long black sleeve with a white cuff", "detail": "the other hand holding the sleeve"},
-  "手": {"part": "both hands", "detail": "fingers interlaced in front of the white apron"},
-  "背中": {"part": "the back of the black maid dress, seen from behind", "detail": "white apron bow tied at the back"},
-  "ふくらはぎ": {"part": "the lower legs in white socks", "detail": "black shoes, feet together"},
-  "足": {"part": "the feet in black shoes", "detail": "toes pointing slightly inward"},
-  "ひざ": {"part": "the knees covered by the long black skirt", "detail": "both hands resting on the knees"},
-  "カチューシャ": {"face": true, "part": "the white frilled headband on the head", "detail": "one hand adjusting the headband"},
-  "メイド服": {"part": "the white apron ribbon on the black maid dress", "detail": "fingers straightening the ribbon"},
-  "手袋": {"part": "hands in white gloves", "detail": "fingers straightening the glove"},
-  "靴下": {"part": "the ankles in white socks", "detail": "black shoes, feet together"},
-  "靴": {"part": "the black shoes", "detail": "toes pointing slightly inward"},
-  "眼鏡": {"face": true, "part": "the glasses", "detail": "fingers adjusting the frame"},
-  "手を上げる": {"part": "one raised hand and the white cuff", "detail": "fingers slightly curled"},
-  "しゃがむ": {"part": "hands resting on the knees covered by the long black skirt", "detail": "fingers gripping the fabric"},
-  "頭を下げる": {"face": true, "part": "the top of the bowed head with the white frilled headband", "detail": "eyes lowered"},
-  "正座": {"part": "both hands on the lap of the white apron", "detail": "fingers neatly folded"},
-  "座る": {"part": "both hands on the lap of the white apron", "detail": "fingers gripping the apron"},
-  "背中を見せて座る": {"part": "the back of the black maid dress, seen from behind", "detail": "white apron bow tied at the back"},
-  "背中を見せて正座する": {"part": "the back of the black maid dress, seen from behind", "detail": "white apron bow tied at the back"}
+  "おでこ": {
+    "face": true,
+    "part": "the forehead and bangs",
+    "detail": "one hand lifting the bangs"
+  },
+  "鼻": {
+    "face": true,
+    "part": "the nose",
+    "detail": "faint blush across the nose and cheeks"
+  },
+  "耳": {
+    "face": true,
+    "part": "one ear, side view",
+    "detail": "hair tucked behind the ear, ear slightly red"
+  },
+  "唇": {
+    "face": true,
+    "part": "the closed mouth and lips",
+    "detail": "lips pressed together, faint blush"
+  },
+  "口の中": {
+    "face": true,
+    "part": "the inside of the open mouth",
+    "detail": "mouth slightly open, teeth and tongue visible"
+  },
+  "首の正面": {
+    "face": true,
+    "part": "the front of the neck above the collar",
+    "detail": "one hand gently touching the neck"
+  },
+  "首の横": {
+    "face": true,
+    "part": "the side of the neck, side view",
+    "detail": "head turned aside, hair swept away from the neck"
+  },
+  "腕": {
+    "part": "a forearm and upper arm",
+    "detail": "one hand gently holding the opposite arm"
+  },
+  "手": {
+    "part": "both hands",
+    "detail": "fingers interlaced in front of the body"
+  },
+  "腋": {
+    "part": "the underarm area",
+    "detail": "one arm raised above the head, side view"
+  },
+  "鎖骨": {
+    "part": "the collarbone area above the neckline",
+    "detail": "shoulders slightly turned, collarbone clearly visible"
+  },
+  "胸": {
+    "part": "the front of the upper torso, covered by the maid dress",
+    "detail": "hands gently placed over the chest, front view"
+  },
+  "お腹": {
+    "part": "the abdomen area, viewed from the front",
+    "detail": "hands resting gently on the stomach"
+  },
+  "背中": {
+    "part": "the back of the black maid dress, seen from behind",
+    "detail": "white apron bow tied at the back"
+  },
+  "へそ": {
+    "part": "the navel area",
+    "detail": "one hand resting near the waist, front view"
+  },
+  "腰": {
+    "part": "the waist and hips",
+    "detail": "both hands resting on the waist, three-quarter view"
+  },
+  "太もも": {
+    "part": "the thighs beneath the skirt",
+    "detail": "hands resting gently on the skirt over the thighs"
+  },
+  "ふくらはぎ": {
+    "part": "the lower legs and calves",
+    "detail": "white socks and black shoes, feet together"
+  },
+  "足": {
+    "part": "the feet in black shoes",
+    "detail": "toes pointing slightly inward"
+  },
+  "ひざ": {
+    "part": "the knees covered by the long black skirt",
+    "detail": "both hands resting on the knees"
+  },
+  "ひざの裏": {
+    "part": "the back of the knees",
+    "detail": "legs slightly bent, rear view"
+  },
+  "カチューシャ": {
+    "part": "the white frilled headband held in both hands",
+    "detail": "showing the removed headband clearly"
+  },
+  "メイド服": {
+    "part": "the black maid dress with its white apron",
+    "detail": "holding the removed maid dress in front of the body"
+  },
+  "スカート": {
+    "part": "the detached black skirt",
+    "detail": "holding the skirt by its waistband with both hands"
+  },
+  "手袋": {
+    "part": "a pair of white gloves",
+    "detail": "holding the removed gloves in one hand"
+  },
+  "靴下": {
+    "part": "a pair of white socks",
+    "detail": "holding the removed socks together in both hands"
+  },
+  "靴": {
+    "part": "a pair of black shoes",
+    "detail": "holding both removed shoes by their heels"
+  },
+  "眼鏡": {
+    "face": true,
+    "part": "the removed glasses held in one hand",
+    "detail": "showing the glasses beside the face"
+  },
+  "手を上げる": {
+    "part": "one raised hand and forearm",
+    "detail": "arm extended upward, fingers slightly curled"
+  },
+  "しゃがむ": {
+    "part": "the whole body in a squatting position",
+    "detail": "both hands resting on the knees"
+  },
+  "四つん這いになる": {
+    "part": "the whole body on hands and knees",
+    "detail": "hands and knees on the floor, side view"
+  },
+  "頭を下げる": {
+    "face": true,
+    "part": "the top of the bowed head with the white frilled headband",
+    "detail": "eyes lowered, head tilted downward"
+  },
+  "正座": {
+    "part": "the whole body sitting formally on folded legs",
+    "detail": "both hands neatly folded on the lap"
+  },
+  "座る": {
+    "part": "the whole body sitting on a chair",
+    "detail": "both hands resting on the lap"
+  },
+  "背中を見せて座る": {
+    "part": "the back of the black maid dress, seated and seen from behind",
+    "detail": "white apron bow tied at the back, sitting upright"
+  },
+  "背中を見せて正座": {
+    "part": "the back of the black maid dress, kneeling and seen from behind",
+    "detail": "white apron bow tied at the back, sitting formally on folded legs"
+  },
+  "寝転がる": {
+    "part": "the whole body lying on its back",
+    "detail": "lying on the floor with arms relaxed beside the body"
+  },
+  "うつぶせ": {
+    "part": "the whole body lying face down",
+    "detail": "lying on the stomach, head turned to one side"
+  }
 }
