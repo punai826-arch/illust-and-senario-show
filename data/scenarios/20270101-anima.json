@@ -1,22 +1,19 @@
 {
   "id": "20270101-anima",
-  "title": "言いたくなかったこと",
-  "created": "2027-01-01T08:38:44+09:00",
-  "seed": 2052597596,
+  "title": "どうしてもしたくない",
+  "created": "2027-01-01T10:06:54+09:00",
+  "seed": 870004011,
   "season": "真夏",
   "theme": {
-    "id": "hatake",
-    "feeling": "本当は頼りたいのに、意地を張って素直になれない",
-    "outburst": "意地が怒りに変わり、突き放してしまう",
-    "ending": "やっと素直になれたのに、もう遅いと感じている",
-    "scene": "海の見える段々畑。いちばん下の一枚が、濡れているようにも見える",
-    "item_tags": "holding a straw hat"
+    "id": "actions:背中を見せて正座する",
+    "category": "actions",
+    "item": "背中を見せて正座する"
   },
   "character": {
-    "name": "凪沙",
+    "name": "千夏",
     "pronoun": "わたし",
-    "appearance_tags": "1girl, solo, adult woman, black hair, medium wavy hair, brown eyes, white collared dress, thin red wristband",
-    "image_seed": 625611325
+    "appearance_tags": "1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, navy yukata with morning glory pattern, blue ribbon",
+    "image_seed": 856655710
   },
   "image_model": "anima",
   "text_model": "gemma-4-12B-it-qat-Q4",
@@ -25,80 +22,48 @@
       "step": 1,
       "phase": "驚き",
       "sentences": [
-        "「なんで何も言わないの」",
-        "「ずっと黙ってるの？」"
+        "「おはようございます」",
+        "「今日もいい天気ですね」"
       ]
     },
     {
       "step": 2,
       "phase": "驚き",
       "sentences": [
-        "「本当は甘えたいんです」",
-        "「でも言えないの」"
+        "「背中を見せて正座してください」",
+        "「そのまま動かないでいて」"
       ]
     },
     {
       "step": 3,
-      "phase": "驚き",
+      "phase": "暴走",
       "sentences": [
-        "「怒ってるんですよね」",
-        "「嫌われちゃったのかな」"
+        "「恥ずかしくてできません」",
+        "「そんなこと、無理です」"
       ]
     },
     {
       "step": 4,
       "phase": "暴走",
       "sentences": [
-        "「勝手にすればいいですよ」",
-        "「もう知らないから」"
+        "「背中を見せて正座して」",
+        "「いいから、やって」"
       ]
     },
     {
       "step": 5,
-      "phase": "暴走",
+      "phase": "後悔",
       "sentences": [
-        "「いい加減にしてほしいんです」",
-        "「もう限界なんですよ」"
+        "「困るけど、やりますね」",
+        "「……わかりました」"
       ]
     },
     {
       "step": 6,
-      "phase": "暴走",
-      "sentences": [
-        "「いなくなればいいのに」",
-        "「本当はそう思ってる」"
-      ]
-    },
-    {
-      "step": 7,
-      "phase": "後悔",
-      "sentences": [
-        "「全部わたしのせいですね」",
-        "「あんなこと言わなきゃよかった」"
-      ]
-    },
-    {
-      "step": 8,
-      "phase": "後悔",
-      "sentences": [
-        "「取り消せませんよね」",
-        "「もう、戻れないの」"
-      ]
-    },
-    {
-      "step": 9,
       "phase": "謝罪",
       "sentences": [
         "「ごめんなさい」",
-        "「本当にごめんなさい」"
-      ]
-    },
-    {
-      "step": 10,
-      "phase": "謝罪",
-      "sentences": [
-        "「もう間に合わないですよね」",
-        "「すみません」"
+        "「あんなに、見せてしまって」"
       ]
     }
   ],

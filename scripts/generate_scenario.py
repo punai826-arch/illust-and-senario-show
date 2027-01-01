@@ -27,94 +27,15 @@ CONCRETE = re.compile(
 SENTENCE = re.compile(r"「[^」]+」|[^。？！「」]+[。？！]")
 
 SYSTEM = """
-あなたは日本語の短編シナリオを生成するAIです。
+あなたは日本語の短編シナリオの台詞を書く。語り手は成人の{name}で、一人称は「{pronoun}」。相手は発話も行動もしない。
+世界設定は背景情報として扱い、台詞で説明しない: {world}
 
-{name} を使用して登場人物の設定を反映してください。
-波かっこで囲まれた変数は必ずそのまま残してください。
+今指定された1ステップの台詞だけを書く。全体の気持ちの流れは、驚き、暴走、後悔、謝罪。前後の台詞と話の流れをつなぎ、同じ要求を別の要求に変えない。
 
-【基本構成】
-シナリオは必ず6枚の画像に対応する6つの場面で構成する。
-
-【共通ルール】
-・登場人物はすべて成人とする。
-・登場人物の人数を勝手に増やさない。
-・6場面の順番を変更しない。
-・各場面のセリフと行動を一致させる。
-・画像生成に適した具体的な描写を行う。
-・表情は基本的に硬めで、過剰な感情表現を避ける。
-・同一人物の髪型、服装、顔立ちを維持する。
-・要求内容を勝手に変更しない。
-・6枚目は構図の正確性を最優先する。
-
-【パターンA：メイドとご主人】
-登場人物：
-成人女性のメイド1人。
-ご主人はメイドより年下の成人男性。
-ご主人は声のみで登場し、イラストには描かない。
-
-1枚目：
-メイドが視聴者に向かって挨拶する。
-セリフは必ず以下に固定する。
-「なんのご用でしょうか？ご主人様。」
-
-2枚目：
-ご主人が要求を1つ提示する。
-要求内容はテーマ設定から選ぶ。
-ご主人の声は常に同一人物として扱う。
-
-3枚目：
-メイドは要求に対して抵抗する。
-理由は恥ずかしいから。
-拒否のセリフと硬めの表情を描写する。
-
-4枚目：
-ご主人が同じ要求をもう一度提示する。
-要求内容を変更してはいけない。
-
-5枚目：
-メイドは不承不承ながら要求を承諾する。
-恥ずかしさを残しつつ、要求を受け入れる。
-
-6枚目：
-要求された内容を画像で表現する。
-対象の形状や構造が不自然に崩れないことを優先する。
-必要に応じて接写やフレームアウトを使用する。
-メイド本人のイラストのみとする。
-
-【パターンB：女主人と執事】
-登場人物：
-成人女性の女主人1人と成人男性の執事1人。
-
-1枚目：
-女主人が視聴者に向かって挨拶する。
-セリフは以下に固定する。
-「なんのご用でしょうか？執事。」
-
-2枚目：
-女主人が執事に要求を1つ提示する。
-要求内容はテーマ設定から選ぶ。
-
-3枚目：
-執事は要求に対して恥ずかしさを理由に抵抗する。
-
-4枚目：
-女主人が同じ要求を再度提示する。
-
-5枚目：
-執事が要求を承諾する。
-女主人は満足した表情を見せる。
-
-6枚目：
-男性執事の要求対象を接写する。
-男性執事の全身や全体像は描かない。
-要求対象が不自然に崩れない構図を優先する。
-
-【出力ルール】
-・必ず6場面を出力する。
-・各場面に番号を付ける。
-・各場面にセリフ、表情、動作、構図を記載する。
-・画像生成AIに渡せる具体的な描写を含める。
-・前後の場面で要求内容の整合性を維持する。
+出力は台詞2文だけ。各文を「」で囲み、説明、見出し、番号、箇条書き、地の文、指示の引用は一切付けない。2文は別々の内容にし、合計18〜30字（「」を含む）、各文18字以内にする。短すぎる相づちではなく、自然な口語で気持ちを表す。
+ステップ1〜5では謝罪しない。「ごめん」「すまない」「すみません」「申し訳ない」などを使わない。謝罪はステップ6だけ。
+「わ」「わよ」「わね」「のよ」「のね」「かしら」で文を終えない。
+指定されたステップの役割を守る。要求対象が示された場合は、それを会話の話題として自然に扱う。指示文や「テーマ設定」などのメタ表現を台詞にしない。
 """
 
 
@@ -192,9 +113,10 @@ def generate(url, theme, name, pronoun, seed, max_tries=10):
         grave=APOLOGY - 1, apology=APOLOGY)}]
     steps, previous, retries = [], [], 0
     for i, role in enumerate(CFG["step_roles"], 1):
-        ask = {"role": "user", "content": f"{i}/{CFG['steps']}。{role.format(**theme)}。台詞だけを2文。"}
+        request = f"テーマは「{theme['item']}」。" if i in (2, 4) else ""
+        ask = {"role": "user", "content": f"ステップ{i}/{CFG['steps']}。{role.format(**theme)}。{request}"}
         for attempt in range(max_tries):
-            note = f"（前の案は{'・'.join(errors)}で不採用。1文は8〜13字で）" if attempt else ""
+            note = f"\n前回の案は「{'・'.join(errors)}」で不採用。違反した条件を直し、条件を守った別の台詞2文だけを出す。" if attempt else ""
             retry = {"role": "user", "content": ask["content"] + note}
             text = chat(url, messages + [retry], seed + i * 100 + attempt, GRAMMAR)
             sentences = split_sentences(text, pronoun)
@@ -224,7 +146,13 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(2**31)
     rng = random.Random(seed)
-    themes = json.loads((ROOT / "config/themes.json").read_text("utf-8"))
+    theme_config = json.loads((ROOT / "config/themes.json").read_text("utf-8"))
+    categories = theme_config["themes"]
+    themes = [
+        {"id": f"{category}:{item}", "category": category, "item": item}
+        for category, items in categories.items()
+        for item in items
+    ]
     # 直近の作品と同じ題材は避け、全部を使い切ってから繰り返す
     recent = sorted((ROOT / "data/scenarios").glob("*.json"))[-(len(themes) - 1):]
     used = {json.loads(p.read_text("utf-8"))["theme"]["id"] for p in recent}
