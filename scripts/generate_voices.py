@@ -98,8 +98,9 @@ def work(sc, record):
     if person_of(sc) != "1girl":
         return []
     done = record.get("steps", {}) if record.get("person") == person_of(sc) else {}
-    return [i for i, two in enumerate(lines_of(sc), 1)
-            if done.get(f"{i:02d}", {}).get("text") != "".join(two) or not (ROOT / "site" / done[f"{i:02d}"]["file"]).exists()]
+    return [i for i, two in enumerate(lines_of(sc), 1) if two
+            and (done.get(f"{i:02d}", {}).get("text") != "".join(two)
+                 or not (ROOT / "site" / done[f"{i:02d}"]["file"]).exists())]
 
 
 def make_sample(speaker, sc, seed):

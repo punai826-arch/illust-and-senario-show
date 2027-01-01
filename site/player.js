@@ -93,6 +93,17 @@
   const plan = (pic, sentences, longest) => {
     const sw = innerWidth, H = innerHeight, tall = sw < H, [x0, y0, x1, y1] = pic.box, max = pic.size * MAX_ZOOM;
     const W = Math.min(sw, max * 1.25, tall ? sw : H * 1.25), ox = (sw - W) / 2, gap = Math.max(10, W * .03);
+    if (!sentences.length) {
+      const d = Math.min(W * 1.04 / (x1 - x0), (H - TOP) / (y1 - y0), max);
+      return {
+        im: {
+          d,
+          x: ox + (W - (x1 - x0) * d) / 2 - x0 * d,
+          y: TOP + ((H - TOP) - (y1 - y0) * d) / 2 - y0 * d,
+        },
+        at: [],
+      };
+    }
     const full = Math.min(W * 1.04 / (x1 - x0), (H - TOP) / (y1 - y0), max);
     const base = Math.min(W * .075, (tall ? (H - TOP) * .42 : Math.min(H - TOP, max) * .75) / (longest * 1.08 + .2), MAX_FONT);
     let best = null;

@@ -10,7 +10,7 @@
     "item": "背中を見せて正座する",
     "feeling": "ご主人様からの頼みに驚き、恥ずかしさと困惑を感じている",
     "outburst": "同じ頼みを繰り返され、断りきれない焦りが募る",
-    "ending": "受け入れたことを恥じ、ご主人様に謝りたい"
+    "ending": "受け入れたことを恥じ、言葉を失う"
   },
   "character": {
     "name": "千夏",
@@ -64,11 +64,8 @@
     },
     {
       "step": 6,
-      "phase": "謝罪",
-      "sentences": [
-        "「ご覧に入れて失礼しました」",
-        "「とても恥ずかしかったです」"
-      ]
+      "phase": "後悔",
+      "sentences": []
     }
   ],
   "images": {
@@ -100,19 +97,19 @@
       "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, sitting sideways on floor, looking over shoulder, full body, frantic, wide eyes, strained expression, simple background, plain pale pastel background, no scenery",
       "placeholder": false
     },
-    "06-a": {
-      "file": "images/20270101-anima/06-a.webp",
-      "pose_id": 8,
-      "seed": 856655710,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, standing, shading eyes with one hand, looking toward camera, upper body, remorseful, teary eyes, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
-    },
     "05-a": {
       "file": "images/20270101-anima/05-a.webp",
       "pose_id": 31,
       "seed": 856655710,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, seiza, sitting with back toward camera, looking over shoulder, full body, guilty, teary eyes, simple background, plain pale pastel background, no scenery",
       "placeholder": false
+    },
+    "06-a": {
+      "file": "images/20270101-anima/06-a.webp",
+      "pose_id": 32,
+      "seed": 856655710,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, extreme close-up portrait, face only, looking down, embarrassed and speechless, simple background, plain pale pastel background, no scenery",
+      "placeholder": true
     }
   }
 }

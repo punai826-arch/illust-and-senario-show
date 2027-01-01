@@ -18,7 +18,7 @@ def voice_of(sc):
     """場面の番号 → 読み上げのファイル。台詞があとで書き直された場面の声は使わない。"""
     p = ROOT / f"data/voices/{sc['id']}.json"
     steps = json.loads(p.read_text("utf-8")).get("steps", {}) if p.exists() else {}
-    return {s["step"]: v["file"] for s in sc["steps"] if (v := steps.get(f"{s['step']:02d}"))
+    return {s["step"]: v["file"] for s in sc["steps"] if s["sentences"] and (v := steps.get(f"{s['step']:02d}"))
             and v["text"] == "".join(bare(t) for t in chosen(s["sentences"], CFG["sentences_per_step"]))}
 
 
