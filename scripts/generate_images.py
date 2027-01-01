@@ -145,7 +145,7 @@ def build_prompt(sc, slot, rng, tried=()):
     if not keeps_old_style(sc):
         for plain, grown in m.get("look_words", {}).items():
             look = look.replace(plain, grown)
-    mood = rng.choice(IMG["phases"][phase])
+    mood = pose.get("mood") or rng.choice(IMG["phases"][phase])
     head, tail = style_of(sc, pose["id"])
     camera = role_prompt.get("camera", m["camera"])
     if m.get("pose_first"):
