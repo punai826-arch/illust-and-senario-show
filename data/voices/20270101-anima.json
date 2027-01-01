@@ -1,0 +1,62 @@
+{
+  "model": "uezo/maid-k2-3481-multilingual",
+  "person": "1girl",
+  "voice": "Neutral",
+  "steps": {
+    "01": {
+      "file": "voices/20270101-anima/01.mp3",
+      "text": "おはようございます今日もお呼び出しでしょうか",
+      "seconds": 3.48,
+      "seed": 1018776320,
+      "misread": 0.0,
+      "hz": 304,
+      "sway": 16.0,
+      "spread": 1.93,
+      "ending": -1.8
+    },
+    "02": {
+      "file": "voices/20270101-anima/02.mp3",
+      "text": "お腹のことですか……少し驚きました",
+      "seconds": 3.51,
+      "seed": 1018776420,
+      "misread": 0.0,
+      "hz": 316,
+      "sway": 22.6,
+      "spread": 2.87,
+      "ending": -3.33
+    },
+    "03": {
+      "file": "voices/20270101-anima/03.mp3",
+      "text": "そんなこと、お断りします恥ずかしくて、とても無理です",
+      "seconds": 5.71,
+      "seed": 1018776520,
+      "misread": 0.019,
+      "hz": 290,
+      "sway": 20.4,
+      "spread": 1.89,
+      "ending": 0.45
+    },
+    "04": {
+      "file": "voices/20270101-anima/04.mp3",
+      "text": "そんなことはできませんお腹のことは、お話しできません",
+      "seconds": 4.85,
+      "seed": 1018776620,
+      "misread": 0.0,
+      "hz": 297,
+      "sway": 28.8,
+      "spread": 3.26,
+      "ending": -1.15
+    },
+    "05": {
+      "file": "voices/20270101-anima/05.mp3",
+      "text": "……承知いたしましたお腹を見せることは、いたします",
+      "seconds": 4.21,
+      "seed": 1018776720,
+      "misread": 0.0,
+      "hz": 311,
+      "sway": 20.8,
+      "spread": 2.43,
+      "ending": -0.8
+    }
+  }
+}
