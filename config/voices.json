@@ -1,52 +1,19 @@
 {
-  "steps": 40,
+  "model": {
+    "repo": "uezo/maid-k2-3481-multilingual",
+    "file": "maid-k2-3481-multilingual_e500_s467500_avg.safetensors",
+    "style": "Neutral",
+    "style_weight": 1.0,
+    "bert_model": "ku-nlp/deberta-v2-large-japanese-char-wwm"
+  },
   "tries": 4,
-  "voices": 3,
-  "max_off_share": 0.2,
   "minutes_per_work": 60,
   "max_misread": 0.1,
-  "sample_tries": 6,
-  "pitch_hz": [195, 300],
-  "prosody": {
-    "sample": {"sway": 19.5, "spread": 3.0, "ending": -2.6},
-    "scene": {"sway": 21.5, "spread": 3.2, "ending": -3.6},
-    "work": {"sway": 20.4, "spread": 2.6, "ending": -2.6}
-  },
-  "voice": {
-    "ido": "若い大人の女性の声。女性らしい中くらいの高さで、柔らかく控えめな響き。かすかに息が混じる。",
-    "bus": "大人の女性の声。女性らしい中くらいの高さで、乾いた落ち着いた響き。わずかにかすれている。",
-    "kairanban": "やや高めの若い大人の女性の声。明るく軽い響きで、輪郭のはっきりしたクリアな質感。",
-    "kome": "若い大人の女性の声。女性らしい中くらいの高さで、温かみのある落ち着いた響き。かすかに息が混じる。",
-    "yakuba": "やや高めの若い大人の女性の声。細く繊細な響きで、息の混じった柔らかい質感。",
-    "denwa": "やや高めの若い大人の女性の声。澄んだ静かな響きで、少し息が混じる。",
-    "hatake": "若い大人の女性の声。女性らしい中くらいの高さで、芯のある張った響きで、なめらかでクリアな質感。",
-    "actions:背中を見せて正座する": "若い大人の女性の声。女性らしい中くらいの高さで、芯のある張った響きで、なめらかでクリアな質感。",
-    "gakko": "若い大人の女性の声。女性らしい中くらいの高さで、静かで丸みのある響き。柔らかくなめらかな質感。"
-  },
-  "sample": {
-    "text": "[conversational, hesitant]あの、少しだけ、話してもいいですか。[pause]ずっと考えていたことがあって、うまく言えるか分からないんですけど。[soft inhale]でも、{pronoun}の声がちゃんと届いているなら、それだけでいいんです。[pause]ゆっくりで大丈夫なので、聞いていてください。",
-    "style": "目の前の相手に話しかける、自然な会話。少し緊張していて、飾らない話し方。"
-  },
-  "delivery": {
-    "6": [
-      {"tag": "[hesitant, nervous]", "style": "返事がなくて落ち着かない。隠していた気持ちを、ぽつりとこぼす。「{feeling}」という気持ち。"},
-      {"tag": "[anxious, trembling]", "style": "嫌われたと思い込んで怖くなっている。声が少し震える。"},
-      {"tag": "[desperate, breathless]", "style": "気持ちが抑えられず、余裕がなく、息が荒い。{outburst}。"},
-      {"tag": "[angry, desperate]", "style": "感情がいちばん高ぶっている。声を強く出して、本音をぶつける。"},
-      {"tag": "[soft gasp][regretful, trembling]", "style": "思い込みだったと気づいて、はっとする。ひどいことを言ったと悔やみ、沈んだ声になる。"},
-      {"tag": "[apologetic, tearful]", "style": "涙をこらえながら、静かに、まっすぐ謝る。{ending}。"}
-    ],
-    "10": [
-      {"tag": "[hesitant, nervous]", "style": "返事がなくて落ち着かない。様子をうかがう、自然な会話の声。"},
-      {"tag": "[quiet, anxious]", "style": "隠していた気持ちを、ぽつりとこぼす。「{feeling}」という気持ち。"},
-      {"tag": "[anxious, trembling]", "style": "嫌われたと思い込んで怖くなっている。声が少し震える。"},
-      {"tag": "[desperate, pleading]", "style": "気持ちが抑えられなくなっている。{outburst}。"},
-      {"tag": "[frustrated, breathless]", "style": "余裕がなく、息が荒い。気持ちがどんどん強くなる。{outburst}。"},
-      {"tag": "[angry, desperate]", "style": "感情がいちばん高ぶっている。声を強く出して、本音をぶつける。"},
-      {"tag": "[soft gasp][surprised, quiet realization]", "style": "思い込みだったと気づいて、はっとする。声の勢いが急になくなる。"},
-      {"tag": "[regretful, trembling]", "style": "ひどいことを言ったと悔やんでいる。沈んだ声で、ゆっくり話す。"},
-      {"tag": "[apologetic, sincere]", "style": "まっすぐに、心から謝る。静かで真剣な声。"},
-      {"tag": "[tearful, resigned]", "style": "涙をこらえながら、力なく話す。{ending}。"}
-    ]
+  "split_interval": 0.35,
+  "emotions": {
+    "平坦": {"length": 1.04, "sdp_ratio": 0.1, "intonation_scale": 0.75},
+    "戸惑い": {"length": 1.02, "sdp_ratio": 0.35, "intonation_scale": 1.1},
+    "恥じらい": {"length": 1.08, "sdp_ratio": 0.2, "intonation_scale": 0.9},
+    "不服": {"length": 0.98, "sdp_ratio": 0.3, "intonation_scale": 1.15}
   }
 }

@@ -25,7 +25,7 @@ def voice_of(sc):
 for p in sorted((ROOT / "data/scenarios").glob("*.json"), reverse=True):
     sc = json.loads(p.read_text("utf-8"))
     images = {k: v for k, v in sc["images"].items() if PREVIEW or not v["placeholder"]}
-    n = len(sc["steps"])  # 6場面。以前の作品は10場面
+    n = len(sc["steps"])
     if not all(f"{i:02d}-a" in images for i in range(1, n + 1)):
         print(f"{sc['id']}: {sum(k.endswith('-a') for k in images)}/{n}枚。統合待ち")
         continue

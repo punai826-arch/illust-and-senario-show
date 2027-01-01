@@ -1,4 +1,4 @@
-"""シナリオを1本（6ステップ×2文）生成して data/scenarios/ に保存する。
+"""シナリオを1本（台詞5ステップと無言1ステップ）生成して保存する。
 
 llama.cpp の llama-server（OpenAI互換API）に、1ステップずつ書かせる。
 文の数と1文の長さは文法（GBNF）で強制し、合計文字数・重複・季節は
@@ -15,7 +15,6 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config/settings.json").read_text("utf-8"))
-APOLOGY = next(p["steps"][0] for p in CFG["phases"] if p["name"] == "謝罪")  # 謝り始めるステップ
 OFF_SEASON = re.compile(r"桜|紅葉|落ち葉|雪|こたつ|木枯らし|枯れ葉|春|秋|冬")
 FACE = re.compile(r"顔色|顔し|顔つき|目つき|にらま")
 LITERARY = re.compile(r"沈黙|静寂|虚ろ|溶け|響[くいき]|儚|彼方|蝉時雨|陽炎|宿命|永遠")
@@ -30,10 +29,10 @@ SYSTEM = """
 あなたは日本語の短編シナリオの台詞を書く。語り手は成人の{name}で、一人称は「{pronoun}」。語り手はご主人様に仕えるメイドで、相手からの要求を受ける側。相手は発話も行動もせず、姿も画像に出さない。
 世界設定は背景情報として扱い、台詞で説明しない: {world}
 
-今指定された1ステップの台詞だけを書く。全体の気持ちの流れは、驚き、拒否、困惑、承諾、謝罪。相手が頼んだことへのメイドの反応だけを話す。相手の台詞を代弁したり、相手に要求を出したり、相手の行動や姿を描写したりしない。同じ要求を別の要求に変えない。
+今指定された1ステップの台詞だけを書く。全体の気持ちの流れは、平坦、戸惑い、恥じらい、不服、不服、恥じらい。相手が頼んだことへのメイドの反応だけを話す。相手の台詞を代弁したり、相手に要求を出したり、相手の行動や姿を描写したりしない。同じ要求を別の要求に変えない。
 
 出力は台詞2文だけ。各文を「」で囲み、説明、見出し、番号、箇条書き、地の文、指示の引用は一切付けない。2文は別々の内容にし、合計18〜30字（「」を含む）、各文18字以内にする。短すぎる相づちではなく、自然な口語で気持ちを表す。
-ステップ1〜5では謝罪しない。「ごめん」「すまない」「すみません」「申し訳ない」などを使わない。謝罪はステップ6だけ。
+謝罪しない。「ごめん」「すまない」「すみません」「申し訳ない」などを使わない。無言に指定されたステップでは台詞を出さない。
 「わ」「わよ」「わね」「のよ」「のね」「かしら」で文を終えない。
 指定されたステップの役割を守る。要求対象が示された場合は、要求を受けた驚き、拒否、承諾などの反応として自然に話す。指示文や「テーマ設定」などのメタ表現を台詞にしない。
 """
@@ -62,8 +61,8 @@ def validate_step(sentences, previous, step):
         errors.append("役割語の語尾")
     if sum(s.startswith("「") for s in sentences) != CFG["sentences_per_step"]:
         errors.append("台詞の数")
-    if step < APOLOGY and re.search(r"ごめん|許して|すまな|すみません|申し訳", "".join(sentences)):
-        errors.append("早すぎる謝罪")
+    if re.search(r"ごめん|許して|すまな|すみません|申し訳", "".join(sentences)):
+        errors.append("謝罪表現")
     if len(sentences) != CFG["sentences_per_step"]:
         errors.append("文の数")
     if any(len(s) > CFG["max_chars_per_sentence"] for s in sentences):
@@ -109,10 +108,13 @@ def generate(url, theme, name, pronoun, seed, max_tries=10):
     # 題材ごとに決めてあるのは気持ちの流れだけ。出来事や物は台詞に出さない
     messages = [{"role": "system", "content": SYSTEM.format(
         name=name, pronoun=pronoun, world=CFG["world"],
-        max_s=CFG["max_chars_per_sentence"], min_t=CFG["min_chars_per_step"], max_t=CFG["max_chars_per_step"],
-        grave=APOLOGY - 1, apology=APOLOGY)}]
+        max_s=CFG["max_chars_per_sentence"], min_t=CFG["min_chars_per_step"], max_t=CFG["max_chars_per_step"])}]
     steps, previous, retries = [], [], 0
     for i, role in enumerate(CFG["step_roles"], 1):
+        phase = next(p["name"] for p in CFG["phases"] if i in p["steps"])
+        if i in CFG.get("silent_steps", []):
+            steps.append({"step": i, "phase": phase, "sentences": []})
+            continue
         request = f"テーマは「{theme['item']}」。" if i in (2, 4) else ""
         ask = {"role": "user", "content": f"ステップ{i}/{CFG['steps']}。{role.format(**theme)}。{request}"}
         for attempt in range(max_tries):
@@ -128,7 +130,6 @@ def generate(url, theme, name, pronoun, seed, max_tries=10):
             raise RuntimeError(f"ステップ{i}が条件を満たしません: {errors} {text}")
         messages += [ask, {"role": "assistant", "content": "".join(sentences)}]
         previous += sentences
-        phase = next(p["name"] for p in CFG["phases"] if i in p["steps"])
         steps.append({"step": i, "phase": phase, "sentences": sentences})
     title = chat(url, messages + [{"role": "user", "content":
                  "この話の題名を、語り手の気持ちを表す普通の話し言葉で、物の名前を使わず、10字以内で、題名だけ書いてください。"}], seed,

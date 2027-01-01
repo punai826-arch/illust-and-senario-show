@@ -3,24 +3,21 @@
   "max_person_gap": 0.12,
   "retry_until_minutes": 60,
   "phases": {
-    "驚き": [
-      "shocked, wide eyes, parted lips",
-      "anxious, tense expression",
-      "stunned, pale face, wide eyes"
+    "平坦": [
+      "neutral expression, composed posture",
+      "calm, reserved expression"
     ],
-    "暴走": [
-      "desperate, serious expression, clenched teeth",
-      "obsessed, intense stare, furrowed brow",
-      "frantic, wide eyes, strained expression"
+    "戸惑い": [
+      "confused, hesitant, uncertain expression",
+      "flustered, unsure, mildly surprised"
     ],
-    "後悔": [
-      "regretful, downcast eyes, frown",
-      "dejected, sad, downcast eyes",
-      "guilty, teary eyes"
+    "恥じらい": [
+      "embarrassed, shy expression, blushing",
+      "bashful, gaze averted, shoulders drawn in"
     ],
-    "謝罪": [
-      "remorseful, teary eyes",
-      "solemn, sorrowful expression"
+    "不服": [
+      "reluctant, displeased, furrowed brows",
+      "resistant, frustrated, frowning"
     ]
   },
   "character_roles": {

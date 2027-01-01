@@ -24,7 +24,7 @@
   "steps": [
     {
       "step": 1,
-      "phase": "驚き",
+      "phase": "平坦",
       "sentences": [
         "「ご主人様、お呼びでしょうか」",
         "「おはようございます」"
@@ -32,7 +32,7 @@
     },
     {
       "step": 2,
-      "phase": "驚き",
+      "phase": "戸惑い",
       "sentences": [
         "「背中を向けて正座ですか」",
         "「そんなお願い、初めてです」"
@@ -40,7 +40,7 @@
     },
     {
       "step": 3,
-      "phase": "暴走",
+      "phase": "恥じらい",
       "sentences": [
         "「それは少し恥ずかしいです」",
         "「どうかお許しくださいませ」"
@@ -48,7 +48,7 @@
     },
     {
       "step": 4,
-      "phase": "暴走",
+      "phase": "不服",
       "sentences": [
         "「同じお願いを重ねるのですね」",
         "「そんなに見たいのですか」"
@@ -56,7 +56,7 @@
     },
     {
       "step": 5,
-      "phase": "後悔",
+      "phase": "不服",
       "sentences": [
         "「わかりました、正座します」",
         "「ご主人様のご希望ですから」"
@@ -64,7 +64,7 @@
     },
     {
       "step": 6,
-      "phase": "後悔",
+      "phase": "恥じらい",
       "sentences": []
     }
   ],
@@ -74,35 +74,35 @@
       "pose_id": 1,
       "seed": 856655710,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, standing, looking toward camera, hands clasped, full body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
+      "placeholder": true
     },
     "02-a": {
       "file": "images/20270101-anima/02-a.webp",
       "pose_id": 4,
       "seed": 856655710,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, standing, hand on own chest, looking toward camera, upper body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
+      "placeholder": true
     },
     "03-a": {
       "file": "images/20270101-anima/03-a.webp",
       "pose_id": 20,
       "seed": 856655710,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, kneeling on one knee, one hand extended, full body, obsessed, intense stare, furrowed brow, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
+      "placeholder": true
     },
     "04-a": {
       "file": "images/20270101-anima/04-a.webp",
       "pose_id": 17,
       "seed": 856655710,
       "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, sitting sideways on floor, looking over shoulder, full body, frantic, wide eyes, strained expression, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
+      "placeholder": true
     },
     "05-a": {
       "file": "images/20270101-anima/05-a.webp",
       "pose_id": 31,
       "seed": 856655710,
       "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, seiza, sitting with back toward camera, looking over shoulder, full body, guilty, teary eyes, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
+      "placeholder": true
     },
     "06-a": {
       "file": "images/20270101-anima/06-a.webp",
