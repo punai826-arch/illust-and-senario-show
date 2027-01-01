@@ -1,7 +1,9 @@
 {
   "person": [
     {"tag": "1girl", "adult": "adult woman", "pronoun": "わたし", "names": ["澪", "千夏", "凪沙", "灯子", "紗夜"],
-     "outfits": ["white collared dress", "navy yukata with morning glory pattern", "pale blue blouse and long white skirt"]}
+     "role": "maid", "role_outfit": "black maid dress, white apron, white frilled headband",
+     "outfits": ["white collared dress", "navy yukata with morning glory pattern", "pale blue blouse and long white skirt",
+                 "black maid dress, white apron, white frilled headband"]}
   ],
   "hair_color": ["black", "dark brown", "silver", "chestnut", "ash blue"],
   "hair_style": ["short bob cut", "medium wavy hair", "neat short hair", "low ponytail"],

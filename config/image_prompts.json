@@ -23,6 +23,15 @@
       "solemn, sorrowful expression"
     ]
   },
+  "character_roles": {
+    "maid": {
+      "camera": "directly above, top-down bird's-eye view, looking down at the maid, solo, no other people",
+      "poses": [1, 3, 9, 17, 12, 13]
+    },
+    "butler": {
+      "camera": "directly below, low-angle view looking up at the butler, solo, no other people"
+    }
+  },
   "models": {
     "anima": {
       "avoid_outfits": ["jinbei"],

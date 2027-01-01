@@ -16,7 +16,8 @@ def outfits_for(person, image_model):
 def make_character(rng, image_model):
     pick = {k: rng.choice(v) for k, v in PARTS.items()}
     person = pick["person"]
+    outfit = person["role_outfit"] if person.get("role_outfit") else rng.choice(outfits_for(person, image_model))
     tags = [person["tag"], "solo", person["adult"], pick["hair_color"] + " hair", pick["hair_style"],
-            pick["eyes"] + " eyes", rng.choice(outfits_for(person, image_model)), pick["accessory"]]
-    return {"name": rng.choice(person["names"]), "pronoun": person["pronoun"],
+            pick["eyes"] + " eyes", outfit, pick["accessory"]]
+    return {"name": rng.choice(person["names"]), "pronoun": person["pronoun"], "role": person.get("role"),
             "appearance_tags": ", ".join(tags), "image_seed": rng.randrange(2**31)}

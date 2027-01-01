@@ -27,15 +27,15 @@
 
 - 1シナリオ＝6ステップ×2文＝21秒（1ステップ3.5秒）。驚き2、暴走2、後悔1、謝罪1。以前に書いた10ステップの作品は、10枚のまま仕上げて流す。2文で30字以内、1文18字以内（`config/settings.json`）。
 - 以前の3文の作品は、1文目と3文目だけを画面に出す（`scripts/assemble.py`）。
-- 2文とも、語り手の気持ちを言う台詞だけにする（データでは「」で囲み、画面では外す）。物、場所、天気、ほかの人の名前は出さず、出来事や理由の説明もしない。くだけた俗っぽい話し言葉で書き、冗談にはしない。結末は取り返しのつかない、深刻なものにする（`scripts/generate_scenario.py` の `SYSTEM` と `CONCRETE`）。
+- 2文とも、語り手が相手の要求を受けて返す台詞だけにする。相手の台詞や行動は作らず、絵にも相手を出さない（`scripts/generate_scenario.py` の `SYSTEM`）。
 - 世界設定は1つに固定（`config/settings.json` の `world`）。海に沈むかどうかは明かさない。場所と題材は `config/themes.json` の8種から乱数で選び、直近の作品と同じ題材は避ける。
 - 題材ごとに決めてあるのは、もとの気持ち、あふれ方、終わりの気持ちの3つ（`config/themes.json`）。モデルは台詞だけを書く。`scene` と `item_tags` は台詞には使わず、`item_tags` は絵にだけ使う。
-- 登場人物は大人の女性だけにする（`config/character_parts.json` の `person`）。設定に無い人物の作品は、次の生成のときに、台詞を残して新しい人物で描き直す。
+- 登場人物は成人女性のメイド。黒いメイド服、白いエプロン、白いフリルのヘッドドレスを着る（`config/character_parts.json`）。メイドは上から、執事は下からのカメラで描く（`config/image_prompts.json` の `character_roles`）。
 - 1人のキャラクターは、AnimaかDreamshaperのどちらか一方だけで描く。
 - Animaの2枚目以降は、その作品の1枚目を手本に渡し、顔、髪、服を揃える（SnapRef）。Dreamshaperは、絵の全体を渡すとポーズまで同じになるので、1枚目の顔だけを切り抜いて弱めに渡し、描いたあとに頭の部分だけを1枚目に合わせて描き直す（`scripts/dreamshaper.py`、強さは `face_redraw`）。
 - 揃える優先順位は、瞳と顔、髪型、服の順。描くたびに1枚目と同じ人物に見えるかを数値で確かめ、ずれが `max_person_gap` を超えたら描き直す（`scripts/faces.py`）。
 - Dreamshaperは「adult」だけでは子どもに見えるので、年齢と輪郭の言葉に置き換えて指示する（`look_words`）。前の画風で描き始めた作品には、置き換えも頭の描き直しも使わない。
-- 構図は常に俯瞰。ポーズは `config/poses.json` の30種から乱数で選ぶ。Dreamshaperは寝転ぶ4種を除く26種。
+- 構図と場面ごとのポーズは役に合わせて指定する。役別指定がない場合は俯瞰とし、ポーズは `config/poses.json` から選ぶ。Dreamshaperは寝転ぶ4種を除く26種。
 - 1つの作品の中で、同じポーズや似た構図の絵は使わない（`config/image_prompts.json` の `max_similarity`）。すでにある似た絵も、毎日の実行で少しずつ描き直す。
 - Dreamshaperは浴衣や甚平だと床や敷物まで描くので、洋服だけにする。Animaも、絵ごとに別の服になる甚平は使わない（`avoid_outfits`）。
 - 画風は `config/image_prompts.json` で決める。Animaは座りポーズだけ、Dreamshaperは全部を「案1」（手描き風の細い線、筆の塗り、落ち着いた色、暖かい光）で描く。前の画風で描き始めたDreamshaperの作品は、最後まで前の画風で描く。
