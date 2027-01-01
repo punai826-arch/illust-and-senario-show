@@ -154,6 +154,34 @@
       "seed": 1233718458,
       "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, standing, looking up at viewer, hands clasped, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, white collared dress, small hairpin, desperate, serious expression, clenched teeth",
       "placeholder": false
+    },
+    "07-a": {
+      "file": "images/20261224-dreamshaper/07-a.webp",
+      "pose_id": 6,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, upper body, standing, both hands covering mouth, looking up, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, white collared dress, small hairpin, guilty, teary eyes",
+      "placeholder": false
+    },
+    "08-a": {
+      "file": "images/20261224-dreamshaper/08-a.webp",
+      "pose_id": 3,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, standing, arms behind back, looking up, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, white collared dress, small hairpin, guilty, teary eyes",
+      "placeholder": false
+    },
+    "09-a": {
+      "file": "images/20261224-dreamshaper/09-a.webp",
+      "pose_id": 28,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, turning around, clothes fluttering, looking up, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, white collared dress, small hairpin, remorseful, teary eyes",
+      "placeholder": false
+    },
+    "10-a": {
+      "file": "images/20261224-dreamshaper/10-a.webp",
+      "pose_id": 16,
+      "seed": 1233718458,
+      "prompt": "anime screencap, cel shading, flat color, plain white background, from above, high angle, full body, wariza, hands, looking up, 1girl, solo, adult woman, chestnut hair, medium wavy hair, grey eyes, white collared dress, small hairpin, solemn, sorrowful expression",
+      "placeholder": false
     }
   }
 }

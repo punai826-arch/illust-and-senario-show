@@ -13,10 +13,10 @@
     "item_tags": "holding a small key ring"
   },
   "character": {
-    "name": "夏生",
-    "pronoun": "ぼく",
-    "appearance_tags": "1boy, solo, adult man, black hair, short bob cut, amber eyes, pale green short-sleeved shirt and dark trousers, blue ribbon",
-    "image_seed": 171765137
+    "name": "灯子",
+    "pronoun": "わたし",
+    "appearance_tags": "1girl, solo, adult woman, ash blue hair, neat short hair, amber eyes, white collared dress, round glasses",
+    "image_seed": 1232274798
   },
   "image_model": "dreamshaper",
   "text_model": "gemma-4-12B-it-qat-Q4",
@@ -112,5 +112,48 @@
       ]
     }
   ],
-  "images": {}
+  "images": {
+    "01-a": {
+      "file": "images/20261231-dreamshaper/01-a.webp",
+      "pose_id": 30,
+      "seed": 1232274798,
+      "prompt": "painterly anime illustration, plain white background, from above, high angle, full body, standing, stretching both arms upward, looking up, 1girl, solo, mature woman, 27 years old, slender face, sharp jawline, ash blue hair, neat short hair, amber eyes, white collared dress, round glasses, stunned, pale face, wide eyes, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, simple white background, no floor",
+      "placeholder": false
+    },
+    "02-a": {
+      "file": "images/20261231-dreamshaper/02-a.webp",
+      "pose_id": 2,
+      "seed": 1232274798,
+      "prompt": "painterly anime illustration, plain white background, from above, high angle, upper body, standing, one hand reaching up toward viewer, 1girl, solo, mature woman, 27 years old, slender face, sharp jawline, ash blue hair, neat short hair, amber eyes, white collared dress, round glasses, anxious, tense expression, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, simple white background, no floor",
+      "placeholder": false
+    },
+    "03-a": {
+      "file": "images/20261231-dreamshaper/03-a.webp",
+      "pose_id": 8,
+      "seed": 1232274798,
+      "prompt": "painterly anime illustration, plain white background, from above, high angle, upper body, standing, shading eyes with one hand, looking up, 1girl, solo, mature woman, 27 years old, slender face, sharp jawline, ash blue hair, neat short hair, amber eyes, white collared dress, round glasses, stunned, pale face, wide eyes, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, simple white background, no floor",
+      "placeholder": false
+    },
+    "04-a": {
+      "file": "images/20261231-dreamshaper/04-a.webp",
+      "pose_id": 15,
+      "seed": 1232274799,
+      "prompt": "painterly anime illustration, plain white background, from above, high angle, full body, sitting, leaning back on hands, looking up, 1girl, solo, mature woman, 27 years old, slender face, sharp jawline, ash blue hair, neat short hair, amber eyes, white collared dress, round glasses, frantic, wide eyes, strained expression, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, simple white background, no floor",
+      "placeholder": false
+    },
+    "05-a": {
+      "file": "images/20261231-dreamshaper/05-a.webp",
+      "pose_id": 19,
+      "seed": 1232274798,
+      "prompt": "painterly anime illustration, plain white background, from above, high angle, full body, crouching, holding head with both hands, 1girl, solo, mature woman, 27 years old, slender face, sharp jawline, ash blue hair, neat short hair, amber eyes, white collared dress, round glasses, obsessed, intense stare, furrowed brow, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, simple white background, no floor",
+      "placeholder": false
+    },
+    "06-a": {
+      "file": "images/20261231-dreamshaper/06-a.webp",
+      "pose_id": 10,
+      "seed": 1232274799,
+      "prompt": "painterly anime illustration, plain white background, from above, high angle, full body, standing, leaning forward, looking up, 1girl, solo, mature woman, 27 years old, slender face, sharp jawline, ash blue hair, neat short hair, amber eyes, white collared dress, round glasses, obsessed, intense stare, furrowed brow, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, simple white background, no floor",
+      "placeholder": false
+    }
+  }
 }
