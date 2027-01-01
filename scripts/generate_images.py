@@ -132,25 +132,34 @@ def build_prompt(sc, slot, rng, tried=()):
     step = 1 if slot == "cover" else int(slot[:2])
     phase = sc["steps"][step - 1]["phase"]
     used = {v["pose_id"] for v in sc["images"].values() if not v["placeholder"]} | set(tried)
+    role = sc["character"].get("role")
+    role_prompt = IMG.get("character_roles", {}).get(role, {})
     # Dreamshaperは寝転ぶポーズだと布の背景まで描き、人物だけを切り抜けないので外す
     usable = [p for p in POSES if p["id"] not in m.get("skip_poses", [])]
-    pose = rng.choice([p for p in usable if p["id"] not in used] or usable)
+    preferred = role_prompt.get("poses", [])
+    preferred_id = preferred[step - 1] if step <= len(preferred) else None
+    pose = next((p for p in usable if p["id"] == preferred_id and p["id"] not in used), None)
+    if pose is None:
+        pose = rng.choice([p for p in usable if p["id"] not in used] or usable)
     look = sc["character"]["appearance_tags"]
     if not keeps_old_style(sc):
         for plain, grown in m.get("look_words", {}).items():
             look = look.replace(plain, grown)
     mood = rng.choice(IMG["phases"][phase])
     head, tail = style_of(sc, pose["id"])
+    camera = role_prompt.get("camera", m["camera"])
     if m.get("pose_first"):
         # 画風を長く先頭に書くとポーズが効かなくなるので、画風の大半は末尾に置く
         # 外見を先にすると、シード固定ではほぼ同じ姿勢になる
         # 「on floor」と書くと板の床まで描くので外す
-        parts = [head, m["background"], m["camera"], pose["framing"],
+        parts = [head, m["background"], camera, pose["framing"],
                  pose["pose"].replace(" on floor", ""), look, mood]
     else:
-        parts = [head, m["camera"], look, pose["pose"], pose["framing"], mood, m["background"]]
+        pose_text = pose["pose"].replace("looking up at viewer", "looking toward camera").replace(
+            "looking up", "looking toward camera")
+        parts = [head, camera, look, pose_text, pose["framing"], mood, m["background"]]
     # 手がふさがるポーズと矛盾しないよう、小物は表紙だけに持たせる
-    if slot == "cover":
+    if slot == "cover" and sc["theme"].get("item_tags"):
         parts.insert(4, sc["theme"]["item_tags"])
     if tail:
         parts.append(tail)

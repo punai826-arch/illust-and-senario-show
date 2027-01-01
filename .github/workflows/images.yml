@@ -8,6 +8,9 @@ on:
         type: choice
         options: [both, anima, dreamshaper]
         default: both
+      count:
+        type: number
+        default: 10
 permissions:
   contents: write
 jobs:
@@ -42,7 +45,7 @@ jobs:
           key: ${{ matrix.model }}-${{ matrix.model == 'anima' && 'v4' || 'v3' }}
       - name: モデルを取得（キャッシュが無いときだけ）
         run: sh scripts/fetch_image_model.sh "${{ matrix.model }}"
-      - run: python scripts/generate_images.py --model "${{ matrix.model }}"
+      - run: python scripts/generate_images.py --model "${{ matrix.model }}" --count "${{ inputs.count || 10 }}"
         timeout-minutes: 120
       - if: always() # 途中で止まっても、できた分は保存する
         run: sh scripts/push.sh "イラストを追加（${{ matrix.model }}）"

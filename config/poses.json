@@ -148,5 +148,10 @@
   "id": 30,
   "pose": "standing, stretching both arms upward, looking up",
   "framing": "full body"
+ },
+ {
+  "id": 31,
+  "pose": "seiza, sitting with back toward camera, looking over shoulder",
+  "framing": "full body"
  }
 ]

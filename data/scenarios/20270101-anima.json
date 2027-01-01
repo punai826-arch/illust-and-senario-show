@@ -7,12 +7,16 @@
   "theme": {
     "id": "actions:背中を見せて正座する",
     "category": "actions",
-    "item": "背中を見せて正座する"
+    "item": "背中を見せて正座する",
+    "feeling": "ご主人様からの頼みに驚き、恥ずかしさと困惑を感じている",
+    "outburst": "同じ頼みを繰り返され、断りきれない焦りが募る",
+    "ending": "受け入れたことを恥じ、ご主人様に謝りたい"
   },
   "character": {
     "name": "千夏",
     "pronoun": "わたし",
-    "appearance_tags": "1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, navy yukata with morning glory pattern, blue ribbon",
+    "role": "maid",
+    "appearance_tags": "1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon",
     "image_seed": 856655710
   },
   "image_model": "anima",
@@ -22,48 +26,48 @@
       "step": 1,
       "phase": "驚き",
       "sentences": [
-        "「おはようございます」",
-        "「今日もいい天気ですね」"
+        "「ご主人様、お呼びでしょうか」",
+        "「おはようございます」"
       ]
     },
     {
       "step": 2,
       "phase": "驚き",
       "sentences": [
-        "「背中を見せて正座してください」",
-        "「そのまま動かないでいて」"
+        "「背中を向けて正座ですか」",
+        "「そんなお願い、初めてです」"
       ]
     },
     {
       "step": 3,
       "phase": "暴走",
       "sentences": [
-        "「恥ずかしくてできません」",
-        "「そんなこと、無理です」"
+        "「それは少し恥ずかしいです」",
+        "「どうかお許しくださいませ」"
       ]
     },
     {
       "step": 4,
       "phase": "暴走",
       "sentences": [
-        "「背中を見せて正座して」",
-        "「いいから、やって」"
+        "「同じお願いを重ねるのですね」",
+        "「そんなに見たいのですか」"
       ]
     },
     {
       "step": 5,
       "phase": "後悔",
       "sentences": [
-        "「困るけど、やりますね」",
-        "「……わかりました」"
+        "「わかりました、正座します」",
+        "「ご主人様のご希望ですから」"
       ]
     },
     {
       "step": 6,
       "phase": "謝罪",
       "sentences": [
-        "「ごめんなさい」",
-        "「あんなに、見せてしまって」"
+        "「ご覧に入れて失礼しました」",
+        "「とても恥ずかしかったです」"
       ]
     }
   ],
@@ -72,42 +76,42 @@
       "file": "images/20270101-anima/01-a.webp",
       "pose_id": 1,
       "seed": 856655710,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, standing, looking up at viewer, hands clasped, full body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, standing, looking toward camera, hands clasped, full body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
       "placeholder": false
     },
     "02-a": {
       "file": "images/20270101-anima/02-a.webp",
-      "pose_id": 15,
+      "pose_id": 4,
       "seed": 856655710,
-      "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, sitting on floor, leaning back on hands, looking up, full body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, standing, hand on own chest, looking toward camera, upper body, stunned, pale face, wide eyes, simple background, plain pale pastel background, no scenery",
       "placeholder": false
     },
     "03-a": {
       "file": "images/20270101-anima/03-a.webp",
-      "pose_id": 17,
+      "pose_id": 20,
       "seed": 856655710,
-      "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, sitting sideways on floor, looking over shoulder, full body, obsessed, intense stare, furrowed brow, simple background, plain pale pastel background, no scenery",
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, kneeling on one knee, one hand extended, full body, obsessed, intense stare, furrowed brow, simple background, plain pale pastel background, no scenery",
       "placeholder": false
     },
     "04-a": {
       "file": "images/20270101-anima/04-a.webp",
-      "pose_id": 21,
+      "pose_id": 17,
       "seed": 856655710,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, kneeling, palms pressed together, looking up, full body, frantic, wide eyes, strained expression, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
-    },
-    "05-a": {
-      "file": "images/20270101-anima/05-a.webp",
-      "pose_id": 16,
-      "seed": 856655710,
-      "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, wariza, hands on floor, looking up, full body, guilty, teary eyes, simple background, plain pale pastel background, no scenery",
+      "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, sitting sideways on floor, looking over shoulder, full body, frantic, wide eyes, strained expression, simple background, plain pale pastel background, no scenery",
       "placeholder": false
     },
     "06-a": {
       "file": "images/20270101-anima/06-a.webp",
-      "pose_id": 22,
+      "pose_id": 8,
       "seed": 856655710,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, from above, high angle view, overhead shot, foreshortening, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, navy yukata with morning glory pattern, blue ribbon, lying on back, one arm over forehead, full body, solemn, sorrowful expression, simple background, plain pale pastel background, no scenery",
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, standing, shading eyes with one hand, looking toward camera, upper body, remorseful, teary eyes, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "05-a": {
+      "file": "images/20270101-anima/05-a.webp",
+      "pose_id": 31,
+      "seed": 856655710,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, seiza, sitting with back toward camera, looking over shoulder, full body, guilty, teary eyes, simple background, plain pale pastel background, no scenery",
       "placeholder": false
     }
   }
