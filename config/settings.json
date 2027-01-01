@@ -7,89 +7,19 @@
   "max_chars_per_step": 30,
   "world": "人類がほとんど滅亡したあとの、小さな村。残っている人はごくわずか。村はいつか海に沈むのかもしれないし、沈まないのかもしれない。それは誰にも全く分からない",
   "step_roles": [
-
-{
-  "step_roles": {
-    "maid_master": [
-      {
-        "step": 1,
-        "role": "greeting",
-        "description": "メイドがご主人に挨拶する",
-        "dialogue": "なんのご用でしょうか？ご主人様。",
-        "expression": "硬めの通常表情"
-      },
-      {
-        "step": 2,
-        "role": "request",
-        "description": "ご主人が要求を1つ提示する",
-        "expression": "硬めの通常表情"
-      },
-      {
-        "step": 3,
-        "role": "refusal",
-        "description": "恥ずかしさを理由に要求を拒否する",
-        "expression": "困惑と恥ずかしさ"
-      },
-      {
-        "step": 4,
-        "role": "repeat_request",
-        "description": "ご主人が同じ要求を再提示する",
-        "expression": "困惑した表情"
-      },
-      {
-        "step": 5,
-        "role": "reluctant_acceptance",
-        "description": "不承不承ながら要求を承諾する",
-        "expression": "恥ずかしさを残した表情"
-      },
-      {
-        "step": 6,
-        "role": "closeup",
-        "description": "要求対象を接写する",
-        "expression": "対象の形状と構図を最優先"
-      }
-    ],
-    "mistress_butler": [
-      {
-        "step": 1,
-        "role": "greeting",
-        "description": "女主人が執事に挨拶する",
-        "dialogue": "なんのご用でしょうか？執事。",
-        "expression": "硬めの通常表情"
-      },
-      {
-        "step": 2,
-        "role": "request",
-        "description": "女主人が要求を1つ提示する",
-        "expression": "硬めの通常表情"
-      },
-      {
-        "step": 3,
-        "role": "refusal",
-        "description": "執事が恥ずかしさを理由に拒否する",
-        "expression": "困惑と恥ずかしさ"
-      },
-      {
-        "step": 4,
-        "role": "repeat_request",
-        "description": "女主人が同じ要求を再提示する",
-        "expression": "硬めの表情"
-      },
-      {
-        "step": 5,
-        "role": "acceptance",
-        "description": "執事が要求を承諾する",
-        "expression": "女主人は満足した表情"
-      },
-      {
-        "step": 6,
-        "role": "butler_closeup",
-        "description": "男性執事の要求対象を接写する",
-        "expression": "男性の全体像を表示しない"
-      }
-    ]
-  }
-}
+    "硬めの通常表情で挨拶する",
+    "相手の要求を1つ提示する",
+    "恥ずかしさを理由に要求を拒否する",
+    "相手が同じ要求を再提示する",
+    "困惑しながら不承不承で承諾する",
+    "要求対象を接写する"
+  ],
+  "phases": [
+    {"name": "驚き", "steps": [1, 2]},
+    {"name": "暴走", "steps": [3, 4]},
+    {"name": "後悔", "steps": [5]},
+    {"name": "謝罪", "steps": [6]}
+  ],
   "images_per_run": 10,
   "takes": [
     "a",
