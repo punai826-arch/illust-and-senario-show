@@ -1,40 +1,30 @@
-"""まだ声の付いていない場面を、Irodori-TTS v5で読み上げる。
-
-1. 題材ごとの気質に合う女性の声を、言葉の指定から1つ作る（data/voices/<作品>.mp3）。
-   男性のような低い声ができることがあるので、高さを測り、範囲（pitch_hz）の外なら作り直す。
-2. その声を手本に渡し、全場面を同じ人の声で読む。話し方は場面ごとの気持ちに合わせる（config/voices.json）。
-3. 抑揚を測り、声が揺れすぎたり文末が下がりすぎたりした場面は読み直す（scripts/prosody.py）。
-   読み直しても外れる場面が多い作品は、手本の声が合っていないので、手本から作り直す。
-4. 読み上げを文字に起こし、台詞と読みが違えば別の乱数で読み直す。いちばん近いものを使う。
-
-記録はシナリオとは別の data/voices/<作品>.json に置く（イラスト生成と同時に動いても衝突しないように）。
-台詞を書き直した場面は、次の実行で読み直す。
-"""
+"""未生成または変更された台詞をK2-3481で読み上げ、読み違いを確認する。"""
 import argparse
 import difflib
 import json
 import pathlib
 import re
-import tempfile
 import time
+from pathlib import PurePosixPath
 
 import librosa
 import numpy as np
 import pyopenjtalk
 import soundfile
 from faster_whisper import WhisperModel
-from irodori_tts.inference_runtime import InferenceRuntime, RuntimeKey, SamplingRequest, download_hf_checkpoint
+from huggingface_hub import HfApi, hf_hub_download
+from style_bert_vits2.constants import Languages
+from style_bert_vits2.nlp import bert_models
+from style_bert_vits2.tts_model import TTSModel
 
 from lines import bare, chosen
-from prosody import measure, sample_excess, scene_excess, work_excess
+from prosody import measure
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config/settings.json").read_text("utf-8"))
 VOICES = json.loads((ROOT / "config/voices.json").read_text("utf-8"))
-MODEL = "Aratako/Irodori-TTS-v5-Small"
+MODEL = VOICES["model"]["repo"]
 LOUDNESS = 0.09  # 場面ごとの音量の差を、この大きさへ半分だけ寄せる（強弱は残す）
-
-SLIGHT = .05  # 範囲からの外れがこれ以下なら、声が合わない場面としては数えない
 
 
 def reading(text):
@@ -45,7 +35,39 @@ class Speaker:
     deadline = float("inf")  # これを過ぎたら作り直しをやめ、手元のいちばん良いものを使う
 
     def __init__(self):
-        self.tts = InferenceRuntime.from_key(RuntimeKey(checkpoint=download_hf_checkpoint(MODEL), model_device="cpu"))
+        model = VOICES["model"]
+        bert_models.load_model(
+            Languages.JP, model["bert_model"], device_map="cpu"
+        )
+        bert_models.load_tokenizer(Languages.JP, model["bert_model"])
+        revision = model.get("revision", "main")
+        repo_files = HfApi().list_repo_files(MODEL, revision=revision)
+        weight_files = [
+            f for f in repo_files if PurePosixPath(f).name == model["file"]
+        ]
+        if len(weight_files) != 1:
+            raise ValueError(
+                f"{MODEL} must contain exactly one {model['file']}; found {weight_files}"
+            )
+        model_dir = PurePosixPath(weight_files[0]).parent
+
+        def asset(name):
+            repo_path = str(model_dir / name) if str(model_dir) != "." else name
+            if repo_path not in repo_files:
+                raise FileNotFoundError(f"{MODEL} is missing {repo_path}")
+            return pathlib.Path(
+                hf_hub_download(MODEL, repo_path, revision=revision)
+            )
+
+        self.tts = TTSModel(
+            model_path=pathlib.Path(
+                hf_hub_download(MODEL, weight_files[0], revision=revision)
+            ),
+            config_path=asset("config.json"),
+            style_vec_path=asset("style_vectors.npy"),
+            device="cpu",
+        )
+        self.tts.load()
         self.ears = WhisperModel("small", device="cpu", compute_type="int8")
 
     def misread(self, audio, rate, text):
@@ -53,25 +75,35 @@ class Speaker:
         heard = "".join(s.text for s in self.ears.transcribe(librosa.resample(audio, orig_sr=rate, target_sr=16000), language="ja")[0])
         return 1 - difflib.SequenceMatcher(None, reading(text), reading(heard), autojunk=False).ratio(), heard
 
-    def say(self, spoken, plain, seed, tries, sample=False, **voice):
-        """何度か読ませ、いちばん良いものを返す。手本（sample）では声の高さも見る。"""
+    def say(self, text, seed, tries, **emotion):
+        """指定された感情の話速と抑揚で読み、読み違いが最も少ないものを返す。"""
+        import torch
+
         best = None
         for n in range(tries):
             if n and time.time() > self.deadline:
                 break
-            out = self.tts.synthesize(SamplingRequest(text=spoken, seed=seed + n, num_steps=VOICES["steps"], **voice))
-            audio, _ = librosa.effects.trim(out.audio.squeeze().numpy(), top_db=45)
-            gap, heard = self.misread(audio, out.sample_rate, plain)
-            tone = measure(audio, out.sample_rate)
-            low, high = VOICES["pitch_hz"]
-            wrong_hz = max(0, low - tone["hz"], tone["hz"] - high) if sample else 0
-            off = wrong_hz + (sample_excess if sample else scene_excess)(tone)
-            print(f"  試し{n + 1}: {tone}、外れ {off}、読み違い {gap:.3f}", flush=True)
-            misread = max(0, gap - VOICES["max_misread"])
-            if best is None or (off + misread * 5, gap) < best["rank"]:
-                best = {"rank": (off + misread * 5, gap), "off": off, "wrong_hz": wrong_hz, "tone": tone, "audio": audio, "rate": out.sample_rate,
+            torch.manual_seed(seed + n)
+            rate, pcm = self.tts.infer(
+                text=text,
+                language=Languages.JP,
+                style=VOICES["model"]["style"],
+                style_weight=VOICES["model"]["style_weight"],
+                line_split=True,
+                split_interval=VOICES["split_interval"],
+                **emotion,
+            )
+            pcm = np.asarray(pcm)
+            audio = pcm.astype(np.float32) / 32768 if np.issubdtype(pcm.dtype, np.integer) else pcm.astype(np.float32)
+            audio, _ = librosa.effects.trim(audio, top_db=45)
+            plain = text.replace("\n", "")
+            gap, heard = self.misread(audio, rate, plain)
+            tone = measure(audio, rate)
+            print(f"  試し{n + 1}: {tone}、読み違い {gap:.3f}", flush=True)
+            if best is None or gap < best["rank"]:
+                best = {"rank": gap, "tone": tone, "audio": audio, "rate": rate,
                         "seed": seed + n, "misread": round(gap, 3), "heard": heard}
-            if not off and not misread:
+            if gap <= VOICES["max_misread"]:
                 break
         return best
 
@@ -94,33 +126,27 @@ def person_of(sc):
 
 
 def work(sc, record):
-    """声の足りない場面の番号。人物の性別が変わった作品は、手本の声から全部作り直す。女性の声だけを用意しているので、男性の作品は読まない。"""
+    """新しいモデル、変更された台詞、または不足した音声がある場面を返す。"""
     if person_of(sc) != "1girl":
         return []
-    done = record.get("steps", {}) if record.get("person") == person_of(sc) else {}
+    done = record.get("steps", {}) if (
+        record.get("model") == MODEL and record.get("person") == person_of(sc)
+    ) else {}
     return [i for i, two in enumerate(lines_of(sc), 1) if two
             and (done.get(f"{i:02d}", {}).get("text") != "".join(two)
                  or not (ROOT / "site" / done[f"{i:02d}"]["file"]).exists())]
 
 
-def make_sample(speaker, sc, seed):
-    person = sc["character"]
-    caption = VOICES["voice"][sc["theme"]["id"]]
-    text = VOICES["sample"]["text"].format(pronoun=person["pronoun"])
-    take = speaker.say(text, re.sub(r"\[.*?\]", "", text), seed, VOICES["sample_tries"], sample=True,
-                       voice_caption=caption, style_caption=VOICES["sample"]["style"])
-    if take["wrong_hz"]:
-        raise ValueError(f"{sc['id']}: 女性の高さの声ができなかった（{take['tone']['hz']}Hz）。config/voices.json の言葉を見直す")
-    return take, {"model": MODEL, "person": person_of(sc), "voice": caption, "sample_seed": take["seed"], "hz": take["tone"]["hz"]}
-
-
-def read_scene(speaker, sc, sample, i):
-    two, how, start = lines_of(sc)[i - 1], VOICES["delivery"][str(len(sc["steps"]))][i - 1], time.time()
-    # 文の切れ目で息をつがせる。「。」がないと2文がつながって読まれる
-    spoken = how["tag"] + "[pause]".join(t if t[-1] in "？?！!。…" else t + "。" for t in two)
-    take = speaker.say(spoken, "".join(two), sc["character"]["image_seed"] + i * 100, VOICES["tries"],
-                       ref_wav=str(sample), style_caption=how["style"].format(**sc["theme"]))
-    print(f"{sc['id']} {i:02d}: 外れ {take['off']}、読み違い {take['misread']}「{take['heard']}」（{time.time() - start:.0f}秒で作成）", flush=True)
+def read_scene(speaker, sc, i):
+    two, start = lines_of(sc)[i - 1], time.time()
+    spoken = "\n".join(
+        t if t[-1] in "？?！!。…" else t + "。" for t in two
+    )
+    emotion = VOICES["emotions"][sc["steps"][i - 1]["phase"]]
+    take = speaker.say(
+        spoken, sc["character"]["image_seed"] + i * 100, VOICES["tries"], **emotion
+    )
+    print(f"{sc['id']} {i:02d}: 読み違い {take['misread']}「{take['heard']}」（{time.time() - start:.0f}秒で作成）", flush=True)
     return take
 
 
@@ -130,44 +156,21 @@ def store(sc, record, record_path, i, take):
     record["steps"][f"{i:02d}"] = {"file": file, "text": "".join(lines_of(sc)[i - 1]), "seconds": round(len(take["audio"]) / take["rate"], 2),
                                    "seed": take["seed"], "misread": take["misread"], **take["tone"]}
     record["steps"] = dict(sorted(record["steps"].items()))
+    record_path.parent.mkdir(parents=True, exist_ok=True)
     record_path.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", "utf-8")
 
 
 def read_aloud(speaker, sc, record, record_path, todo):
-    sample = ROOT / f"data/voices/{sc['id']}.mp3"
-    if sample.exists() and record.get("person") == person_of(sc):  # 声が決まっている作品の、足りない場面だけを読む
-        for i in todo:
-            store(sc, record, record_path, i, read_scene(speaker, sc, sample, i))
-        return
-    # 新しい作品は、手本の声を変えながら、抑揚が範囲に収まる声を探す。収まらなければ、いちばん近いものを使う
-    best, seed = None, sc["character"]["image_seed"]
-    allowed = int(len(sc["steps"]) * VOICES["max_off_share"])  # 外れてもよい場面の数。6場面なら1、10場面なら2
-    for n in range(VOICES["voices"]):
-        if n and time.time() > speaker.deadline:
-            break
-        voice, info = make_sample(speaker, sc, seed)
-        seed, takes = voice["seed"] + 1, {}
-        with tempfile.TemporaryDirectory() as d:
-            trial = pathlib.Path(d) / "sample.mp3"
-            save(trial, voice)
-            for i in todo:
-                takes[i] = read_scene(speaker, sc, trial, i)
-                if sum(t["off"] > SLIGHT for t in takes.values()) > allowed:
-                    break  # この手本は合わない
-        whole = len(takes) == len(todo)
-        off = work_excess([t["tone"] for t in takes.values()])
-        good = whole and not off and sum(t["off"] > SLIGHT for t in takes.values()) <= allowed
-        print(f"{sc['id']}: 手本{n + 1}は{'採用' if good else '不採用'}（作品全体の外れ {off}、{len(takes)}場面まで）", flush=True)
-        if best is None or (not whole, off) < best[0]:
-            best = ((not whole, off), voice, info, takes)
-        if good:
-            break
-    _, voice, info, takes = best
-    save(sample, voice)
-    record.clear()
-    record.update(info, steps={})
+    if record.get("model") != MODEL or record.get("person") != person_of(sc):
+        record.clear()
+        record.update(
+            model=MODEL,
+            person=person_of(sc),
+            voice=VOICES["model"]["style"],
+            steps={},
+        )
     for i in todo:
-        store(sc, record, record_path, i, takes.get(i) or read_scene(speaker, sc, sample, i))
+        store(sc, record, record_path, i, read_scene(speaker, sc, i))
 
 
 def main():

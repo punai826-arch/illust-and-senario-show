@@ -1,2 +1,6 @@
 faster-whisper==1.2.1
 pyopenjtalk-plus==0.4.1.post11
+librosa
+soundfile
+huggingface_hub
+style-bert-vits2==2.7.0

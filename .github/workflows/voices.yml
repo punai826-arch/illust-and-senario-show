@@ -12,7 +12,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 170
     env:
-      IRODORI_REV: ee0d11b343646317a147f5ffc7afc01452ed309b # 試作で使ったIrodori-TTSの版
       HF_HOME: ${{ github.workspace }}/../hf
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -20,18 +19,11 @@ jobs:
           ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || github.event.repository.default_branch }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.12"
-      - name: Irodori-TTSと、読みを確かめる道具を入れる
-        run: |
-          git init -q ../irodori
-          git -C ../irodori fetch -q --depth 1 https://github.com/Aratako/Irodori-TTS "$IRODORI_REV"
-          git -C ../irodori checkout -q FETCH_HEAD
-          pip install -q uv==0.11.32
-          uv sync --project ../irodori --extra cpu --frozen
-          uv pip install --python ../irodori/.venv/bin/python -r requirements-voices.txt
-      # モデル（約5GB）は毎回取る。Actionsのキャッシュは合計10GBまでで、入れると絵のモデルが追い出されるため
-      - run: ../irodori/.venv/bin/python scripts/generate_voices.py
-        env:
-          PYTHONPATH: ${{ github.workspace }}/../irodori
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-voices.txt
+      - run: pip install -q torch==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q -r requirements-voices.txt
+      - run: python scripts/generate_voices.py
       - if: always() # 途中で止まっても、できた分は保存する
         run: sh scripts/push.sh "読み上げを追加"
