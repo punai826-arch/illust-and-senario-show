@@ -1,10 +1,54 @@
-[
-  {"id": "ido", "feeling": "言えずにいることがあって、ずっと後ろめたい", "outburst": "自分を責める言葉が止まらなくなる", "ending": "勘違いだと分かっても、自分を許せないままでいる", "scene": "村の共同井戸。つるべの縄が乾き、釣瓶の底に白い塩が残る", "item_tags": "holding a small tin bucket"},
-  {"id": "bus", "feeling": "待っていれば報われると思いたいのに、期待するのに疲れた", "outburst": "待たされた恨みがあふれて、相手をせかす", "ending": "もう何も期待できなくなっている", "scene": "田んぼの中のバス停。時刻表は日に焼け、稲だけが伸びている", "item_tags": "holding an old bus ticket"},
-  {"id": "kairanban", "feeling": "自分だけ遅れている気がして、ずっと焦っている", "outburst": "焦りが抑えられず、早く答えてと詰め寄る", "ending": "急いだせいで、もう元の仲には戻れないと感じている", "scene": "空き家の並ぶ坂道。どの家の郵便受けにも、蝉の抜け殻がある", "item_tags": "holding a clipboard"},
-  {"id": "kome", "feeling": "ひとりがさみしくて、置いていかれるのが怖い", "outburst": "行かないでとすがりつく", "ending": "さみしさは消えず、そばにいる資格もないと感じている", "scene": "農協の倉庫。米袋の数より、棚の空きのほうが多い", "item_tags": "holding a small cloth rice bag"},
-  {"id": "yakuba", "feeling": "自分に自信がなくて、間違っていないか不安でたまらない", "outburst": "認めてほしくて、答えを無理に求める", "ending": "自分のことをもう信じられなくなっている", "scene": "職員のいない村役場。壁の潮位表に、赤鉛筆の線が途中まで引かれている", "item_tags": "holding a red pencil and a notebook"},
-  {"id": "denwa", "feeling": "返事がないと不安で、ずっと心細い", "outburst": "怖さのあまり、なぜ黙るのかと問い詰める", "ending": "怖さは消えず、もう信じてもらえないと感じている", "scene": "公民館の黒電話の前。扇風機が首を振り、受話器だけが重い", "item_tags": "holding an old telephone receiver"},
-  {"id": "hatake", "feeling": "本当は頼りたいのに、意地を張って素直になれない", "outburst": "意地が怒りに変わり、突き放してしまう", "ending": "やっと素直になれたのに、もう遅いと感じている", "scene": "海の見える段々畑。いちばん下の一枚が、濡れているようにも見える", "item_tags": "holding a straw hat"},
-  {"id": "gakko", "feeling": "失望されるのが怖くて、だめな自分を隠してきた", "outburst": "恥ずかしさから、見ないでと相手を拒む", "ending": "隠しきれなかった自分を、もう好きになれないと感じている", "scene": "子どものいない分校。朝顔の鉢だけが、昇降口に並んでいる", "item_tags": "holding a small key ring"}
-]
+
+{
+  "themes": {
+    "body_parts": [
+      "おでこ",
+      "鼻",
+      "耳",
+      "唇",
+      "口の中",
+      "首の正面",
+      "首の横",
+      "腕",
+      "手",
+      "腋",
+      "鎖骨",
+      "胸",
+      "お腹",
+      "背中",
+      "へそ",
+      "腰",
+      "太もも",
+      "ふくらはぎ",
+      "足",
+      "ひざ",
+      "ひざの裏"
+    ],
+    "clothing": [
+      "カチューシャ",
+      "メイド服",
+      "スカート",
+      "手袋",
+      "靴下",
+      "靴",
+      "眼鏡"
+    ],
+    "actions": [
+      "手を上げる",
+      "しゃがむ",
+      "四つん這いになる",
+      "頭を下げる",
+      "正座",
+      "座る",
+      "背中を見せて座る",
+      "背中を見せて正座する",
+      "寝転がる",
+      "うつぶせになる"
+    ]
+  },
+  "generation": {
+    "selection_mode": "random",
+    "items_per_scenario": 1,
+    "keep_same_request_for_all_steps": true
+  }
+}
