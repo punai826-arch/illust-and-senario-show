@@ -15,6 +15,10 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config/settings.json").read_text("utf-8"))
+CLOSEUPS = json.loads((ROOT / "config/closeups.json").read_text("utf-8"))
+REFUSE_STEP, ACCEPT_STEP = CFG["refuse_step"], CFG["accept_step"]
+REFUSE = re.compile(r"でき(ません|ない)|(?<!機)嫌|いや|だめ|駄目|無理|断り|断る|やめて|したくな|困ります|お許し|遠慮")
+ACCEPT = re.compile(r"[分わ]かりました|承知|かしこまりました|受け入れます|お受けします|従います|お見せします|引き受け")
 OFF_SEASON = re.compile(r"桜|紅葉|落ち葉|雪|こたつ|木枯らし|枯れ葉|春|秋|冬")
 FACE = re.compile(r"顔色|顔し|顔つき|目つき|にらま")
 LITERARY = re.compile(r"沈黙|静寂|虚ろ|溶け|響[くいき]|儚|彼方|蝉時雨|陽炎|宿命|永遠")
@@ -53,6 +57,20 @@ def split_sentences(text, pronoun="わたし"):
             s = re.sub(r"(?<=[はがをにでも])、", "", s)
         out.append(s)
     return out
+
+
+def validate_order(sentences, step):
+    """拒否のあとに必ず受諾が来るようにする。受諾の場面より前では受け入れず、受諾の場面では断らない。"""
+    text, errors = "".join(sentences), []
+    if step == REFUSE_STEP and not REFUSE.search(text):
+        errors.append("拒否の言葉がない")
+    if step < ACCEPT_STEP and ACCEPT.search(text):
+        errors.append("早すぎる受諾")
+    if step == ACCEPT_STEP and not ACCEPT.search(text):
+        errors.append("受諾の言葉がない")
+    if step == ACCEPT_STEP and REFUSE.search(text):
+        errors.append("受諾の場面での拒否")
+    return errors
 
 
 def validate_step(sentences, previous, step):
@@ -116,6 +134,9 @@ def generate(url, theme, name, pronoun, seed, max_tries=10):
             steps.append({"step": i, "phase": phase, "sentences": []})
             continue
         request = f"テーマは「{theme['item']}」。" if i in (2, 4) else ""
+        ordered = theme["item"] in CLOSEUPS
+        if ordered and str(i) in CFG["order_notes"]:
+            request += CFG["order_notes"][str(i)] + "。"
         ask = {"role": "user", "content": f"ステップ{i}/{CFG['steps']}。{role.format(**theme)}。{request}"}
         for attempt in range(max_tries):
             note = f"\n前回の案は「{'・'.join(errors)}」で不採用。違反した条件を直し、条件を守った別の台詞2文だけを出す。" if attempt else ""
@@ -123,6 +144,8 @@ def generate(url, theme, name, pronoun, seed, max_tries=10):
             text = chat(url, messages + [retry], seed + i * 100 + attempt, GRAMMAR)
             sentences = split_sentences(text, pronoun)
             errors = validate_step(sentences, previous, i)
+            if ordered:
+                errors += validate_order(sentences, i)
             if not errors:
                 break
             retries += 1
