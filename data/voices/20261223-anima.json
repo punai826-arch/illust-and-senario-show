@@ -1,6 +1,7 @@
 {
   "model": "Aratako/Irodori-TTS-v5-Small",
   "person": "1girl",
+  "image_seed": 728552788,
   "voice": "若い大人の女性の声。女性らしい中くらいの高さで、柔らかく控えめな響き。かすかに息が混じる。",
   "sample_seed": 728552789,
   "hz": 197,

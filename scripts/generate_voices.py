@@ -1,6 +1,7 @@
 """まだ声の付いていない場面を、Irodori-TTS v5で読み上げる。
 
-1. 題材ごとの気質に合う女性の声を、言葉の指定から1つ作る（data/voices/<作品>.mp3）。
+1. 女性の声を、言葉の指定から1つ作る（data/voices/<作品>.mp3）。気質の決まった題材はそれに合わせ、
+   ほかの題材は、揺れの少ない声（default_voices）から人物ごとに選ぶ。
    男性のような低い声ができることがあるので、高さを測り、範囲（pitch_hz）の外なら作り直す。
 2. その声を手本に渡し、全場面を同じ人の声で読む。話し方は場面ごとの気持ちに合わせる（config/voices.json）。
 3. 抑揚を測り、声が揺れすぎたり文末が下がりすぎたりした場面は読み直す（scripts/prosody.py）。
@@ -15,6 +16,7 @@ import difflib
 import json
 import pathlib
 import re
+import shutil
 import tempfile
 import time
 
@@ -93,24 +95,33 @@ def person_of(sc):
     return sc["character"]["appearance_tags"].split(",")[0]
 
 
+def same_person(sc, record):
+    return record.get("person") == person_of(sc) and record.get("image_seed") == sc["character"]["image_seed"]
+
+
+def caption_of(sc):
+    names = VOICES["default_voices"]
+    return VOICES["voice"].get(sc["theme"]["id"]) or VOICES["voice"][names[sc["character"]["image_seed"] % len(names)]]
+
+
 def work(sc, record):
-    """声の足りない場面の番号。人物の性別が変わった作品は、手本の声から全部作り直す。女性の声だけを用意しているので、男性の作品は読まない。"""
+    """声の足りない場面の番号。人物が変わった作品は、手本の声から全部作り直す。女性の声だけを用意しているので、男性の作品は読まない。"""
     if person_of(sc) != "1girl":
         return []
-    done = record.get("steps", {}) if record.get("person") == person_of(sc) else {}
+    done = record.get("steps", {}) if same_person(sc, record) else {}
     return [i for i, two in enumerate(lines_of(sc), 1)
             if done.get(f"{i:02d}", {}).get("text") != "".join(two) or not (ROOT / "site" / done[f"{i:02d}"]["file"]).exists()]
 
 
 def make_sample(speaker, sc, seed):
     person = sc["character"]
-    caption = VOICES["voice"][sc["theme"]["id"]]
+    caption = caption_of(sc)
     text = VOICES["sample"]["text"].format(pronoun=person["pronoun"])
     take = speaker.say(text, re.sub(r"\[.*?\]", "", text), seed, VOICES["sample_tries"], sample=True,
                        voice_caption=caption, style_caption=VOICES["sample"]["style"])
     if take["wrong_hz"]:
         raise ValueError(f"{sc['id']}: 女性の高さの声ができなかった（{take['tone']['hz']}Hz）。config/voices.json の言葉を見直す")
-    return take, {"model": MODEL, "person": person_of(sc), "voice": caption, "sample_seed": take["seed"], "hz": take["tone"]["hz"]}
+    return take, {"model": MODEL, "person": person_of(sc), "image_seed": person["image_seed"], "voice": caption, "sample_seed": take["seed"], "hz": take["tone"]["hz"]}
 
 
 def read_scene(speaker, sc, sample, i):
@@ -134,7 +145,7 @@ def store(sc, record, record_path, i, take):
 
 def read_aloud(speaker, sc, record, record_path, todo):
     sample = ROOT / f"data/voices/{sc['id']}.mp3"
-    if sample.exists() and record.get("person") == person_of(sc):  # 声が決まっている作品の、足りない場面だけを読む
+    if sample.exists() and same_person(sc, record):  # 声が決まっている作品の、足りない場面だけを読む
         for i in todo:
             store(sc, record, record_path, i, read_scene(speaker, sc, sample, i))
         return
@@ -162,6 +173,7 @@ def read_aloud(speaker, sc, record, record_path, todo):
         if good:
             break
     _, voice, info, takes = best
+    shutil.rmtree(ROOT / f"site/voices/{sc['id']}", ignore_errors=True)  # 前の人物の声を残さない
     save(sample, voice)
     record.clear()
     record.update(info, steps={})
@@ -192,8 +204,8 @@ def main():
         speaker.deadline = time.time() + VOICES["minutes_per_work"] * 60
         try:
             read_aloud(speaker, sc, record, record_path, todo)
-        except ValueError as e:  # この作品だけあきらめて、ほかの作品は続ける
-            print(e, flush=True)
+        except (ValueError, KeyError) as e:  # この作品だけあきらめて、ほかの作品は続ける
+            print(f"{sc['id']}: {e!r}", flush=True)
             failed = True
     if failed:
         raise SystemExit(1)

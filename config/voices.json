@@ -22,18 +22,19 @@
     "hatake": "若い大人の女性の声。女性らしい中くらいの高さで、芯のある張った響きで、なめらかでクリアな質感。",
     "gakko": "若い大人の女性の声。女性らしい中くらいの高さで、静かで丸みのある響き。柔らかくなめらかな質感。"
   },
+  "default_voices": ["ido", "kome", "denwa"],
   "sample": {
     "text": "[conversational, hesitant]あの、少しだけ、話してもいいですか。[pause]ずっと考えていたことがあって、うまく言えるか分からないんですけど。[soft inhale]でも、{pronoun}の声がちゃんと届いているなら、それだけでいいんです。[pause]ゆっくりで大丈夫なので、聞いていてください。",
     "style": "目の前の相手に話しかける、自然な会話。少し緊張していて、飾らない話し方。"
   },
   "delivery": {
     "6": [
-      {"tag": "[hesitant, nervous]", "style": "返事がなくて落ち着かない。隠していた気持ちを、ぽつりとこぼす。「{feeling}」という気持ち。"},
-      {"tag": "[anxious, trembling]", "style": "嫌われたと思い込んで怖くなっている。声が少し震える。"},
-      {"tag": "[desperate, breathless]", "style": "気持ちが抑えられず、余裕がなく、息が荒い。{outburst}。"},
-      {"tag": "[angry, desperate]", "style": "感情がいちばん高ぶっている。声を強く出して、本音をぶつける。"},
-      {"tag": "[soft gasp][regretful, trembling]", "style": "思い込みだったと気づいて、はっとする。ひどいことを言ったと悔やみ、沈んだ声になる。"},
-      {"tag": "[apologetic, tearful]", "style": "涙をこらえながら、静かに、まっすぐ謝る。{ending}。"}
+      {"tag": "[polite, composed]", "style": "少しかしこまった、ていねいな挨拶。落ち着いた自然な会話の声。"},
+      {"tag": "[calm, serious]", "style": "頼みごとを、落ち着いてはっきり伝える。"},
+      {"tag": "[flustered, hesitant]", "style": "恥ずかしくて、とまどいながら断る。声が少し小さくなる。"},
+      {"tag": "[serious, firm]", "style": "同じ頼みごとを、もう一度まじめに繰り返す。"},
+      {"tag": "[reluctant, hesitant]", "style": "困りながら、しぶしぶ引き受ける。ためらいの残る話し方。"},
+      {"tag": "[apologetic, regretful]", "style": "申し訳なさそうに、静かに、まっすぐ謝る。"}
     ],
     "10": [
       {"tag": "[hesitant, nervous]", "style": "返事がなくて落ち着かない。様子をうかがう、自然な会話の声。"},

@@ -3,6 +3,9 @@ on:
   workflow_run: # 新しいシナリオが書けたら、その声を作る。前に失敗した分も一緒に作り直す
     workflows: [シナリオ生成]
     types: [completed]
+  push: # 人が直したシナリオが入ったときも作る
+    branches: [main]
+    paths: ["data/scenarios/**"]
   workflow_dispatch:
 permissions:
   contents: write
