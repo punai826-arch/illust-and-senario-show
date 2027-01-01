@@ -1,0 +1,69 @@
+{
+  "id": "20270102-dreamshaper",
+  "title": "恥ずかしいけれど従う",
+  "created": "2027-01-02T08:33:29+09:00",
+  "seed": 544765620,
+  "season": "真夏",
+  "theme": {
+    "id": "body_parts:腰",
+    "category": "body_parts",
+    "item": "腰"
+  },
+  "character": {
+    "name": "凪沙",
+    "pronoun": "わたし",
+    "role": "maid",
+    "appearance_tags": "1girl, solo, adult woman, black hair, short bob cut, grey eyes, black maid dress, white apron, white frilled headband, thin red wristband",
+    "image_seed": 1071400054
+  },
+  "image_model": "dreamshaper",
+  "text_model": "gemma-4-12B-it-qat-Q4",
+  "steps": [
+    {
+      "step": 1,
+      "phase": "平坦",
+      "sentences": [
+        "「おはようございます」",
+        "「今日もお世話になります」"
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "戸惑い",
+      "sentences": [
+        "「え、腰を……？」",
+        "「何を求めていらっしゃるの」"
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "恥じらい",
+      "sentences": [
+        "「そんなことはできません」",
+        "「お断りします」"
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "不服",
+      "sentences": [
+        "「何度も言わないで」",
+        "「まだ腰は触らせません」"
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "不服",
+      "sentences": [
+        "「……承知しました」",
+        "「どうぞ、お好きなように」"
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "恥じらい",
+      "sentences": []
+    }
+  ],
+  "images": {}
+}
