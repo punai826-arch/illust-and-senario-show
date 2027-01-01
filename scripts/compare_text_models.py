@@ -10,7 +10,12 @@ import urllib.request
 
 import generate_scenario as g
 
-THEMES = {t["id"]: t for t in json.loads((g.ROOT / "config/themes.json").read_text("utf-8"))}
+_theme_config = json.loads((g.ROOT / "config/themes.json").read_text("utf-8"))
+THEMES = {
+    f"{category}:{item}": {"id": f"{category}:{item}", "category": category, "item": item}
+    for category, items in _theme_config["themes"].items()
+    for item in items
+}
 
 
 def novel(url, theme, name, pronoun, seed):

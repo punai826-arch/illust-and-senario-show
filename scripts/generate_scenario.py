@@ -192,7 +192,8 @@ def generate(url, theme, name, pronoun, seed, max_tries=10):
         grave=APOLOGY - 1, apology=APOLOGY)}]
     steps, previous, retries = [], [], 0
     for i, role in enumerate(CFG["step_roles"], 1):
-        ask = {"role": "user", "content": f"{i}/{CFG['steps']}。{role.format(**theme)}。台詞だけを2文。"}
+        request = f"テーマは「{theme['item']}」。" if i in (2, 4) else ""
+        ask = {"role": "user", "content": f"{i}/{CFG['steps']}。{role.format(**theme)}。{request}台詞だけを2文。"}
         for attempt in range(max_tries):
             note = f"（前の案は{'・'.join(errors)}で不採用。1文は8〜13字で）" if attempt else ""
             retry = {"role": "user", "content": ask["content"] + note}
@@ -224,7 +225,13 @@ def main():
     a = ap.parse_args()
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(2**31)
     rng = random.Random(seed)
-    themes = json.loads((ROOT / "config/themes.json").read_text("utf-8"))
+    theme_config = json.loads((ROOT / "config/themes.json").read_text("utf-8"))
+    categories = theme_config["themes"]
+    themes = [
+        {"id": f"{category}:{item}", "category": category, "item": item}
+        for category, items in categories.items()
+        for item in items
+    ]
     # 直近の作品と同じ題材は避け、全部を使い切ってから繰り返す
     recent = sorted((ROOT / "data/scenarios").glob("*.json"))[-(len(themes) - 1):]
     used = {json.loads(p.read_text("utf-8"))["theme"]["id"] for p in recent}
