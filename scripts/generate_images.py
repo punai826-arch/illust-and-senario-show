@@ -324,7 +324,7 @@ def draw_distinct(backend, sc, slot, rng, color, can_retry):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=["anima", "dreamshaper"], required=True)
-    ap.add_argument("--count", type=int, default=CFG["images_per_run"])
+    ap.add_argument("--count", type=lambda s: int(float(s)), default=CFG["images_per_run"])
     ap.add_argument("--placeholder", action="store_true")
     a = ap.parse_args()
     if not a.placeholder:
