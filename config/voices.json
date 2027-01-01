@@ -2,7 +2,7 @@
   "steps": 40,
   "tries": 4,
   "voices": 3,
-  "max_off_scenes": 2,
+  "max_off_share": 0.2,
   "minutes_per_work": 60,
   "max_misread": 0.1,
   "sample_tries": 6,
@@ -26,16 +26,26 @@
     "text": "[conversational, hesitant]あの、少しだけ、話してもいいですか。[pause]ずっと考えていたことがあって、うまく言えるか分からないんですけど。[soft inhale]でも、{pronoun}の声がちゃんと届いているなら、それだけでいいんです。[pause]ゆっくりで大丈夫なので、聞いていてください。",
     "style": "目の前の相手に話しかける、自然な会話。少し緊張していて、飾らない話し方。"
   },
-  "delivery": [
-    {"tag": "[hesitant, nervous]", "style": "返事がなくて落ち着かない。様子をうかがう、自然な会話の声。"},
-    {"tag": "[quiet, anxious]", "style": "隠していた気持ちを、ぽつりとこぼす。「{feeling}」という気持ち。"},
-    {"tag": "[anxious, trembling]", "style": "嫌われたと思い込んで怖くなっている。声が少し震える。"},
-    {"tag": "[desperate, pleading]", "style": "気持ちが抑えられなくなっている。{outburst}。"},
-    {"tag": "[frustrated, breathless]", "style": "余裕がなく、息が荒い。気持ちがどんどん強くなる。{outburst}。"},
-    {"tag": "[angry, desperate]", "style": "感情がいちばん高ぶっている。声を強く出して、本音をぶつける。"},
-    {"tag": "[soft gasp][surprised, quiet realization]", "style": "思い込みだったと気づいて、はっとする。声の勢いが急になくなる。"},
-    {"tag": "[regretful, trembling]", "style": "ひどいことを言ったと悔やんでいる。沈んだ声で、ゆっくり話す。"},
-    {"tag": "[apologetic, sincere]", "style": "まっすぐに、心から謝る。静かで真剣な声。"},
-    {"tag": "[tearful, resigned]", "style": "涙をこらえながら、力なく話す。{ending}。"}
-  ]
+  "delivery": {
+    "6": [
+      {"tag": "[hesitant, nervous]", "style": "返事がなくて落ち着かない。隠していた気持ちを、ぽつりとこぼす。「{feeling}」という気持ち。"},
+      {"tag": "[anxious, trembling]", "style": "嫌われたと思い込んで怖くなっている。声が少し震える。"},
+      {"tag": "[desperate, breathless]", "style": "気持ちが抑えられず、余裕がなく、息が荒い。{outburst}。"},
+      {"tag": "[angry, desperate]", "style": "感情がいちばん高ぶっている。声を強く出して、本音をぶつける。"},
+      {"tag": "[soft gasp][regretful, trembling]", "style": "思い込みだったと気づいて、はっとする。ひどいことを言ったと悔やみ、沈んだ声になる。"},
+      {"tag": "[apologetic, tearful]", "style": "涙をこらえながら、静かに、まっすぐ謝る。{ending}。"}
+    ],
+    "10": [
+      {"tag": "[hesitant, nervous]", "style": "返事がなくて落ち着かない。様子をうかがう、自然な会話の声。"},
+      {"tag": "[quiet, anxious]", "style": "隠していた気持ちを、ぽつりとこぼす。「{feeling}」という気持ち。"},
+      {"tag": "[anxious, trembling]", "style": "嫌われたと思い込んで怖くなっている。声が少し震える。"},
+      {"tag": "[desperate, pleading]", "style": "気持ちが抑えられなくなっている。{outburst}。"},
+      {"tag": "[frustrated, breathless]", "style": "余裕がなく、息が荒い。気持ちがどんどん強くなる。{outburst}。"},
+      {"tag": "[angry, desperate]", "style": "感情がいちばん高ぶっている。声を強く出して、本音をぶつける。"},
+      {"tag": "[soft gasp][surprised, quiet realization]", "style": "思い込みだったと気づいて、はっとする。声の勢いが急になくなる。"},
+      {"tag": "[regretful, trembling]", "style": "ひどいことを言ったと悔やんでいる。沈んだ声で、ゆっくり話す。"},
+      {"tag": "[apologetic, sincere]", "style": "まっすぐに、心から謝る。静かで真剣な声。"},
+      {"tag": "[tearful, resigned]", "style": "涙をこらえながら、力なく話す。{ending}。"}
+    ]
+  }
 }

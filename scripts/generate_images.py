@@ -1,6 +1,6 @@
 """指定モデルの未作成イラストを1回分（settings.json の images_per_run 枚まで）つくり、シナリオJSONに記録する。
 
-順番は「まだ10枚そろっていないシナリオの1枚目テイク(a)」、「似た絵の描き直し」、「別テイク(b)」「表紙」。
+順番は「まだ1枚目がそろっていないシナリオの1枚目テイク(a)」、「似た絵の描き直し」、「別テイク(b)」「表紙」。
 日付でなく不足分を見て決めるので、実行が抜けた日があっても次の回で続きから進む。
 """
 import argparse
@@ -27,9 +27,11 @@ FIRST = "01-a"  # 作品の1枚目
 MODELS = pathlib.Path(os.environ.get("MODELS_DIR", ROOT / "models"))
 
 
-def slots():
-    first = [f"{i:02d}-a" for i in range(1, CFG["steps"] + 1)]
-    second = [f"{i:02d}-b" for i in range(1, CFG["steps"] + 1)]
+def slots(sc):
+    """作品の場面数（6場面。以前の作品は10場面）に合わせた、絵の置き場所。"""
+    n = len(sc["steps"])
+    first = [f"{i:02d}-a" for i in range(1, n + 1)]
+    second = [f"{i:02d}-b" for i in range(1, n + 1)]
     return first, second + ["cover"]
 
 
@@ -42,7 +44,7 @@ def next_jobs(model, count, placeholder=False):
         done = sc["images"]
         for group in range(2):
             # 仮の絵は未作成とみなし、本番の生成で置き換える
-            missing[group].extend((p, s) for s in slots()[group]
+            missing[group].extend((p, s) for s in slots(sc)[group]
                                   if s not in done or (done[s]["placeholder"] and not placeholder))
         if not placeholder:
             redraw += [(p, s) for s in similar_slots(sc)]
@@ -52,7 +54,7 @@ def next_jobs(model, count, placeholder=False):
 def similar_slots(sc):
     """前の場面の絵とポーズや構図が重なる絵と、使わないことにしたポーズの絵。描き直しは1枚につき1回だけ。"""
     m, kept, poses, out = IMG["models"][sc["image_model"]], [], set(), []
-    first, second = slots()
+    first, second = slots(sc)
     for slot in first + second:
         v = sc["images"].get(slot)
         if not v or v["placeholder"]:
@@ -89,7 +91,7 @@ def change_people(model):
 
 
 def change_outfits(model):
-    """描けない服の人物は、服を替えて最初から描き直す。公開中の作品は、10枚そろうまで公開から外れる。"""
+    """描けない服の人物は、服を替えて最初から描き直す。公開中の作品は、全場面の絵がそろうまで公開から外れる。"""
     avoid = IMG["models"][model].get("avoid_outfits", [])
     for p in sorted((ROOT / "data/scenarios").glob("*.json")):
         sc = json.loads(p.read_text("utf-8"))
