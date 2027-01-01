@@ -1,0 +1,71 @@
+{
+  "id": "20270101-anima",
+  "title": "どうしてもしたくない",
+  "created": "2027-01-01T10:06:54+09:00",
+  "seed": 870004011,
+  "season": "真夏",
+  "theme": {
+    "id": "actions:背中を見せて正座する",
+    "category": "actions",
+    "item": "背中を見せて正座する"
+  },
+  "character": {
+    "name": "千夏",
+    "pronoun": "わたし",
+    "appearance_tags": "1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, navy yukata with morning glory pattern, blue ribbon",
+    "image_seed": 856655710
+  },
+  "image_model": "anima",
+  "text_model": "gemma-4-12B-it-qat-Q4",
+  "steps": [
+    {
+      "step": 1,
+      "phase": "驚き",
+      "sentences": [
+        "「おはようございます」",
+        "「今日もいい天気ですね」"
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "驚き",
+      "sentences": [
+        "「背中を見せて正座してください」",
+        "「そのまま動かないでいて」"
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "暴走",
+      "sentences": [
+        "「恥ずかしくてできません」",
+        "「そんなこと、無理です」"
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "暴走",
+      "sentences": [
+        "「背中を見せて正座して」",
+        "「いいから、やって」"
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "後悔",
+      "sentences": [
+        "「困るけど、やりますね」",
+        "「……わかりました」"
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "謝罪",
+      "sentences": [
+        "「ごめんなさい」",
+        "「あんなに、見せてしまって」"
+      ]
+    }
+  ],
+  "images": {}
+}
