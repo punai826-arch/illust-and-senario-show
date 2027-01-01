@@ -1,0 +1,62 @@
+{
+  "model": "uezo/maid-k2-3481-multilingual",
+  "person": "1girl",
+  "voice": "Neutral",
+  "steps": {
+    "01": {
+      "file": "voices/20270102-dreamshaper/01.mp3",
+      "text": "おはようございます今日もお世話になります",
+      "seconds": 3.2,
+      "seed": 1071400154,
+      "misread": 0.0,
+      "hz": 309,
+      "sway": 13.4,
+      "spread": 1.63,
+      "ending": 0.2
+    },
+    "02": {
+      "file": "voices/20270102-dreamshaper/02.mp3",
+      "text": "え、腰を……？何を求めていらっしゃるの",
+      "seconds": 4.06,
+      "seed": 1071400257,
+      "misread": 0.19,
+      "hz": 282,
+      "sway": 23.2,
+      "spread": 3.35,
+      "ending": -4.88
+    },
+    "03": {
+      "file": "voices/20270102-dreamshaper/03.mp3",
+      "text": "そんなことはできませんお断りします",
+      "seconds": 3.45,
+      "seed": 1071400354,
+      "misread": 0.0,
+      "hz": 304,
+      "sway": 20.6,
+      "spread": 2.4,
+      "ending": -0.08
+    },
+    "04": {
+      "file": "voices/20270102-dreamshaper/04.mp3",
+      "text": "何度も言わないでまだ腰は触らせません",
+      "seconds": 3.4,
+      "seed": 1071400454,
+      "misread": 0.0,
+      "hz": 297,
+      "sway": 22.9,
+      "spread": 3.01,
+      "ending": 0.53
+    },
+    "05": {
+      "file": "voices/20270102-dreamshaper/05.mp3",
+      "text": "……承知しましたどうぞ、お好きなように",
+      "seconds": 3.47,
+      "seed": 1071400554,
+      "misread": 0.0,
+      "hz": 316,
+      "sway": 20.2,
+      "spread": 2.15,
+      "ending": -1.92
+    }
+  }
+}
