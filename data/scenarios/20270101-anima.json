@@ -65,5 +65,76 @@
       "sentences": []
     }
   ],
-  "images": {}
+  "images": {
+    "01-a": {
+      "file": "images/20270101-anima/01-a.webp",
+      "pose_id": 1,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, standing, looking toward camera, hands clasped, full body, calm, reserved expression, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "02-a": {
+      "file": "images/20270101-anima/02-a.webp",
+      "pose_id": 3,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, standing, arms behind back, looking toward camera, full body, confused, hesitant, uncertain expression, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "03-a": {
+      "file": "images/20270101-anima/03-a.webp",
+      "pose_id": 9,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, standing, hand gripping own arm, looking away, upper body, bashful, gaze averted, shoulders drawn in, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "04-a": {
+      "file": "images/20270101-anima/04-a.webp",
+      "pose_id": 17,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, sitting sideways on floor, looking over shoulder, full body, resistant, frustrated, frowning, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "05-a": {
+      "file": "images/20270101-anima/05-a.webp",
+      "pose_id": 25,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, lying on stomach, reaching forward, looking toward camera, full body, resistant, frustrated, frowning, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "06-a": {
+      "file": "images/20270101-anima/06-a.webp",
+      "pose_id": 101,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, extreme close-up of the abdomen area, viewed from the front, detail shot, cropped tightly, only this part in frame, straight view, hands resting gently on the stomach, solo, adult woman, black maid dress, white apron, fully clothed, face out of frame, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "01-b": {
+      "file": "images/20270101-anima/01-b.webp",
+      "pose_id": 19,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, crouching, holding head with both hands, full body, neutral expression, composed posture, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "02-b": {
+      "file": "images/20270101-anima/02-b.webp",
+      "pose_id": 27,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, running, arms swinging, looking toward camera, full body, flustered, unsure, mildly surprised, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "03-b": {
+      "file": "images/20270101-anima/03-b.webp",
+      "pose_id": 18,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, crouching, hands on knees, looking toward camera, full body, bashful, gaze averted, shoulders drawn in, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "04-b": {
+      "file": "images/20270101-anima/04-b.webp",
+      "pose_id": 11,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, sitting on floor, hugging knees, looking toward camera, full body, reluctant, displeased, furrowed brows, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    }
+  }
 }
