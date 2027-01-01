@@ -1,0 +1,69 @@
+{
+  "id": "20270101-dreamshaper",
+  "title": "従うしかないの",
+  "created": "2027-01-01T19:33:25+09:00",
+  "seed": 1865694870,
+  "season": "真夏",
+  "theme": {
+    "id": "body_parts:鼻",
+    "category": "body_parts",
+    "item": "鼻"
+  },
+  "character": {
+    "name": "紗夜",
+    "pronoun": "わたし",
+    "role": "maid",
+    "appearance_tags": "1girl, solo, adult woman, dark brown hair, short bob cut, grey eyes, black maid dress, white apron, white frilled headband, small hairpin",
+    "image_seed": 710874809
+  },
+  "image_model": "dreamshaper",
+  "text_model": "gemma-4-12B-it-qat-Q4",
+  "steps": [
+    {
+      "step": 1,
+      "phase": "平坦",
+      "sentences": [
+        "「お呼びでしょうか」",
+        "「お帰りなさいませ」"
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "戸惑い",
+      "sentences": [
+        "「鼻を触らせるのですか」",
+        "「……わかりました」"
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "恥じらい",
+      "sentences": [
+        "「そんなことはできません」",
+        "「顔が熱くなってしまいます」"
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "不服",
+      "sentences": [
+        "「何度も同じことを言わないで」",
+        "「いいえ、お断りします」"
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "不服",
+      "sentences": [
+        "「……もう、お好きにしてください」",
+        "「ではおやりください」"
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "恥じらい",
+      "sentences": []
+    }
+  ],
+  "images": {}
+}
