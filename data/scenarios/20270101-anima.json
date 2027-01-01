@@ -100,13 +100,6 @@
       "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, sitting sideways on floor, looking over shoulder, full body, frantic, wide eyes, strained expression, simple background, plain pale pastel background, no scenery",
       "placeholder": false
     },
-    "05-a": {
-      "file": "images/20270101-anima/05-a.webp",
-      "pose_id": 12,
-      "seed": 856655710,
-      "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, sitting, seiza, hands on lap, looking toward camera, full body, guilty, teary eyes, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
-    },
     "06-a": {
       "file": "images/20270101-anima/06-a.webp",
       "pose_id": 8,
