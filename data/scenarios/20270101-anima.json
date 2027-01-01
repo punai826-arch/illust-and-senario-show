@@ -108,8 +108,8 @@
       "file": "images/20270101-anima/06-a.webp",
       "pose_id": 32,
       "seed": 856655710,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, extreme close-up portrait, face only, looking down, embarrassed and speechless, simple background, plain pale pastel background, no scenery",
-      "placeholder": true
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, ash blue hair, short bob cut, deep blue eyes, black maid dress, white apron, white frilled headband, blue ribbon, looking down, embarrassed and speechless, extreme close-up portrait, face only, regretful, downcast eyes, frown, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
     }
   }
 }
