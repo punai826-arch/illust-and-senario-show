@@ -1,0 +1,62 @@
+{
+  "model": "uezo/maid-k2-3481-multilingual",
+  "person": "1girl",
+  "voice": "Neutral",
+  "steps": {
+    "01": {
+      "file": "voices/20270101-dreamshaper/01.mp3",
+      "text": "お呼びでしょうかお帰りなさいませ",
+      "seconds": 2.98,
+      "seed": 710874909,
+      "misread": 0.0,
+      "hz": 302,
+      "sway": 16.1,
+      "spread": 1.87,
+      "ending": -2.5
+    },
+    "02": {
+      "file": "voices/20270101-dreamshaper/02.mp3",
+      "text": "鼻を触らせるのですか……わかりました",
+      "seconds": 3.17,
+      "seed": 710875009,
+      "misread": 0.0,
+      "hz": 302,
+      "sway": 18.4,
+      "spread": 2.62,
+      "ending": -2.13
+    },
+    "03": {
+      "file": "voices/20270101-dreamshaper/03.mp3",
+      "text": "そんなことはできません顔が熱くなってしまいます",
+      "seconds": 4.09,
+      "seed": 710875109,
+      "misread": 0.0,
+      "hz": 275,
+      "sway": 21.6,
+      "spread": 2.69,
+      "ending": -1.23
+    },
+    "04": {
+      "file": "voices/20270101-dreamshaper/04.mp3",
+      "text": "何度も同じことを言わないでいいえ、お断りします",
+      "seconds": 4.34,
+      "seed": 710875209,
+      "misread": 0.02,
+      "hz": 297,
+      "sway": 26.1,
+      "spread": 2.93,
+      "ending": 1.43
+    },
+    "05": {
+      "file": "voices/20270101-dreamshaper/05.mp3",
+      "text": "……もう、お好きにしてくださいではおやりください",
+      "seconds": 3.87,
+      "seed": 710875309,
+      "misread": 0.0,
+      "hz": 300,
+      "sway": 21.6,
+      "spread": 2.59,
+      "ending": 0.85
+    }
+  }
+}
