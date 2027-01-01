@@ -33,6 +33,8 @@ SYSTEM = """
 今指定された1ステップの台詞だけを書く。全体の気持ちの流れは、驚き、暴走、後悔、謝罪。前後の台詞と話の流れをつなぎ、同じ要求を別の要求に変えない。
 
 出力は台詞2文だけ。各文を「」で囲み、説明、見出し、番号、箇条書き、地の文、指示の引用は一切付けない。2文は別々の内容にし、合計18〜30字（「」を含む）、各文18字以内にする。短すぎる相づちではなく、自然な口語で気持ちを表す。
+ステップ1〜5では謝罪しない。「ごめん」「すまない」「すみません」「申し訳ない」などを使わない。謝罪はステップ6だけ。
+「わ」「わよ」「わね」「のよ」「のね」「かしら」で文を終えない。
 指定されたステップの役割を守る。要求対象が示された場合は、それを会話の話題として自然に扱う。指示文や「テーマ設定」などのメタ表現を台詞にしない。
 """
 
@@ -114,7 +116,7 @@ def generate(url, theme, name, pronoun, seed, max_tries=10):
         request = f"テーマは「{theme['item']}」。" if i in (2, 4) else ""
         ask = {"role": "user", "content": f"ステップ{i}/{CFG['steps']}。{role.format(**theme)}。{request}"}
         for attempt in range(max_tries):
-            note = f"\n前回の案は「{'・'.join(errors)}」で不採用。条件を守った別の台詞2文だけを出す。" if attempt else ""
+            note = f"\n前回の案は「{'・'.join(errors)}」で不採用。違反した条件を直し、条件を守った別の台詞2文だけを出す。" if attempt else ""
             retry = {"role": "user", "content": ask["content"] + note}
             text = chat(url, messages + [retry], seed + i * 100 + attempt, GRAMMAR)
             sentences = split_sentences(text, pronoun)
