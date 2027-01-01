@@ -23,6 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config/settings.json").read_text("utf-8"))
 IMG = json.loads((ROOT / "config/image_prompts.json").read_text("utf-8"))
 POSES = json.loads((ROOT / "config/poses.json").read_text("utf-8"))
+CLOSEUPS = json.loads((ROOT / "config/closeups.json").read_text("utf-8"))
 FIRST = "01-a"  # 作品の1枚目
 MODELS = pathlib.Path(os.environ.get("MODELS_DIR", ROOT / "models"))
 
@@ -126,8 +127,34 @@ def style_of(sc, pose_id):
     return m["prefix"], m.get("suffix", "")
 
 
+def closeup_of(sc, slot):
+    """無言の最終場面で、頼まれた部位だけを写す接写の指定。一覧に無い題材ではNone（これまでの背中の絵を使う）。"""
+    n = len(sc["steps"])
+    return CLOSEUPS.get(sc["theme"].get("item")) if slot in (f"{n:02d}-a", f"{n:02d}-b") and not sc["steps"][-1]["sentences"] else None
+
+
+def closeup_prompt(sc, slot, c):
+    m = IMG["models"][sc["image_model"]]
+    look = sc["character"]["appearance_tags"]
+    for plain, grown in m.get("look_words", {}).items():
+        look = look.replace(plain, grown)
+    if not c.get("face"):
+        # 髪や瞳の言葉があると顔まで描くので、服だけを伝える
+        outfit = next((o for p in PARTS["person"] for o in [p["role_outfit"], *p["outfits"]] if o in look), "")
+        look = ", ".join(t for t in ("solo, adult woman", outfit.replace(", white frilled headband", "")) if t)
+    other = slot.endswith("-b")
+    parts = [m["prefix"], f"extreme close-up of {c['part']}", "detail shot, cropped tightly, only this part in frame",
+             "slightly angled view" if other else "straight view", c["detail"], look, "fully clothed"]
+    if not c.get("face"):
+        parts.append("face out of frame")
+    # 番号は、同じポーズの絵を避ける判定に使う。ふつうのポーズ（poses.json）とは重ねない
+    return ", ".join([*parts, m["background"], *filter(None, [m.get("suffix")])]), 102 if other else 101, ""
+
+
 def build_prompt(sc, slot, rng, tried=()):
     """絵の指示文、ポーズの番号、頭だけを描き直すときの指示文（描き直さないモデルでは空）を返す。"""
+    if c := closeup_of(sc, slot):
+        return closeup_prompt(sc, slot, c)
     m = IMG["models"][sc["image_model"]]
     step = 1 if slot == "cover" else int(slot[:2])
     phase = sc["steps"][step - 1]["phase"]
@@ -295,7 +322,11 @@ def draw_distinct(backend, sc, slot, rng, color, can_retry):
               if k != slot and not v["placeholder"]]
     best, tried, m = None, [], IMG["models"][sc["image_model"]]
     ref = reference(sc, slot)
-    first = person(Image.open(ref)) if ref else None
+    closeup = closeup_of(sc, slot)
+    # 接写は顔が写らないか一部だけなので、1枚目と同じ人物かは比べない
+    first = person(Image.open(ref)) if ref and not closeup else None
+    if closeup and sc["image_model"] == "dreamshaper":
+        ref = None  # 顔を手本に渡すと、接写でも顔を描く
     for attempt in range(m["max_tries"]):
         if attempt and not can_retry():
             break
@@ -303,7 +334,12 @@ def draw_distinct(backend, sc, slot, rng, color, can_retry):
         tried.append(pose_id)
         # 顔立ちを寄せるため、シードはなるべく固定する。ポーズを替えるだけで足りないときにずらす
         seed = sc["character"]["image_seed"] + max(0, attempt - m["max_tries"] // 2)
-        im = on_pale_background(backend(prompt, seed, ref, face_prompt), color)
+        if closeup:  # ポーズが変わらないので、シードを毎回変える
+            seed = sc["character"]["image_seed"] + attempt
+        raw = backend(prompt, seed, ref, face_prompt)
+        im = on_pale_background(raw, color)
+        if im is None and closeup:
+            im = raw  # 画面いっぱいの接写は切り抜けないことがある。元の無地の背景のまま使う
         if im is None:
             continue
         if slot == FIRST and faces.find(im) is None:
