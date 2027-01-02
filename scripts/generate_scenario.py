@@ -17,6 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "config/settings.json").read_text("utf-8"))
 CLOSEUPS = json.loads((ROOT / "config/closeups.json").read_text("utf-8"))
 REFUSE_STEP, ACCEPT_STEP = CFG["refuse_step"], CFG["accept_step"]
+ASK = re.compile(r"[？?]|か」")
 REFUSE = re.compile(r"でき(ません|ない)|(?<!機)嫌|いや|だめ|駄目|無理|断り|断る|やめて|したくな|困ります|お許し|遠慮")
 ACCEPT = re.compile(r"[分わ]かりました|承知|かしこまりました|受け入れます|お受けします|従います|お見せします|引き受け")
 OFF_SEASON = re.compile(r"桜|紅葉|落ち葉|雪|こたつ|木枯らし|枯れ葉|春|秋|冬")
@@ -60,8 +61,10 @@ def split_sentences(text, pronoun="わたし"):
 
 
 def validate_order(sentences, step):
-    """拒否のあとに必ず受諾が来るようにする。受諾の場面より前では受け入れず、受諾の場面では断らない。"""
+    """頼まれた内容を聞き返し、拒否のあとに必ず受諾が来るようにする。受諾の場面より前では受け入れず、受諾の場面では断らない。"""
     text, errors = "".join(sentences), []
+    if step == 2 and not ASK.search(text):
+        errors.append("聞き返していない")
     if step == REFUSE_STEP and not REFUSE.search(text):
         errors.append("拒否の言葉がない")
     if step < ACCEPT_STEP and ACCEPT.search(text):

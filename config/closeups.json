@@ -1,20 +1,24 @@
 {
   "おでこ": {
+    "macro": true,
     "face": true,
     "part": "the forehead and bangs",
     "detail": "one hand lifting the bangs"
   },
   "鼻": {
+    "macro": true,
     "face": true,
     "part": "the nose",
     "detail": "faint blush across the nose and cheeks"
   },
   "耳": {
+    "macro": true,
     "face": true,
     "part": "one ear, side view",
     "detail": "hair tucked behind the ear, ear slightly red"
   },
   "唇": {
+    "macro": true,
     "face": true,
     "part": "the closed mouth and lips",
     "detail": "lips pressed together, faint blush"
@@ -25,20 +29,24 @@
     "detail": "mouth slightly open, teeth and tongue visible"
   },
   "首の正面": {
+    "macro": true,
     "face": true,
     "part": "the front of the neck above the collar",
     "detail": "one hand gently touching the neck"
   },
   "首の横": {
+    "macro": true,
     "face": true,
     "part": "the side of the neck, side view",
     "detail": "head turned aside, hair swept away from the neck"
   },
   "腕": {
+    "macro": true,
     "part": "a forearm and upper arm",
     "detail": "one hand gently holding the opposite arm"
   },
   "手": {
+    "macro": true,
     "part": "both hands",
     "detail": "fingers interlaced in front of the body"
   },
@@ -59,6 +67,7 @@
     "detail": "hands resting gently on the stomach"
   },
   "背中": {
+    "macro": true,
     "part": "the back of the black maid dress, seen from behind",
     "detail": "white apron bow tied at the back"
   },
@@ -75,14 +84,17 @@
     "detail": "hands resting gently on the skirt over the thighs"
   },
   "ふくらはぎ": {
+    "macro": true,
     "part": "the lower legs and calves",
     "detail": "white socks and black shoes, feet together"
   },
   "足": {
+    "macro": true,
     "part": "the feet in black shoes",
     "detail": "toes pointing slightly inward"
   },
   "ひざ": {
+    "macro": true,
     "part": "the knees covered by the long black skirt",
     "detail": "both hands resting on the knees"
   },
@@ -91,6 +103,7 @@
     "detail": "legs slightly bent, rear view"
   },
   "カチューシャ": {
+    "macro": true,
     "part": "the white frilled headband held in both hands",
     "detail": "showing the removed headband clearly"
   },
@@ -103,23 +116,28 @@
     "detail": "holding the skirt by its waistband with both hands"
   },
   "手袋": {
+    "macro": true,
     "part": "a pair of white gloves",
     "detail": "holding the removed gloves in one hand"
   },
   "靴下": {
+    "macro": true,
     "part": "a pair of white socks",
     "detail": "holding the removed socks together in both hands"
   },
   "靴": {
+    "macro": true,
     "part": "a pair of black shoes",
     "detail": "holding both removed shoes by their heels"
   },
   "眼鏡": {
+    "macro": true,
     "face": true,
     "part": "the removed glasses held in one hand",
     "detail": "showing the glasses beside the face"
   },
   "手を上げる": {
+    "macro": true,
     "part": "one raised hand and forearm",
     "detail": "arm extended upward, fingers slightly curled"
   },
@@ -132,6 +150,7 @@
     "detail": "hands and knees on the floor, side view"
   },
   "頭を下げる": {
+    "macro": true,
     "face": true,
     "part": "the top of the bowed head with the white frilled headband",
     "detail": "eyes lowered, head tilted downward"
@@ -145,10 +164,12 @@
     "detail": "both hands resting on the lap"
   },
   "背中を見せて座る": {
+    "macro": true,
     "part": "the back of the black maid dress, seated and seen from behind",
     "detail": "white apron bow tied at the back, sitting upright"
   },
-  "背中を見せて正座": {
+  "背中を見せて正座する": {
+    "macro": true,
     "part": "the back of the black maid dress, kneeling and seen from behind",
     "detail": "white apron bow tied at the back, sitting formally on folded legs"
   },
