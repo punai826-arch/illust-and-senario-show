@@ -52,16 +52,22 @@ def next_jobs(model, count, placeholder=False):
     return (missing[0] + redraw + missing[1])[:count]
 
 
+def skipped_poses(sc, slot):
+    """そのモデルと場面で使わないポーズ。受諾の場面では、寝転ぶ、うつ伏せ、深く伏せるポーズを使わない。"""
+    step = "1" if slot == "cover" else str(int(slot[:2]))
+    return IMG["models"][sc["image_model"]].get("skip_poses", []) + IMG.get("step_skip_poses", {}).get(step, [])
+
+
 def similar_slots(sc):
     """前の場面の絵とポーズや構図が重なる絵と、使わないことにしたポーズの絵。描き直しは1枚につき1回だけ。"""
-    m, kept, poses, out = IMG["models"][sc["image_model"]], [], set(), []
+    kept, poses, out = [], set(), []
     first, second = slots(sc)
     for slot in first + second:
         v = sc["images"].get(slot)
         if not v or v["placeholder"]:
             continue
         mine = outline(Image.open(ROOT / "site" / v["file"]))
-        if not v.get("redrawn") and (v["pose_id"] in poses or v["pose_id"] in m.get("skip_poses", [])
+        if not v.get("redrawn") and (v["pose_id"] in poses or v["pose_id"] in skipped_poses(sc, slot)
                                      or nearest(mine, kept) > IMG["max_similarity"]):
             out.append(slot)
             continue
@@ -138,13 +144,19 @@ def closeup_prompt(sc, slot, c):
     look = sc["character"]["appearance_tags"]
     for plain, grown in m.get("look_words", {}).items():
         look = look.replace(plain, grown)
+    if c.get("macro") and c.get("face"):
+        # 服や髪飾りの言葉があると上半身まで描くので、髪と瞳だけを伝える
+        look = ", ".join(t for t in look.split(", ") if t in ("solo", "adult woman", "mature woman", "27 years old")
+                         or t.endswith(" eyes") or "hair" in t and "hairpin" not in t or "bob" in t or "ponytail" in t)
     if not c.get("face"):
         # 髪や瞳の言葉があると顔まで描くので、服だけを伝える
         outfit = next((o for p in PARTS["person"] for o in [p["role_outfit"], *p["outfits"]] if o in look), "")
         look = ", ".join(t for t in ("solo, adult woman", outfit.replace(", white frilled headband", "")) if t)
     other = slot.endswith("-b")
-    parts = [m["prefix"], f"extreme close-up of {c['part']}", "detail shot, cropped tightly, only this part in frame",
-             "slightly angled view" if other else "straight view", c["detail"], look, "fully clothed"]
+    framing = (f"macro shot, super extreme close-up of {c['part']}, {c['part']} filling the entire frame, very tight crop, cut off by the edges of the picture"
+               if c.get("macro") else f"extreme close-up of {c['part']}, detail shot, cropped tightly, only this part in frame")
+    parts = [m["prefix"], framing,
+             "slightly angled view" if other else "straight view", c["detail"], look, *([] if c.get("macro") and c.get("face") else ["fully clothed"])]
     if not c.get("face"):
         parts.append("face out of frame")
     # 番号は、同じポーズの絵を避ける判定に使う。ふつうのポーズ（poses.json）とは重ねない
@@ -162,7 +174,7 @@ def build_prompt(sc, slot, rng, tried=()):
     role = sc["character"].get("role")
     role_prompt = IMG.get("character_roles", {}).get(role, {})
     # Dreamshaperは寝転ぶポーズだと布の背景まで描き、人物だけを切り抜けないので外す
-    usable = [p for p in POSES if p["id"] not in m.get("skip_poses", [])]
+    usable = [p for p in POSES if p["id"] not in skipped_poses(sc, slot)]
     preferred = role_prompt.get("poses", [])
     preferred_id = preferred[step - 1] if step <= len(preferred) else None
     pose = next((p for p in usable if p["id"] == preferred_id and p["id"] not in used), None)

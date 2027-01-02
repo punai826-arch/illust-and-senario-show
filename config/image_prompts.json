@@ -2,6 +2,7 @@
   "max_similarity": 0.82,
   "max_person_gap": 0.12,
   "retry_until_minutes": 60,
+  "step_skip_poses": {"5": [13, 22, 23, 24, 25]},
   "phases": {
     "平坦": [
       "neutral expression, composed posture",
