@@ -125,7 +125,7 @@ def crop_for(box, im, size):
     """対象物が画面いっぱいになるように、仕上がりの縦横比で切り出す。"""
     x0, y0, x1, y1 = box
     ratio, cx, cy = size[0] / size[1], (x0 + x1) / 2, (y0 + y1) / 2
-    w = max((x1 - x0) * 1.08, (y1 - y0) * 1.08 * ratio)
+    w = max((x1 - x0) * 0.95, (y1 - y0) * 0.95 * ratio)
     w = min(max(w, im.width * 0.12), im.width, im.height * ratio)
     h = w / ratio
     left, top = min(max(cx - w / 2, 0), im.width - w), min(max(cy - h / 2, 0), im.height - h)
