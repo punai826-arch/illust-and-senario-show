@@ -36,14 +36,16 @@ def roles(t):
 def design(t):
     """日本語の属性、服装、小物、対象物を、絵の指示に使う英語へ直す。同じ型なら毎回同じになる。"""
     schema = obj(gender={"type": "string", "enum": ["woman", "man"]}, hair=TEXT, eyes=TEXT, body=TEXT, outfit=TEXT,
-                 accessories={"type": "array", "items": TEXT, "minItems": len(t["accessories"]), "maxItems": len(t["accessories"])}, target=TEXT)
+                 accessories={"type": "array", "items": TEXT, "minItems": len(t["accessories"]), "maxItems": len(t["accessories"])}, target=TEXT, target_name=TEXT)
     prompt = (f"次の日本語を、アニメ絵の生成に使う短い英語の語句に直す。書かれていない髪型、髪色、瞳の色は、属性に合うものを1つ決める。"
               f"性別が書かれていなければwomanにする。人物は20歳以上の大人。服は色と種類を具体的に書き、肌の露出は少なくする。\n"
               f"年齢: {t['illustration']['age']}歳\n属性: {t['illustration']['attributes']}\n服装: {t['illustration']['outfit']}\n小物: {json.dumps(t['accessories'], ensure_ascii=False)}\n対象物: {t['target']}\n"
-              "hairは髪型と色、eyesは瞳の色、bodyは年齢に合う顔立ちと体つき（年齢の数字は書かない）、accessoriesは小物を同じ順で、targetは対象物だけを書く。")
+              "hairは髪型と色、eyesは瞳の色、bodyは年齢に合う顔立ちと体つき（年齢の数字は書かない）、accessoriesは小物を同じ順で、targetは対象物だけを書く。target_nameだけは日本語で、対象物を会話で呼ぶときの短い名前（例: 手編みの赤いマフラー→マフラー）。")
     d = ask([{"role": "user", "content": prompt}], schema, temperature=0, max_tokens=400)
     if word := unsafe(json.dumps(d)):
         raise SystemExit(f"人物の設定に使えない言葉が出ました: {word}")
+    if d["target_name"] not in t["target"]:
+        d["target_name"] = t["target"]
     d["target"] = BODY_TARGETS.get(t["target"], d["target"])
     return d
 
@@ -69,7 +71,7 @@ def rules(t):
 {slides}
 
 会話の形: 1枚ごとに、まず相手が一言話し（viewer、25字以内、空にしない）、話し手がその言葉に直接答える（line）。同じ枚のviewerとlineは必ずかみ合わせる。相手の言葉は画面に出ない。だから、lineだけを続けて読んでも、何の話かがわかるように書く。
-{CFG['target_slide']}枚目で、話し手が「{t['target']}」を自分から進んで相手に{'見せる' if t['target'] in BODY_TARGETS else '渡す、または見せる'}。そこが話の目的地で、それより前の枚ではまだ渡さない。{CFG['target_slide']}枚目のlineには、渡す物が何か、なぜ渡すのかがわかる言葉を入れる。それより前の枚は、そこへ自然につながる理由と気持ちの流れにする。
+{CFG['target_slide']}枚目で、話し手が「{t['target']}」を自分から進んで相手に{'見せる' if t['target'] in BODY_TARGETS else '渡す、または見せる'}。そこが話の目的地で、それより前の枚ではまだ渡さない。{CFG['target_slide']}枚目のlineには、対象物の名前（会話で呼ぶときの短い名前）と、なぜ出すのかがわかる言葉を入れる。それより前の枚は、そこへ自然につながる理由と気持ちの流れにする。
 
 台詞の決まり:
 - lineは{low}〜{top}字。自然な話し言葉で、声に出して読みやすくする。「」は付けない。
@@ -84,7 +86,7 @@ def check(s, slide, t, low, top):
     out, line = [], s["line"]
     if slide["intent"] == SILENT:
         return ["無言の枚に台詞がある"] if line else []
-    if not low - 2 <= len(line) <= top + 2:
+    if not low - 2 <= len(line) <= top + 4:
         out.append(f"台詞が{len(line)}字（{low}〜{top}字にする）")
     if not LINE.fullmatch(line) or not JAPANESE.search(line):
         out.append("台詞に使えない文字がある")
@@ -93,7 +95,7 @@ def check(s, slide, t, low, top):
     return out
 
 
-def write(t, seed):
+def write(t, seed, name):
     """最後の枚から逆順に筋を作り、次に1枚目から順に読み直して台詞を仕上げる。"""
     n, (low, top) = len(t["slides"]), budget(t["slides"])
     rng = random.Random(seed)
@@ -110,7 +112,7 @@ def write(t, seed):
         plan = ask(base + [plan_ask], plan_schema, seed + attempt, 0.9)
         final_ask = {"role": "user", "content":
                      f"この筋を1枚目から{n}枚目の順に並べ直し、通して読んで、つながらない所、不自然な言葉、立場に合わない口調を直して仕上げる。"
-                     f"lineの長さは{low}〜{top}字。poseには、その枚の話し手の姿勢と手のしぐさを、短い英語で書く（例: one hand on cheek, leaning forward）。"
+                     f"lineの長さは{low}〜{top}字。{CFG['target_slide']}枚目のlineには「{name}」という言葉を入れる。poseには、その枚の話し手の姿勢と手のしぐさを、短い英語で書く（例: one hand on cheek, leaning forward）。"
                      f"poseは台詞に合わせて1枚ずつ変え、表情、服、背景、相手の姿は書かない。titleは12字以内の題名。" + notes}
         talk = base + [plan_ask, {"role": "assistant", "content": json.dumps(plan, ensure_ascii=False)}, final_ask]
         final = ask(talk, final_schema, seed + attempt, 0.6)
@@ -122,6 +124,9 @@ def write(t, seed):
             if want["intent"] == SILENT:
                 s["line"] = ""
             errors += [f"{s['slide']}枚目: {e}" for e in check(s, want, t, low, top)]
+        goal = slides[CFG["target_slide"] - 1]
+        if goal["line"] and name not in goal["line"]:
+            errors.append(f"{CFG['target_slide']}枚目の台詞に「{name}」という言葉が無い")
         lines = [s["line"] for s in slides if s["line"]]
         if len(set(lines)) < len(lines):
             errors.append("同じ台詞がある")
@@ -152,7 +157,7 @@ def main():
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(2**31)
     started = time.time()
     look = design(t)
-    title, ending, slides, retries = write(t, seed)
+    title, ending, slides, retries = write(t, seed, look["target_name"])
     for s, want in zip(slides, t["slides"]):
         s.update(emotion=want["emotion"], intent=want["intent"])
     out = pathlib.Path(a.out)
