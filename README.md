@@ -34,7 +34,7 @@
 - Animaの2枚目以降は、その作品の1枚目を手本に渡し、顔、髪、服を揃える（SnapRef）。Dreamshaperは、絵の全体を渡すとポーズまで同じになるので、1枚目の顔だけを切り抜いて弱めに渡し、描いたあとに頭の部分だけを1枚目に合わせて描き直す（`scripts/dreamshaper.py`、強さは `face_redraw`）。
 - 揃える優先順位は、瞳と顔、髪型、服の順。描くたびに1枚目と同じ人物に見えるかを数値で確かめ、ずれが `max_person_gap` を超えたら描き直す（`scripts/faces.py`）。
 - Dreamshaperは「adult」だけでは子どもに見えるので、年齢と輪郭の言葉に置き換えて指示する（`look_words`）。前の画風で描き始めた作品には、置き換えも頭の描き直しも使わない。
-- 構図と場面ごとのポーズは役に合わせて指定する。役別指定がない場合は俯瞰とし、ポーズは `config/poses.json` から選ぶ。最終場面は、頼まれた部位や服だけを写す接写にする（`config/closeups.json`。`macro` を付けた題材は、対象が画面いっぱいになる超接写）。5場面目では、寝転ぶ、うつ伏せ、深く伏せるポーズを使わない（`config/image_prompts.json` の `step_skip_poses`）。
+- 構図と場面ごとのポーズは役に合わせて指定する。役別指定がない場合は俯瞰とし、ポーズは `config/poses.json` から選ぶ。最終場面は、頼まれた部位や服だけを写す接写にする（`config/closeups.json`)5場面目では、寝転ぶ、うつ伏せ、深く伏せるポーズを使わない（`config/image_prompts.json` の `step_skip_poses`）。
 - 1つの作品の中で、同じポーズや似た構図の絵は使わない（`config/image_prompts.json` の `max_similarity`）。すでにある似た絵も、毎日の実行で少しずつ描き直す。
 - Dreamshaperは浴衣や甚平だと床や敷物まで描くので、洋服だけにする。Animaも、絵ごとに別の服になる甚平は使わない（`avoid_outfits`）。
 - 画風は `config/image_prompts.json` で決める。Animaは座りポーズだけ、Dreamshaperは全部を「案1」（手描き風の細い線、筆の塗り、落ち着いた色、暖かい光）で描く。前の画風で描き始めたDreamshaperの作品は、最後まで前の画風で描く。
