@@ -1,0 +1,56 @@
+{
+  "name": "先生と受講生（見本）",
+  "enabled": true,
+  "relation": {
+    "upper": "先生",
+    "lower": "受講生",
+    "illustration": "upper"
+  },
+  "illustration": {
+    "age": 28,
+    "attributes": "女性、黒髪のボブ、琥珀色の瞳、落ち着いた性格",
+    "outfit": "白いブラウス、紺のカーディガン、ベージュの長いスカート"
+  },
+  "viewer": {
+    "attributes": "25歳の社会人、少しうっかり屋",
+    "outfit": "グレーのスーツ"
+  },
+  "accessories": [
+    "丸い眼鏡",
+    "赤いリボンの髪飾り"
+  ],
+  "composition": "上から",
+  "slides": [
+    {
+      "emotion": "平静",
+      "intent": "挨拶"
+    },
+    {
+      "emotion": "驚き",
+      "intent": "質問"
+    },
+    {
+      "emotion": "戸惑い",
+      "intent": "無言"
+    },
+    {
+      "emotion": "得意",
+      "intent": "提案"
+    },
+    {
+      "emotion": "照れ",
+      "intent": "受諾"
+    },
+    {
+      "emotion": "喜び",
+      "intent": "提供"
+    }
+  ],
+  "target": "手描きの猫の絵がついた青いマグカップ",
+  "prohibitions": [
+    "専門用語",
+    "命令口調"
+  ],
+  "note": "夕方の小さな教室",
+  "bgm": "なし"
+}

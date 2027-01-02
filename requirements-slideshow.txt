@@ -1,0 +1,11 @@
+numpy<2
+pillow
+scipy
+librosa
+soundfile
+huggingface_hub
+pyopenjtalk-plus==0.4.1.post11
+style-bert-vits2 @ git+https://github.com/litagin02/Style-Bert-VITS2@d8148f3090ee5038ca7b4e4b327116c64467f952
+# transformers 5はtorch 2.3.1で動かない。accelerateはBERTの読み込み（device_map）に要る
+transformers==4.46.3
+accelerate==1.2.1

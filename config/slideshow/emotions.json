@@ -1,0 +1,14 @@
+{
+  "平静": {"image": "calm, gentle neutral expression", "assist": "落ち着いて話しています。", "length": 1.0, "sdp_ratio": 0.2, "intonation_scale": 0.95},
+  "喜び": {"image": "happy, bright smile, open mouth", "assist": "やったー！すごく嬉しい！", "length": 0.95, "sdp_ratio": 0.35, "intonation_scale": 1.25},
+  "照れ": {"image": "bashful smile, light blush, averted gaze", "assist": "えへへ、なんだか照れちゃうな…。", "length": 1.06, "sdp_ratio": 0.3, "intonation_scale": 1.0},
+  "驚き": {"image": "surprised, wide eyes, open mouth", "assist": "えっ！？びっくりした！", "length": 0.94, "sdp_ratio": 0.4, "intonation_scale": 1.35},
+  "戸惑い": {"image": "confused, troubled smile, raised eyebrows", "assist": "えっと、どうしよう…困ったな。", "length": 1.05, "sdp_ratio": 0.35, "intonation_scale": 1.1},
+  "悲しみ": {"image": "sad, downcast eyes, slight frown", "assist": "悲しいな…寂しいよ…。", "length": 1.1, "sdp_ratio": 0.2, "intonation_scale": 0.85},
+  "怒り": {"image": "angry, furrowed brows, glaring", "assist": "もう！怒ってるんだからね！", "length": 0.95, "sdp_ratio": 0.3, "intonation_scale": 1.3},
+  "不満": {"image": "pouting, displeased, half-closed eyes", "assist": "もう、なんなの。納得いかないな。", "length": 1.0, "sdp_ratio": 0.3, "intonation_scale": 1.15},
+  "期待": {"image": "excited, sparkling eyes, smile", "assist": "わくわくする！楽しみだな！", "length": 0.96, "sdp_ratio": 0.35, "intonation_scale": 1.25},
+  "安心": {"image": "relieved, soft smile, relaxed", "assist": "よかった、ほっとした。", "length": 1.05, "sdp_ratio": 0.2, "intonation_scale": 0.95},
+  "真剣": {"image": "serious expression, firm gaze", "assist": "真剣に聞いてください。大事な話です。", "length": 1.0, "sdp_ratio": 0.15, "intonation_scale": 1.0},
+  "得意": {"image": "smug, confident grin", "assist": "ふふん、どう？すごいでしょ！", "length": 0.98, "sdp_ratio": 0.3, "intonation_scale": 1.25}
+}

@@ -1,0 +1,32 @@
+{
+  "slides_default": 6,
+  "slides_max": 9,
+  "target_slide": 6,
+  "total_seconds": 20,
+  "silent_seconds": 2.2,
+  "gap_seconds": 0.45,
+  "chars_per_second": 6.5,
+  "auto": {
+    "enabled": true,
+    "works_per_month": 30,
+    "max_per_day": 3,
+    "templates": []
+  },
+  "manual_max": 12,
+  "video": {"width": 1080, "height": 1920, "fps": 30, "font": "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "font_size": 62},
+  "bgm_volume_db": -22,
+  "background": {"name": "pale cream", "color": "#F6EFE6"},
+  "image": {
+    "width": 768,
+    "height": 1024,
+    "steps": 8,
+    "max_tries": 3,
+    "prefix": "masterpiece, best quality, score_7, safe, anime illustration",
+    "snapref_strength": 1.0
+  },
+  "closeup": {"width": 768, "height": 1344, "steps": 8, "strength": 0.6, "snapref_strength": 0.7},
+  "compositions": {
+    "上から": "from above, high angle view, looking up at viewer, upper body",
+    "下から": "from below, low angle view, looking down at viewer, upper body"
+  }
+}

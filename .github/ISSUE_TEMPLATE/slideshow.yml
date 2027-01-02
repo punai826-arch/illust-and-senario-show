@@ -1,0 +1,220 @@
+name: スライドショーの型
+description: 6枚のシナリオの型を作って保存します。送信すると次回の生成から使われます。
+title: "[型] "
+body:
+  - type: markdown
+    attributes:
+      value: "題名の「[型]」は消さないでください。後から変えるときは、このIssueの本文を編集します。リポジトリもIssueも公開なので、個人情報は書かないでください。\n\n性的な内容と、20歳未満に見える人物は作れません。"
+  - type: input
+    id: name
+    attributes:
+      label: "型の名前"
+      placeholder: "例: 先生と受講生"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "## 立場"
+  - type: input
+    id: upper
+    attributes:
+      label: "上の立場"
+      placeholder: "例: 先生"
+    validations:
+      required: true
+  - type: input
+    id: lower
+    attributes:
+      label: "下の立場"
+      placeholder: "例: 受講生"
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: "イラスト側の立場"
+      description: "ここを変えると、上下が入れ替わります"
+      options: ["上（イラスト側が上の立場）", "下（イラスト側が下の立場）"]
+      default: 0
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "## 人物"
+  - type: input
+    id: age
+    attributes:
+      label: "イラスト側の年齢"
+      description: "20〜99の数字"
+      placeholder: "例: 28"
+    validations:
+      required: true
+  - type: input
+    id: attr
+    attributes:
+      label: "イラスト側の属性"
+      description: "性別、髪型、髪色、瞳の色、性格など"
+      placeholder: "例: 女性、黒髪のボブ、琥珀色の瞳、落ち着いた性格"
+    validations:
+      required: true
+  - type: input
+    id: outfit
+    attributes:
+      label: "イラスト側の服装"
+      placeholder: "例: 白いブラウス、紺のカーディガン、ベージュの長いスカート"
+    validations:
+      required: true
+  - type: input
+    id: vattr
+    attributes:
+      label: "viewer側の属性"
+      description: "画面には出ません。会話の内容と口調に使います"
+      placeholder: "例: 25歳の社会人、少しうっかり屋"
+  - type: input
+    id: voutfit
+    attributes:
+      label: "viewer側の服装"
+      description: "画面には出ません"
+      placeholder: "例: グレーのスーツ"
+  - type: textarea
+    id: items
+    attributes:
+      label: "服飾小物"
+      description: "1行に1つ、5つまで。全部のイラストに付きます"
+      placeholder: "丸い眼鏡\n赤いリボンの髪飾り"
+  - type: dropdown
+    id: angle
+    attributes:
+      label: "構図"
+      options: ["上から", "下から"]
+      default: 0
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "## 6枚の流れ\n\n意図を「無言」にすると、台詞なしの枚になります。"
+  - type: dropdown
+    id: e1
+    attributes:
+      label: "1枚目の感情"
+      options: ["平静", "喜び", "照れ", "驚き", "戸惑い", "悲しみ", "怒り", "不満", "期待", "安心", "真剣", "得意"]
+      default: 0
+    validations:
+      required: true
+  - type: dropdown
+    id: i1
+    attributes:
+      label: "1枚目の意図"
+      options: ["挨拶", "質問", "確認", "依頼", "提案", "受諾", "拒否", "感謝", "謝罪", "説明", "励まし", "注意", "相づち", "提供", "無言"]
+      default: 0
+    validations:
+      required: true
+  - type: dropdown
+    id: e2
+    attributes:
+      label: "2枚目の感情"
+      options: ["平静", "喜び", "照れ", "驚き", "戸惑い", "悲しみ", "怒り", "不満", "期待", "安心", "真剣", "得意"]
+      default: 3
+    validations:
+      required: true
+  - type: dropdown
+    id: i2
+    attributes:
+      label: "2枚目の意図"
+      options: ["挨拶", "質問", "確認", "依頼", "提案", "受諾", "拒否", "感謝", "謝罪", "説明", "励まし", "注意", "相づち", "提供", "無言"]
+      default: 1
+    validations:
+      required: true
+  - type: dropdown
+    id: e3
+    attributes:
+      label: "3枚目の感情"
+      options: ["平静", "喜び", "照れ", "驚き", "戸惑い", "悲しみ", "怒り", "不満", "期待", "安心", "真剣", "得意"]
+      default: 4
+    validations:
+      required: true
+  - type: dropdown
+    id: i3
+    attributes:
+      label: "3枚目の意図"
+      options: ["挨拶", "質問", "確認", "依頼", "提案", "受諾", "拒否", "感謝", "謝罪", "説明", "励まし", "注意", "相づち", "提供", "無言"]
+      default: 14
+    validations:
+      required: true
+  - type: dropdown
+    id: e4
+    attributes:
+      label: "4枚目の感情"
+      options: ["平静", "喜び", "照れ", "驚き", "戸惑い", "悲しみ", "怒り", "不満", "期待", "安心", "真剣", "得意"]
+      default: 11
+    validations:
+      required: true
+  - type: dropdown
+    id: i4
+    attributes:
+      label: "4枚目の意図"
+      options: ["挨拶", "質問", "確認", "依頼", "提案", "受諾", "拒否", "感謝", "謝罪", "説明", "励まし", "注意", "相づち", "提供", "無言"]
+      default: 4
+    validations:
+      required: true
+  - type: dropdown
+    id: e5
+    attributes:
+      label: "5枚目の感情"
+      options: ["平静", "喜び", "照れ", "驚き", "戸惑い", "悲しみ", "怒り", "不満", "期待", "安心", "真剣", "得意"]
+      default: 2
+    validations:
+      required: true
+  - type: dropdown
+    id: i5
+    attributes:
+      label: "5枚目の意図"
+      options: ["挨拶", "質問", "確認", "依頼", "提案", "受諾", "拒否", "感謝", "謝罪", "説明", "励まし", "注意", "相づち", "提供", "無言"]
+      default: 5
+    validations:
+      required: true
+  - type: dropdown
+    id: e6
+    attributes:
+      label: "6枚目の感情"
+      options: ["平静", "喜び", "照れ", "驚き", "戸惑い", "悲しみ", "怒り", "不満", "期待", "安心", "真剣", "得意"]
+      default: 1
+    validations:
+      required: true
+  - type: dropdown
+    id: i6
+    attributes:
+      label: "6枚目の意図"
+      options: ["挨拶", "質問", "確認", "依頼", "提案", "受諾", "拒否", "感謝", "謝罪", "説明", "励まし", "注意", "相づち", "提供", "無言"]
+      default: 13
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "## 6枚目の対象物と、その他"
+  - type: input
+    id: target
+    attributes:
+      label: "対象物"
+      description: "6枚目に画面いっぱいに描くもの。ここから逆算して1〜5枚目の話を作ります。体の部位は、鼻・目・耳・手・指・髪・前髪・おでこ・頬だけが使えます"
+      placeholder: "例: 猫の絵がついた青いマグカップ"
+    validations:
+      required: true
+  - type: textarea
+    id: bans
+    attributes:
+      label: "禁止事項"
+      description: "1行に1つ。台詞に入れない言葉や、避けたい話題"
+      placeholder: "専門用語\n命令口調"
+  - type: input
+    id: note
+    attributes:
+      label: "場面の補足"
+      description: "場所や時間、雰囲気など"
+      placeholder: "例: 夕方の小さな教室"
+  - type: input
+    id: bgm
+    attributes:
+      label: "BGM"
+      description: "config/slideshow/bgm/ に置いたファイル名。空か「なし」なら無音"
+      placeholder: "例: calm.mp3"

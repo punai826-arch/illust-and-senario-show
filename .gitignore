@@ -2,3 +2,6 @@ models/
 llama-bin/
 __pycache__/
 site/shows.json
+out/
+/auto-*
+/manual-*

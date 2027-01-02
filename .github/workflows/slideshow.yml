@@ -1,0 +1,121 @@
+name: スライドショー動画生成
+on:
+  schedule:
+    - cron: "20 15 * * *" # 毎日 0:20 JST。月30本に足りない分だけを作る
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 作る本数（最大12）
+        type: number
+        default: 1
+      template:
+        description: 型のID（例 issue-12）。空なら全部の型を順に使う
+        type: string
+        default: ""
+      bgm:
+        description: BGMのファイル名（空=型の設定どおり、なし=無音）
+        type: string
+        default: ""
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      works: ${{ steps.plan.outputs.works }}
+      count: ${{ steps.plan.outputs.count }}
+      tag: ${{ steps.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' && '--manual' || '' }}
+          COUNT: ${{ inputs.count || 1 }}
+          TEMPLATE: ${{ inputs.template }}
+        run: python3 scripts/slideshow/plan.py $MANUAL --count "$COUNT" --template "$TEMPLATE"
+  make:
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write # Releaseへ動画を載せるため
+    strategy:
+      fail-fast: false # 1本が失敗しても、ほかの作品は続ける
+      max-parallel: 4
+      matrix:
+        work: ${{ fromJSON(needs.plan.outputs.works) }}
+    env:
+      LLAMA_TAG: b13642
+      MODELS_DIR: ${{ github.workspace }}/models
+      HF_HOME: ${{ github.workspace }}/models/hf
+      WORK: ${{ github.workspace }}/out
+      NAME: ${{ matrix.work.name }}
+      TAG: ${{ needs.plan.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-slideshow.txt
+      - name: 部品を入れる
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          pip install -q torch==2.3.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements-slideshow.txt
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: llama
+        with:
+          path: llama-bin
+          key: llama-${{ env.LLAMA_TAG }}-${{ runner.os }}
+      - name: llama.cppをビルド
+        if: steps.llama.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 -b "$LLAMA_TAG" https://github.com/ggml-org/llama.cpp /tmp/llama
+          cmake -S /tmp/llama -B /tmp/llama/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DLLAMA_BUILD_TESTS=OFF
+          cmake --build /tmp/llama/build -j4 --target llama-server
+          mkdir -p llama-bin && cp /tmp/llama/build/bin/llama-server llama-bin/
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models
+          key: slideshow-v1
+      - name: モデルを取得（画像用はキャッシュが無いときだけ）
+        run: sh scripts/fetch_slideshow_models.sh
+      - name: Gemmaを起動
+        run: |
+          llama-bin/llama-server -m /tmp/text.gguf --mmproj models/mmproj.gguf -c 8192 -t 4 -np 1 --port 8080 --jinja --cache-ram 0 --ctx-checkpoints 2 > /tmp/server.log 2>&1 &
+          for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health && exit 0; sleep 2; done
+          cat /tmp/server.log; exit 1
+      - name: シナリオ
+        env:
+          TEMPLATE: ${{ matrix.work.template }}
+          SEED: ${{ matrix.work.seed }}
+          BGM: ${{ inputs.bgm }}
+        run: python scripts/slideshow/scenario.py --template "$TEMPLATE" --seed "$SEED" --bgm "$BGM" --out "$WORK"
+      - name: 音声
+        run: python scripts/slideshow/voice.py --work "$WORK"
+      - name: イラスト
+        run: python scripts/slideshow/images.py --work "$WORK"
+      - name: 動画
+        run: |
+          python scripts/slideshow/render.py --work "$WORK" --out "$NAME.mp4"
+          cp "$WORK/work.json" "$NAME.json"
+          jq -r '"## \(.title)（\(.seconds)秒）", "型: \(.template.name)", "", (.slides[] | "\(.slide). [\(.emotion)/\(.intent)] \(if .line == "" then "（無言）" else .line end)\(if (.image_notes | length) > 0 then " ⚠ 絵の確認: \(.image_notes | join(", "))" else "" end)")' "$NAME.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Releaseに載せる
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 同時に終わった作品どうしでReleaseの作成が重なっても、片方ができていればよい
+          gh release view "$TAG" > /dev/null 2>&1 || gh release create "$TAG" --latest=false --title "スライドショー ${TAG#slideshow-}" --notes "GitHub Actionsで作った動画（mp4）と、その設定・シナリオ（json）。" || sleep 5
+          for i in 1 2 3 4; do gh release upload "$TAG" "$NAME.mp4" "$NAME.json" --clobber && exit 0; sleep $((i * 5)); done
+          exit 1
+      - if: always() # 途中で止まっても、できた絵と声は確かめられるようにする
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: ${{ matrix.work.name }}
+          path: out
+          retention-days: 7
+          if-no-files-found: ignore
