@@ -12,6 +12,10 @@ on:
         description: 型のID（例 issue-12）。空なら全部の型を順に使う
         type: string
         default: ""
+      target:
+        description: 対象物（空=リストから乱数で選ぶ）
+        type: string
+        default: ""
       bgm:
         description: BGMのファイル名（空=型の設定どおり、なし=無音）
         type: string
@@ -34,7 +38,8 @@ jobs:
           MANUAL: ${{ github.event_name == 'workflow_dispatch' && '--manual' || '' }}
           COUNT: ${{ inputs.count || 1 }}
           TEMPLATE: ${{ inputs.template }}
-        run: python3 scripts/slideshow/plan.py $MANUAL --count "$COUNT" --template "$TEMPLATE"
+          TARGET: ${{ inputs.target }}
+        run: python3 scripts/slideshow/plan.py $MANUAL --count "$COUNT" --template "$TEMPLATE" --target "$TARGET"
   make:
     needs: plan
     if: needs.plan.outputs.count != '0'
@@ -92,9 +97,10 @@ jobs:
       - name: シナリオ
         env:
           TEMPLATE: ${{ matrix.work.template }}
+          TARGET: ${{ matrix.work.target }}
           SEED: ${{ matrix.work.seed }}
           BGM: ${{ inputs.bgm }}
-        run: python scripts/slideshow/scenario.py --template "$TEMPLATE" --seed "$SEED" --bgm "$BGM" --out "$WORK"
+        run: python scripts/slideshow/scenario.py --template "$TEMPLATE" --target "$TARGET" --seed "$SEED" --bgm "$BGM" --out "$WORK"
       - name: 音声
         run: python scripts/slideshow/voice.py --work "$WORK"
       - name: イラスト
@@ -103,7 +109,7 @@ jobs:
         run: |
           python scripts/slideshow/render.py --work "$WORK" --out "$NAME.mp4"
           cp "$WORK/work.json" "$NAME.json"
-          jq -r '"## \(.title)（\(.seconds)秒）", "型: \(.template.name)", "", (.slides[] | "\(.slide). [\(.emotion)/\(.intent)] \(if .line == "" then "（無言）" else .line end)\(if (.image_notes | length) > 0 then " ⚠ 絵の確認: \(.image_notes | join(", "))" else "" end)")' "$NAME.json" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"## \(.title)（\(.seconds)秒）", "型: \(.template.name)、対象物: \(.template.target)", "", (.slides[] | "\(.slide). [\(.emotion)/\(.intent)] \(if .line == "" then "（無言）" else .line end)\(if (.image_notes | length) > 0 then " ⚠ 絵の確認: \(.image_notes | join(", "))" else "" end)\(if (.misread // 0) > 0.1 then " ⚠ 読み違いの疑い: \(.heard)" else "" end)")' "$NAME.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Releaseに載せる
         env:
           GH_TOKEN: ${{ github.token }}

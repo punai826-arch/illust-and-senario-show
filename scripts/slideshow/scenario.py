@@ -10,7 +10,7 @@ import re
 import time
 
 from gemma import ask, obj
-from template import BODY_TARGETS, CFG, EMOTIONS, INTENTS, LIMITS, SILENT, load, unsafe
+from template import BODY_TARGETS, CFG, EMOTIONS, INTENTS, LIMITS, SILENT, candidates, load, target_problem, unsafe
 
 MAX_TRIES = 6
 MOMENTS = ["朝いちばん", "昼休み", "雨の日", "夕暮れ", "帰りぎわ", "久しぶりに会った日", "忙しい日の合間", "静かな休日", "少し寒い日", "失敗した直後", "うれしい知らせのあと", "約束の時間の前"]
@@ -146,6 +146,7 @@ def main():
     ap.add_argument("--template", required=True)
     ap.add_argument("--out", required=True, help="作品のフォルダ")
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--target", default="", help="対象物。空ならリストから乱数で選ぶ")
     ap.add_argument("--bgm", default="", help="型のBGMの代わりに使うファイル名（なし=無音）")
     a = ap.parse_args()
     t = load(a.template)
@@ -155,6 +156,10 @@ def main():
         if bad := problems(t):
             raise SystemExit("\n".join(bad))
     seed = a.seed if a.seed is not None else random.SystemRandom().randrange(2**31)
+    t["target"] = a.target.strip() or random.Random(seed).choice(candidates(t))
+    if why := target_problem(t["target"], t):
+        raise SystemExit(f"対象物「{t['target']}」: {why}")
+    print(f"対象物: {t['target']}", flush=True)
     started = time.time()
     look = design(t)
     title, ending, slides, retries = write(t, seed, look["target_name"])

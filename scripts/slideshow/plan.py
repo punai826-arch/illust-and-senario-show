@@ -12,7 +12,7 @@ import os
 import random
 import subprocess
 
-from template import CFG, load, usable
+from template import CFG, candidates, load, target_problem, usable
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
@@ -30,11 +30,29 @@ def made_this_month(tag):
     return sum(n.startswith("auto-") and n.endswith(".mp4") for n in r.stdout.split())
 
 
+def pick_targets(ids, rng, fixed=""):
+    """作品ごとの対象物を乱数で選ぶ。同じ回の中では、リストを使い切るまで同じものを選ばない。"""
+    out, used = [], []
+    for tid in ids:
+        t = load(tid)
+        if fixed:
+            if why := target_problem(fixed, t):
+                raise SystemExit(f"対象物「{fixed}」は型「{tid}」で使えません: {why}")
+            out.append(fixed)
+            continue
+        names = candidates(t)
+        least = min(used.count(x) for x in names)
+        out.append(rng.choice([x for x in names if used.count(x) == least]))
+        used.append(out[-1])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manual", action="store_true")
     ap.add_argument("--count", default="1")
     ap.add_argument("--template", default="")
+    ap.add_argument("--target", default="")
     a = ap.parse_args()
     now = datetime.datetime.now(JST)
     tag = f"slideshow-{now:%Y-%m}"
@@ -49,9 +67,12 @@ def main():
         offset = done
     if count and not ids:
         raise SystemExit("使える型がありません。Issueの「スライドショーの型」から作ってください")
-    works = [{"template": ids[(offset + n) % len(ids)], "seed": random.SystemRandom().randrange(2**31),
+    rng = random.SystemRandom()
+    chosen = [ids[(offset + n) % len(ids)] for n in range(count)]
+    targets = pick_targets(chosen, rng, a.target.strip())
+    works = [{"template": chosen[n], "target": targets[n], "seed": rng.randrange(2**31),
               "name": f"{kind}-{now:%Y%m%d-%H%M%S}-{n + 1:02d}"} for n in range(count)]
-    print(f"{kind}: {count}本 {[w['template'] for w in works]}")
+    print(f"{kind}: {count}本 {[(w['template'], w['target']) for w in works]}")
     with open(os.environ["GITHUB_OUTPUT"], "a") as f:
         f.write(f"works={json.dumps(works)}\ncount={count}\ntag={tag}\n")
 

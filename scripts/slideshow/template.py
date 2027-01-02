@@ -31,11 +31,31 @@ def unsafe(text):
     return next((m.group(0) for m in AGE.finditer(text) if int(m.group(1)) < AGES[0]), None)
 
 
+def target_problem(target, t):
+    """その型でこの対象物を使えない理由。使えるなら空。"""
+    if not isinstance(target, str) or not target.strip():
+        return "空です"
+    if word := unsafe(target):
+        return f"「{word}」は使えません"
+    for intent in LIMITS["対象物が体の部位のとき使えない意図"] if target in BODY_TARGETS else []:
+        if intent in [s.get("intent") for s in t.get("slides", [])]:
+            return f"体の一部のときは「{intent}」を使えません（断った人に体を見せさせる流れは作りません）"
+    return ""
+
+
+def candidates(t):
+    """型の対象物リスト。空なら共通リスト（targets.txt）のうち、この型で使えるもの。"""
+    if t.get("targets"):
+        return list(dict.fromkeys(t["targets"]))
+    lines = [x.strip() for x in (CONF / "targets.txt").read_text("utf-8").splitlines()]
+    return [x for x in dict.fromkeys(lines) if x and not x.startswith("#") and not target_problem(x, t)]
+
+
 def problems(t):
     """型のおかしな所を、直し方がわかる文で並べる。"""
     out = []
     for path in (("name",), ("relation", "upper"), ("relation", "lower"), ("illustration", "attributes"),
-                 ("illustration", "outfit"), ("target",)):
+                 ("illustration", "outfit")):
         v = t
         for k in path:
             v = v.get(k) if isinstance(v, dict) else None
@@ -62,9 +82,12 @@ def problems(t):
     intents = [s.get("intent") for s in slides]
     if slides and all(i == SILENT for i in intents):
         out.append("全部が無言です。1枚以上に台詞の意図を入れてください")
-    for word in LIMITS["対象物が体の部位のとき使えない意図"] if t["target"] in BODY_TARGETS else []:
-        if word in intents:
-            out.append(f"対象物が体の一部のときは「{word}」を使えません（断った人に体を見せさせる流れは作りません）")
+    if not isinstance(t.get("targets", []), list):
+        out.append("targets は [\"対象物\", ...] の形にしてください")
+    else:
+        out += [f"対象物「{x}」: {why}" for x in t.get("targets", []) if (why := target_problem(x, t))]
+        if not out and not candidates(t):
+            out.append("使える対象物がありません。型の対象物リストか config/slideshow/targets.txt に足してください")
     bgm = t.get("bgm") or "なし"
     if bgm not in BLANK and (pathlib.PurePath(bgm).name != bgm or not (CONF / "bgm" / bgm).is_file()):
         out.append(f"BGM「{bgm}」が config/slideshow/bgm/ にありません")
@@ -131,7 +154,7 @@ def from_issue(body):
         "illustration": {"age": age_of(get("イラスト側の年齢")), "attributes": get("イラスト側の属性"), "outfit": get("イラスト側の服装")},
         "viewer": {"attributes": get("viewer側の属性"), "outfit": get("viewer側の服装")},
         "accessories": rows("服飾小物"), "composition": get("構図"), "slides": slides,
-        "target": get("対象物"), "prohibitions": rows("禁止事項"), "note": get("場面の補足"),
+        "targets": rows("対象物リスト"), "prohibitions": rows("禁止事項"), "note": get("場面の補足"),
         "bgm": get("BGM") or "なし",
     }
 

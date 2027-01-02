@@ -192,14 +192,12 @@ body:
   - type: markdown
     attributes:
       value: "## 6枚目の対象物と、その他"
-  - type: input
-    id: target
+  - type: textarea
+    id: targets
     attributes:
-      label: "対象物"
-      description: "6枚目に画面いっぱいに描くもの。ここから逆算して1〜5枚目の話を作ります。体の部位は、鼻・目・耳・手・指・髪・前髪・おでこ・頬だけが使えます"
-      placeholder: "例: 猫の絵がついた青いマグカップ"
-    validations:
-      required: true
+      label: "対象物リスト"
+      description: "6枚目に画面いっぱいに描くもの。1行に1つ、いくつでも。作品ごとに乱数で1つ選び、そこから逆算して1〜5枚目の話を作ります。空なら共通リスト（config/slideshow/targets.txt）から選びます。体の部位は、鼻・目・耳・手・指・髪・前髪・おでこ・頬だけが使えます"
+      placeholder: "猫の絵がついた青いマグカップ\n手編みの赤いマフラー"
   - type: textarea
     id: bans
     attributes:

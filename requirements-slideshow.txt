@@ -1,6 +1,7 @@
 numpy<2
 pillow
 scipy
+faster-whisper==1.2.1
 librosa
 soundfile
 huggingface_hub
