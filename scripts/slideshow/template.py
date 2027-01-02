@@ -31,6 +31,13 @@ def unsafe(text):
     return next((m.group(0) for m in AGE.finditer(text) if int(m.group(1)) < AGES[0]), None)
 
 
+def spoken(line):
+    """読み上げに渡す文。「！」があると読み上げの部品が止まるので置き換える（字幕は元のまま）。"""
+    line = re.sub(r"[！!]+(?=[？?])|(?<=[？?])[！!]+", "", line)
+    line = re.sub(r"[！!]+", "。", line)
+    return line if line[-1] in "。？…" else line + "。"
+
+
 def target_problem(target, t):
     """その型でこの対象物を使えない理由。使えるなら空。"""
     if not isinstance(target, str) or not target.strip():

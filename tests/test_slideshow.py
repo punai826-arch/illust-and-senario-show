@@ -81,6 +81,10 @@ class Template(unittest.TestCase):
         for rule in tp.LIMITS["シナリオへの指示"]:
             self.assertIn(rule, scenario.rules(changed(target="マフラー")))
 
+    def test_spoken(self):
+        for line, want in (("えっ！？本当！", "えっ？本当。"), ("本当ですか？！", "本当ですか？"), ("どうぞ！！", "どうぞ。"), ("はい", "はい。"), ("あの…", "あの…")):
+            self.assertEqual(tp.spoken(line), want)
+
     def test_body_target(self):
         self.assertEqual(tp.problems(changed(targets=["鼻"])), [])
         refused = copy.deepcopy(SAMPLE["slides"])

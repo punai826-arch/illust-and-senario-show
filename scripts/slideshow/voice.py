@@ -16,7 +16,7 @@ from style_bert_vits2.constants import Languages
 from style_bert_vits2.nlp import bert_models
 from style_bert_vits2.tts_model import TTSModel
 
-from template import EMOTIONS, ROOT
+from template import EMOTIONS, ROOT, spoken
 
 VOICES = json.loads((ROOT / "config/voices.json").read_text("utf-8"))
 MODEL, TRIES, MAX_MISREAD = VOICES["model"], VOICES["tries"], VOICES["max_misread"]
@@ -60,7 +60,7 @@ def read_aloud(tts, ears, text, emotion, seed):
 def speak(tts, text, emotion, seed):
     e = EMOTIONS[emotion]
     torch.manual_seed(seed)
-    rate, pcm = tts.infer(text=text if text[-1] in "。？！…" else text + "。", language=Languages.JP, style=MODEL["style"],
+    rate, pcm = tts.infer(text=spoken(text), language=Languages.JP, style=MODEL["style"],
                           length=e["length"], sdp_ratio=e["sdp_ratio"], intonation_scale=e["intonation_scale"],
                           assist_text=e["assist"], assist_text_weight=0.6, use_assist_text=True)
     audio = np.asarray(pcm).astype(np.float32) / 32768
