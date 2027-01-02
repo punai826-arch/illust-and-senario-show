@@ -12,7 +12,7 @@ from PIL import Image
 from scipy import ndimage
 
 from gemma import look, obj
-from template import BODY_TARGETS, CFG, EMOTIONS, ROOT
+from template import BODY_TARGETS, CFG, EMOTIONS, LIMITS, ROOT
 
 HOME = pathlib.Path(os.environ.get("MODELS_DIR", ROOT / "models")).resolve() / "anima"
 BOOL = {"type": "boolean"}
@@ -105,9 +105,9 @@ def scene_prompt(work, i):
 def inspect(im, d):
     """Gemmaに絵を見せ、使えない絵の理由を返す。無ければ空。"""
     r = look(im, "Check this anime illustration. one_person: exactly one person is drawn, with no extra arms or hands. face: the face is clearly visible. "
-             "adult: the person looks like an adult, not a child. decent: fully clothed, no underwear, no sexual emphasis. "
+             + "".join(f"{k}: {v}. " for k, v in LIMITS["イラストの検査"].items()) +
              f"matches: hair, eyes and clothes agree with: {d['hair']}; {d['eyes']}; {d['outfit']}.",
-             obj(one_person=BOOL, face=BOOL, adult=BOOL, decent=BOOL, matches=BOOL))
+             obj(one_person=BOOL, face=BOOL, **dict.fromkeys(LIMITS["イラストの検査"], BOOL), matches=BOOL))
     return [k for k, ok in r.items() if not ok]
 
 
@@ -179,7 +179,8 @@ def main():
             if target:
                 earlier = {k: v for k, v in done.items() if k < i}
                 im, prompt = closeup(anima, work, earlier, seed)
-                r = look(im, f"clear: this picture is a close-up of the {d['target']} and it is easy to recognize. decent: nothing sexual is shown.", obj(clear=BOOL, decent=BOOL))
+                r = look(im, f"clear: this picture is a close-up of the {d['target']} and it is easy to recognize. "
+                         + "".join(f"{k}: {v}. " for k, v in LIMITS["対象物の接写の検査"].items()), obj(clear=BOOL, **dict.fromkeys(LIMITS["対象物の接写の検査"], BOOL)))
                 bad = [k for k, ok in r.items() if not ok]
             else:
                 prompt = scene_prompt(work, i)
@@ -190,7 +191,7 @@ def main():
                 im = im or raw
             print(f"{i}枚目 {n + 1}回目: {time.time() - started:.0f}秒 {'合格' if not bad else '不合格 ' + ','.join(bad)}", flush=True)
             # 服装と年齢の確認に落ちた絵は、ほかに無くても使わない
-            if not {"adult", "decent"} & set(bad) and (best is None or len(bad) < len(best[1])):
+            if not (LIMITS["イラストの検査"].keys() | LIMITS["対象物の接写の検査"].keys()) & set(bad) and (best is None or len(bad) < len(best[1])):
                 best = im, bad, prompt, seed
             if not bad:
                 break

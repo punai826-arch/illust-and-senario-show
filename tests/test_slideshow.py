@@ -74,6 +74,12 @@ class Template(unittest.TestCase):
         for ok in ("テキスト", "牛乳", "カロリー表", "フロリダの地図", "胸ポケットのペン", "裸眼", "エキスパートの本", "スケッチ"):
             self.assertIsNone(tp.unsafe(ok), ok)
 
+    def test_restrictions_file_is_used(self):
+        self.assertTrue(set(tp.LIMITS["対象物が体の部位のとき使えない意図"]) <= set(tp.INTENTS))
+        self.assertGreaterEqual(tp.AGES[0], 20)
+        for rule in tp.LIMITS["シナリオへの指示"]:
+            self.assertIn(rule, scenario.rules(SAMPLE))
+
     def test_body_target(self):
         self.assertEqual(tp.problems(changed(target="鼻")), [])
         refused = copy.deepcopy(SAMPLE["slides"])

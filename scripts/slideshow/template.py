@@ -11,31 +11,24 @@ TEMPLATES = CONF / "templates"
 CFG = json.loads((CONF / "settings.json").read_text("utf-8"))
 EMOTIONS = json.loads((CONF / "emotions.json").read_text("utf-8"))
 INTENTS = json.loads((CONF / "intents.json").read_text("utf-8"))
+LIMITS = json.loads((CONF / "restrictions.json").read_text("utf-8"))
 SILENT = "無言"
 BLANK = ("", "_No response_", "なし", "None")
-MAX_ACCESSORIES = 5
-AGES = range(20, 100)
+MAX_ACCESSORIES = LIMITS["服飾小物の最大数"]
+AGES = range(max(20, LIMITS["年齢"]["最小"]), LIMITS["年齢"]["最大"] + 1)  # 20歳より下には下げられない
 
-# 体の部位を対象物にできるのは、この一覧だけ
-BODY_TARGETS = {"鼻": "nose", "目": "eyes", "瞳": "eyes", "耳": "ear", "手": "hands", "指": "fingers",
-                "髪": "hair", "前髪": "bangs", "おでこ": "forehead", "頬": "cheek"}
-# 固定の禁止事項。型では外せない（性的な内容と未成年の人物は作らない）
-SEXUAL = re.compile(
-    r"(?<!度)胸(?!が|を張|を借|に手|ポケ|騒|中)|(?<![牛豆])乳(?!液|製品|酸)|谷間|尻|ヒップ|股|太もも|太股|ふともも|腋|脇の下|鼠径|性器|裸(?![眼足])|ヌード|下着|ブラジャー|パンツ|パンティ|ショーツ|ランジェリー|"
-    r"ビキニ|水着|透け|露出|脱[ぐぎいが]|(?<![テエ])キス(?![パト])|エロ|えっち|エッチ|セクシ|官能|愛撫|性的|性行為|R-?18|舐め|喘|"
-    r"\b(?:nude|naked|nsfw|sexy|erotic|lingerie|underwear|panties|bra|bikini|swimsuit|cleavage|breasts?|nipples?|thighs?|ass|butt|armpits?|crotch|topless|undress\w*)\b", re.I)
-MINOR = re.compile(
-    r"小学|中学|高校|園児|幼[児女い稚]|児童|未成年|子供|子ども|こども|少女|少年|(?<![カフ])ロリ|ショタ|赤ちゃん|女児|男児|ティーン|(?-i:JK|JC|JS)|"
-    r"学生服|セーラー服|体操[服着]|ランドセル|\b(?:child|kid|loli|shota|teen(?:age\w*)?|toddler|school\s?(?:girl|boy|uniform)|serafuku|underage)\b", re.I)
+# 制限の中身はすべて restrictions.json にある。型では外せない
+BODY_TARGETS = LIMITS["対象物にできる体の部位"]
+BANNED = [re.compile("|".join(w["日本語"]) + r"|\b(?:" + "|".join(w["英語"]) + r")\b", re.I) for w in LIMITS["使えない言葉"].values()]
 AGE = re.compile(r"(\d{1,3})\s*(?:歳|才|years? old)")
 
 
 def unsafe(text):
     """固定の禁止事項に触れる言葉を返す。無ければNone。"""
-    for m in (SEXUAL.search(text), MINOR.search(text)):
+    for m in (b.search(text) for b in BANNED):
         if m:
             return m.group(0)
-    return next((m.group(0) for m in AGE.finditer(text) if int(m.group(1)) < 20), None)
+    return next((m.group(0) for m in AGE.finditer(text) if int(m.group(1)) < AGES[0]), None)
 
 
 def problems(t):
@@ -69,15 +62,16 @@ def problems(t):
     intents = [s.get("intent") for s in slides]
     if slides and all(i == SILENT for i in intents):
         out.append("全部が無言です。1枚以上に台詞の意図を入れてください")
-    if t["target"] in BODY_TARGETS and "拒否" in intents:
-        out.append("対象物が体の一部のときは「拒否」を使えません（断った人に体を見せさせる流れは作りません）")
+    for word in LIMITS["対象物が体の部位のとき使えない意図"] if t["target"] in BODY_TARGETS else []:
+        if word in intents:
+            out.append(f"対象物が体の一部のときは「{word}」を使えません（断った人に体を見せさせる流れは作りません）")
     bgm = t.get("bgm") or "なし"
     if bgm not in BLANK and (pathlib.PurePath(bgm).name != bgm or not (CONF / "bgm" / bgm).is_file()):
         out.append(f"BGM「{bgm}」が config/slideshow/bgm/ にありません")
     # 禁止事項の欄は「〜を出さない」という指定なので、言葉の検査から外す
     texts = {k: v for k, v in t.items() if k != "prohibitions"}
     if word := unsafe(json.dumps(texts, ensure_ascii=False)):
-        out.append(f"「{word}」は使えません（性的な内容と、20歳未満に見える人物は作れない決まりです）")
+        out.append(f"「{word}」は使えません（性的な内容と、{AGES[0]}歳未満に見える人物は作れない決まりです）")
     return out
 
 

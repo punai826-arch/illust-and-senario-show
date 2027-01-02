@@ -10,7 +10,7 @@ import re
 import time
 
 from gemma import ask, obj
-from template import BODY_TARGETS, CFG, EMOTIONS, INTENTS, SILENT, load, unsafe
+from template import BODY_TARGETS, CFG, EMOTIONS, INTENTS, LIMITS, SILENT, load, unsafe
 
 MAX_TRIES = 6
 MOMENTS = ["朝いちばん", "昼休み", "雨の日", "夕暮れ", "帰りぎわ", "久しぶりに会った日", "忙しい日の合間", "静かな休日", "少し寒い日", "失敗した直後", "うれしい知らせのあと", "約束の時間の前"]
@@ -56,6 +56,7 @@ def rules(t):
         f"{i}枚目: viewerは{INTENTS[s['intent']]['viewer']}。lineは感情「{s['emotion']}」で、" +
         (f"{INTENTS[s['intent']]['speaker']}（{s['intent']}）。" if s["intent"] != SILENT else "無言。表情としぐさだけで答える。")
         for i, s in enumerate(t["slides"], 1))
+    limits = "\n".join(f"- {x}。" for x in LIMITS["シナリオへの指示"])
     return f"""あなたは短い会話劇の脚本家。{len(t['slides'])}枚のイラストで見せる、約20秒の会話を書く。
 
 登場人物は2人。どちらも20歳以上の大人。
@@ -74,7 +75,7 @@ def rules(t):
 - lineは{low}〜{top}字。自然な話し言葉で、声に出して読みやすくする。「」は付けない。
 - 指定された感情と意図を必ず守る。意図が「無言」の枚は、lineを空の文字列にする。
 - 同じ言い回しをくり返さない。説明文やト書きを書かない。
-- 性的な内容、体に触れる話、いやがる相手に無理をさせる話は書かない。
+{limits}
 使ってはいけないもの:{bans}"""
 
 
