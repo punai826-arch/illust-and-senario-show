@@ -135,6 +135,27 @@
       "seed": 710874812,
       "prompt": "painterly anime illustration, plain white background, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, full body, seiza, bowing deeply, head down, 1girl, solo, mature woman, 27 years old, slender face, sharp jawline, dark brown hair, short bob cut, grey eyes, black maid dress, white apron, white frilled headband, small hairpin, resistant, frustrated, frowning, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, simple white background, no floor",
       "placeholder": false
+    },
+    "05-b": {
+      "file": "images/20270101-dreamshaper/05-b.webp",
+      "pose_id": 7,
+      "seed": 710874810,
+      "prompt": "painterly anime illustration, plain white background, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, full body, standing, arms spread wide, looking up, 1girl, solo, mature woman, 27 years old, slender face, sharp jawline, dark brown hair, short bob cut, grey eyes, black maid dress, white apron, white frilled headband, small hairpin, resistant, frustrated, frowning, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, simple white background, no floor",
+      "placeholder": false
+    },
+    "06-b": {
+      "file": "images/20270101-dreamshaper/06-b.webp",
+      "pose_id": 102,
+      "seed": 710874809,
+      "prompt": "painterly anime illustration, extreme close-up of the nose, detail shot, cropped tightly, only this part in frame, slightly angled view, faint blush across the nose and cheeks, 1girl, solo, mature woman, 27 years old, slender face, sharp jawline, dark brown hair, short bob cut, grey eyes, black maid dress, white apron, white frilled headband, small hairpin, fully clothed, plain white background, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, simple white background, no floor",
+      "placeholder": false
+    },
+    "cover": {
+      "file": "images/20270101-dreamshaper/cover.webp",
+      "pose_id": 4,
+      "seed": 710874812,
+      "prompt": "painterly anime illustration, plain white background, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, upper body, standing, hand on own chest, looking up at viewer, 1girl, solo, mature woman, 27 years old, slender face, sharp jawline, dark brown hair, short bob cut, grey eyes, black maid dress, white apron, white frilled headband, small hairpin, neutral expression, composed posture, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, simple white background, no floor",
+      "placeholder": false
     }
   }
 }
