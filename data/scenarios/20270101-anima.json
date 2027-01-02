@@ -124,16 +124,38 @@
     },
     "03-b": {
       "file": "images/20270101-anima/03-b.webp",
-      "pose_id": 18,
+      "pose_id": 15,
       "seed": 1018776220,
-      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, crouching, hands on knees, looking toward camera, full body, bashful, gaze averted, shoulders drawn in, simple background, plain pale pastel background, no scenery",
-      "placeholder": false
+      "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, sitting on floor, leaning back on hands, looking toward camera, full body, embarrassed, shy expression, blushing, simple background, plain pale pastel background, no scenery",
+      "placeholder": false,
+      "redrawn": true
     },
     "04-b": {
       "file": "images/20270101-anima/04-b.webp",
       "pose_id": 11,
       "seed": 1018776220,
       "prompt": "masterpiece, best quality, score_7, safe, painterly anime illustration, thin sketchy lineart, visible brush strokes, muted earthy colors, warm side lighting, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, sitting on floor, hugging knees, looking toward camera, full body, reluctant, displeased, furrowed brows, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "05-b": {
+      "file": "images/20270101-anima/05-b.webp",
+      "pose_id": 24,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, lying on side, curled up, looking at viewer, full body, reluctant, displeased, furrowed brows, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "06-b": {
+      "file": "images/20270101-anima/06-b.webp",
+      "pose_id": 102,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, extreme close-up of the abdomen area, viewed from the front, detail shot, cropped tightly, only this part in frame, slightly angled view, hands resting gently on the stomach, solo, adult woman, black maid dress, white apron, fully clothed, face out of frame, simple background, plain pale pastel background, no scenery",
+      "placeholder": false
+    },
+    "cover": {
+      "file": "images/20270101-anima/cover.webp",
+      "pose_id": 7,
+      "seed": 1018776220,
+      "prompt": "masterpiece, best quality, score_7, safe, anime illustration, directly above, top-down bird's-eye view, looking down at the maid, solo, no other people, 1girl, solo, adult woman, silver hair, short bob cut, green eyes, black maid dress, white apron, white frilled headband, blue ribbon, standing, arms spread wide, looking toward camera, full body, calm, reserved expression, simple background, plain pale pastel background, no scenery",
       "placeholder": false
     }
   }
